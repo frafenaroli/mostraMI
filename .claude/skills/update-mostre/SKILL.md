@@ -16,9 +16,29 @@ research is done with the built-in web tools in this session.
 ## Procedure
 
 1. **Establish today's date** (use the real current date).
-2. **Research** current + upcoming exhibitions and notable permanent venues in
-   the **city of Milan only** (see Sources). For each major venue, check what is
-   on now and what is opening soon.
+2. **Sweep every venue** (mandatory, before any web search). From this skill's
+   folder run:
+
+   ```sh
+   PW=$(npm root -g)/playwright node scripts/sweep.cjs > /tmp/sweep.txt
+   ```
+
+   It opens with Chromium every page listed in `venues.json` (each venue's
+   "mostre in corso / in programma" page, plus the full arte.it calendar for
+   Milan and mentelocale) and prints their text, one `##### sede | url` block
+   each. Go through **every block** and compare it with `public/mostre.json`:
+   any current or announced show with dates that is missing gets added, any
+   date that differs from the venue's own page gets corrected. The arte.it
+   blocks list all Milan shows ("Dal … al … / MILANO | SEDE / TITOLO"): use them
+   to catch venues that are not in `venues.json` yet.
+   - Blocks with `ERR`, `upstream request failed`, a security check or a cookie
+     wall only: check that venue with a web search instead, and say so in the
+     final summary.
+   - When you add a show at a venue that is not in `venues.json`, add the venue
+     there too (`{"sede": …, "urls": [page with its exhibitions]}`). If a venue's
+     page moves or its domain dies, fix or remove it in `venues.json` (and fix
+     `sitoWeb` in the data).
+   Then use web searches only for what the sweep could not cover.
 3. **Edit `public/mostre.json`**:
    - Add newly opened / newly announced exhibitions and any missing venues.
    - **Remove exhibitions whose `dataFine` is already in the past** (permanent
@@ -90,19 +110,16 @@ treats them as expired.
   popup subtitle resolve to the real place.
 - Prefer official venue sites and reputable aggregators as `fonteUrl`.
 
-## Sources (aggregators to sweep, plus official venue sites)
+## Sources
 
-- https://www.milanoguida.com/mostre-milano/
-- https://www.yesmilano.it/en/whats-on/all-events/exhibitions-milano-2026
-- https://www.milanopocket.it/eventi/milano/mostre/
-- https://artsupp.com/it/milano
-- https://www.arte.it/calendario-arte/milano
-- https://www.museocity.it/
-- https://casemuseo.it/
-- Official sites: Palazzo Reale, Fondazione Prada, Triennale, PAC, Museo del
-  Novecento, Gallerie d'Italia, Pinacoteca di Brera / Palazzo Citterio, Museo
-  Diocesano, Pirelli HangarBicocca, MUDEC, GAM, Castello Sforzesco, plus the
-  house museums, monuments and galleries already in the dataset.
+- `venues.json` + `scripts/sweep.cjs` (step 2): official venue pages and the
+  arte.it Milan calendar. This is the primary source.
+- Other aggregators for web searches: milanoguida.com/mostre-milano,
+  milanopocket.it, artsupp.com/it/milano, museocity.it, casemuseo.it.
+  musa.guide blocks automated browsers.
+- Comune di Milano sites on `*.mi.it` (Palazzo Morando, Museo del Risorgimento)
+  and some others (Braidense, WOW, Varesina 204, Fondazione Prada, Museo
+  Diocesano, kaufmann repetto) can fail in the sweep: check them by search.
 
 ## Notes
 
