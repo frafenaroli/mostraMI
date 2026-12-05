@@ -1295,7 +1295,39 @@
       "indirizzo": "Piazza del Duomo 12, 20122 Milano",
       "sitoWeb": "https://www.palazzorealemilano.it",
       "fonteUrl": "https://www.finestresullarte.info/mostre/alberto-giacometti-italia-palazzo-reale-oltre-cento-opere-raccontano-legame-con-penisola"
+    },
+    {
+      "id": "cyprien-gaillard-tutti-zitti-osservatorio-prada",
+      "name": "Cyprien Gaillard. Tutti zitti",
+      "luogo": "mostra",
+      "sede": "Osservatorio Fondazione Prada",
+      "tema": "arte",
+      "abbonamentoLombardia": false,
+      "beneFai": false,
+      "descrizioneBreve": "All'Osservatorio in Galleria, Cyprien Gaillard riflette sulla riduzione dello spazio pubblico.",
+      "descrizioneLunga": "Il progetto di Cyprien Gaillard, curato da Cornelia Mattiacci, ruota attorno a DETERRENT, film in 35 mm girato a Los Angeles e in diverse città del Nord Europa e coprodotto con la Kunsthaus Bregenz. In mostra anche l'archivio di Polaroid Geographical Analogies (2007-2026); il titolo riprende un verso della Madama Butterfly di Puccini.",
+      "dataInizio": "2026-12-03",
+      "dataFine": "2027-10-04",
+      "indirizzo": "Galleria Vittorio Emanuele II, 20121 Milano",
+      "sitoWeb": "https://www.fondazioneprada.org",
+      "fonteUrl": "https://www.e-flux.com/announcements/6788184/cyprien-gaillardtutti-zitti"
+    },
+    {
+      "id": "enrico-cattaneo-castello-sforzesco",
+      "name": "Enrico Cattaneo",
+      "luogo": "mostra",
+      "sede": "Castello Sforzesco",
+      "tema": "fotografia",
+      "abbonamentoLombardia": false,
+      "beneFai": false,
+      "descrizioneBreve": "Retrospettiva sul fotografo milanese Enrico Cattaneo, a ingresso gratuito.",
+      "descrizioneLunga": "Il Castello Sforzesco ripercorre il lavoro di Enrico Cattaneo (Milano, 1933-2019) con immagini, stampe originali, provini e documenti, dalle foto dello sciopero alla Breda del 1961 alle ricerche a colori degli anni Novanta. A cura di Silvia Paoli e Giorgio Zanchetti.",
+      "dataInizio": "2026-12-11",
+      "dataFine": "2027-05-02",
+      "indirizzo": "Piazza Castello, 20121 Milano",
+      "sitoWeb": "https://www.milanocastello.it",
+      "fonteUrl": "https://www.finestresullarte.info/mostre/enrico-cattaneo-cinquant-anni-dietro-obiettivo-milano-riscopre-protagonista-della-fotografia"
     }
   ],
-  "generatedAt": "2026-11-20T13:21:43.287Z"
+  "generatedAt": "2026-12-05T08:19:38.795Z"
 }
