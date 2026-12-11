@@ -938,7 +938,7 @@
       "beneFai": false,
       "descrizioneBreve": "Vent'anni di alta moda Armani Privé in mostra per la prima volta a Milano, all'Armani/Silos.",
       "descrizioneLunga": "All'Armani/Silos, lo spazio espositivo dedicato al lavoro di Giorgio Armani, la mostra celebra i primi vent'anni della linea di alta moda Armani Privé, lanciata a Parigi nel 2005, con creazioni uniche in cui forma pura e maestria artigianale si fondono.",
-      "dataInizio": "2026-05-21",
+      "dataInizio": "2025-05-21",
       "dataFine": "2026-12-20",
       "indirizzo": "Via Bergognone 40, 20144 Milano",
       "sitoWeb": "https://www.armanisilos.com",
@@ -1356,22 +1356,6 @@
       "descrizioneLunga": "Una mostra dedicata alla stilografica Hastil, progettata per Aurora da Marco Zanuso e Richard Sapper e diventata un'icona del design italiano. Il percorso racconta il progetto e il suo posto nella storia della scrittura moderna.",
       "dataInizio": "2026-11-24",
       "dataFine": "2027-01-10",
-      "indirizzo": "Piazza Compasso d'Oro 1, 20154 Milano",
-      "sitoWeb": "https://www.adidesignmuseum.org",
-      "fonteUrl": "https://www.adidesignmuseum.org/mostre/mostre-temporanee/"
-    },
-    {
-      "id": "ko-ghei-adi",
-      "name": "工 = 藝 Ko = Ghei. La fusione di arte, ragione ed emozione",
-      "luogo": "mostra",
-      "sede": "ADI Design Museum - Compasso d'Oro",
-      "tema": "design",
-      "abbonamentoLombardia": false,
-      "beneFai": false,
-      "descrizioneBreve": "Breve mostra sull'artigianato e il design giapponese.",
-      "descrizioneLunga": "Una settimana all'ADI Design Museum dedicata al rapporto tra industria e mestiere nella cultura progettuale giapponese, espresso dai due ideogrammi del titolo. Mostra di pochi giorni, fino all'8 dicembre.",
-      "dataInizio": "2026-12-01",
-      "dataFine": "2026-12-08",
       "indirizzo": "Piazza Compasso d'Oro 1, 20154 Milano",
       "sitoWeb": "https://www.adidesignmuseum.org",
       "fonteUrl": "https://www.adidesignmuseum.org/mostre/mostre-temporanee/"
@@ -1951,7 +1935,23 @@
       "indirizzo": "Via Vigevano 9, 20144 Milano",
       "sitoWeb": "https://www.fondazionearnaldopomodoro.it",
       "fonteUrl": "https://www.arte.it/calendario-arte/milano"
+    },
+    {
+      "id": "dal-vivo-a-milano-palazzo-morando",
+      "name": "Dal vivo a Milano. La città come palcoscenico della musica",
+      "luogo": "mostra",
+      "sede": "Palazzo Morando - Costume Moda Immagine",
+      "tema": "fotografia",
+      "abbonamentoLombardia": false,
+      "beneFai": false,
+      "descrizioneBreve": "La storia dei concerti a Milano in 130 fotografie, molte inedite.",
+      "descrizioneLunga": "Centotrenta fotografie da archivi pubblici e privati ripercorrono la musica dal vivo in città vista dal pubblico, dai locali agli stadi. A cura di Matteo Bordone e Roberto Mutti, con talk, visite ai luoghi della musica e workshop.",
+      "dataInizio": "2026-10-09",
+      "dataFine": "2027-01-31",
+      "indirizzo": "Via Sant'Andrea 6, 20121 Milano",
+      "sitoWeb": "https://www.costumemodaimmagine.mi.it",
+      "fonteUrl": "https://www.mentelocale.it/milano/142646-dal-vivo-a-milano-la-mostra-fotografica-che-racconta-i-live-in-citt-a-palazzo-morando.htm"
     }
   ],
-  "generatedAt": "2026-12-05T08:34:42.288Z"
+  "generatedAt": "2026-12-11T20:38:38.778Z"
 }
