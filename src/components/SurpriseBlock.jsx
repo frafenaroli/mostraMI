@@ -21,7 +21,7 @@ export function SurpriseBlock({ total, pick, spin, onShuffle, className = '', st
         <h2 id="surprise-title" className={styles.title}>Non sai dove andare?</h2>
         <p key={pick ? pick.id : 'none'} className={styles.line} aria-live="polite">
           {pick ? (
-            <>Oggi ti tocca: <ExhibitLink id={pick.id} className={styles.pick}>{pick.name}</ExhibitLink></>
+            <>Oggi puoi visitare: <ExhibitLink id={pick.id} className={styles.pick}>{pick.name}</ExhibitLink></>
           ) : (
             `Ti propongo un posto a caso tra i ${total} in elenco`
           )}
