@@ -1,13 +1,11 @@
-import { useNavigationType } from 'react-router-dom';
 import styles from './PageShell.module.css';
+import { GradientAura } from './GradientAura';
 
-// Pages reached by a forward navigation rise in by 8px; back/forward and the
-// first load render in place, so restored scroll positions don't jump.
-export function PageShell({ children }) {
-  const enter = useNavigationType() === 'PUSH';
+export function PageShell({ aura = false, children }) {
   return (
     <div className={styles.shell}>
-      <div className={`${styles.inner} ${enter ? styles.enter : ''}`}>{children}</div>
+      {aura && <GradientAura />}
+      <div className={styles.inner}>{children}</div>
     </div>
   );
 }

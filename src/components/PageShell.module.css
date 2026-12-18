@@ -1,23 +1,12 @@
 .shell {
+  position: relative;
   min-height: 100vh;
-  background: var(--color-bg-canvas);
+  overflow-x: hidden;
+  background: var(--color-bg);
 }
 
 .inner {
-  max-width: var(--size-page-max);
-  min-height: 100vh;
+  position: relative;
+  max-width: var(--page-max-width);
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-}
-
-.enter {
-  animation: fade-in 200ms ease-out both;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .enter {
-    animation-name: page-in;
-    animation-duration: 250ms;
-  }
 }
