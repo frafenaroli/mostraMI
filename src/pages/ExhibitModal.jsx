@@ -1,9 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useNavigate, useParams, useLocation } from 'react-router-dom';
 import { useExhibitsData } from '../lib/ExhibitsContext';
-import { LUOGO_HUES } from '../lib/exhibits';
-import { TagBadge } from '../components/TagBadge';
 import { Pill } from '../components/Pill';
+import { MetaLine } from '../components/MetaLine';
+import { Timeline } from '../components/Timeline';
 import { Icon } from '../icons/Icon';
 import styles from './ExhibitModal.module.css';
 
@@ -12,6 +12,7 @@ export default function ExhibitModal() {
   const { status, exhibits } = useExhibitsData();
   const navigate = useNavigate();
   const location = useLocation();
+  const closeRef = useRef(null);
 
   const close = () => {
     const bg = location.state?.backgroundLocation;
@@ -28,71 +29,108 @@ export default function ExhibitModal() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location]);
 
+  useEffect(() => {
+    closeRef.current?.focus({ preventScroll: true });
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [id]);
+
   if (status === 'loading') return null;
 
   const exhibit = exhibits.find((e) => e.id === id);
+  const closeButton = (
+    <button ref={closeRef} className={`press ${styles.closeBtn}`} onClick={close} aria-label="Chiudi" type="button">
+      <Icon name="close" size={18} />
+    </button>
+  );
+
   if (!exhibit) {
     return (
       <div className={styles.scrim} onClick={close}>
-        <div className={styles.popup} onClick={(e) => e.stopPropagation()}>
-          <div className={styles.status}>Mostra non trovata.</div>
+        <div className={styles.popup} role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+          <div className={styles.band}>
+            {closeButton}
+            <h1 className={styles.name}>Mostra non trovata</h1>
+          </div>
+          <div className={styles.body}>
+            <p className={styles.descLunga}>Forse è chiusa ed è uscita dall'elenco.</p>
+          </div>
         </div>
       </div>
     );
   }
 
-  const hue = LUOGO_HUES[exhibit.luogo] ?? 60;
+  const { timeline } = exhibit;
 
   return (
     <div className={styles.scrim} onClick={close}>
-      <div className={styles.popup} onClick={(e) => e.stopPropagation()}>
-        <div className={styles.auras} aria-hidden="true">
-          {exhibit.tags.map((t) => (
-            <div key={t.id} className={styles.aura} style={{ background: `radial-gradient(circle at center, ${t.aura}, transparent 70%)` }} />
-          ))}
+      <div
+        className={styles.popup}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="exhibit-title"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className={styles.band}>
+          <Icon name={exhibit.luogo} size={136} strokeWidth={1} color="var(--viola-700)" className={styles.watermark} />
+          {closeButton}
+          <MetaLine item={exhibit} className={styles.meta} />
+          <h1 id="exhibit-title" className={styles.name}>{exhibit.name}</h1>
         </div>
 
-        <div className={styles.closeRow}>
-          <button className={styles.closeBtn} onClick={close} aria-label="Chiudi" type="button">
-            <Icon name="close" size={17} strokeWidth={2} color="oklch(42% 0.02 40)" />
-          </button>
-        </div>
+        <div className={styles.body}>
+          <dl className={styles.facts}>
+            {exhibit.sede !== exhibit.name && (
+              <div className={styles.fact}>
+                <dt><Icon name="mapPin" size={18} color="var(--color-text-muted)" /><span className="visually-hidden">Dove</span></dt>
+                <dd>{exhibit.sede}</dd>
+              </div>
+            )}
+            <div className={styles.fact}>
+              <dt><Icon name={exhibit.isPermanent ? 'mostra-permanente' : 'calendar'} size={18} color="var(--color-text-muted)" /><span className="visually-hidden">Quando</span></dt>
+              <dd>{exhibit.dateRangeLabel}</dd>
+            </div>
+            {exhibit.abbonamentoLombardia && (
+              <div className={styles.fact}>
+                <dt><span className={styles.factDot} style={{ background: 'var(--color-abbonamento)' }} /><span className="visually-hidden">Ingresso</span></dt>
+                <dd>Con l'Abbonamento Musei Lombardia</dd>
+              </div>
+            )}
+            {exhibit.beneFai && (
+              <div className={styles.fact}>
+                <dt><span className={styles.factDot} style={{ background: 'var(--color-fai)' }} /><span className="visually-hidden">Ente</span></dt>
+                <dd>Bene FAI</dd>
+              </div>
+            )}
+          </dl>
 
-
-        <div className={styles.titleRow}>
-          <div className={styles.tags}>
-            {exhibit.tags.map((t) => (
-              <TagBadge key={t.id} {...t} />
-            ))}
-          </div>
-          <div className={styles.name} style={{ color: `oklch(22% 0.05 ${hue})` }}>{exhibit.name}</div>
-        </div>
-
-        <div className={styles.content}>
-          {exhibit.sede !== exhibit.name && (
-            <div className={styles.metaRow} style={{ color: `oklch(45% 0.1 ${hue})` }}>
-              <Icon name="mapPin" size={14} strokeWidth={1.8} />
-              {exhibit.sede}
+          {timeline.state !== 'perm' && (
+            <div className={styles.run}>
+              <span className={`sc ${styles.countdown}`}>{timeline.countdown}</span>
+              <Timeline timeline={timeline} size="lg" delay={600} />
+              <div className={`sc ${styles.runDates}`}>
+                <span>{timeline.startShort}</span>
+                <span className={styles.runEnd}>{timeline.endShort}</span>
+              </div>
             </div>
           )}
 
-          <div className={styles.metaRow} style={{ color: `oklch(45% 0.1 ${hue})` }}>
-            <Icon name={exhibit.isPermanent ? 'mostra-permanente' : 'calendar'} size={14} strokeWidth={1.8} />
-            {exhibit.dateRangeLabel}
-          </div>
-
-          <div className={styles.descBreve} style={{ color: `oklch(40% 0.05 ${hue})` }}>{exhibit.descrizioneBreve}</div>
-          <div className={styles.descLunga}>{exhibit.descrizioneLunga}</div>
+          <p className={styles.descBreve}>{exhibit.descrizioneBreve}</p>
+          {exhibit.descrizioneLunga && <p className={styles.descLunga}>{exhibit.descrizioneLunga}</p>}
 
           <div className={styles.actions}>
             <Pill as="a" href={exhibit.mapsUrl} target="_blank" rel="noreferrer" variant="primary">
-              <Icon name="mapPin" size={16} />
-              Portami qui!
+              Portami qui
             </Pill>
-            <Pill as="a" href={exhibit.sitoWeb} target="_blank" rel="noreferrer" variant="outline">
-              Approfondisci
-              <Icon name="arrowUpRight" size={14} />
-            </Pill>
+            {exhibit.sitoWeb && (
+              <Pill as="a" href={exhibit.sitoWeb} target="_blank" rel="noreferrer" variant="outline">
+                Sito
+                <Icon name="arrowUpRight" size={16} />
+              </Pill>
+            )}
           </div>
         </div>
       </div>

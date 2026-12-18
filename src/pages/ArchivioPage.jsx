@@ -53,8 +53,8 @@ export default function ArchivioPage() {
   return (
     <PageShell>
       <div className={styles.topRow}>
-        <IconButton icon="back" to="/" label="Torna alla home" glass={false} />
-        <div className={styles.title}>{archiveTitle(filters)}</div>
+        <IconButton icon="back" to="/" label="Torna alla home" />
+        <h1 className={styles.title}>{archiveTitle(filters)}</h1>
       </div>
 
       <ListToolbar
@@ -69,14 +69,14 @@ export default function ArchivioPage() {
 
       {hasMore && (
         <div className={styles.loadMoreRow}>
-          <Pill variant="outline" onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}>Mostrami di più</Pill>
+          <Pill variant="outline" onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}>Mostra altre</Pill>
         </div>
       )}
 
       {filtered.length === 0 && (
-        <EmptyState iconName="search" title="Nessun risultato con questi filtri" desc="Prova a rimuovere qualche filtro attivo per vedere più mostre.">
+        <EmptyState iconName="searchX" title="Nessun risultato con questi filtri" desc="Prova a togliere qualche filtro per vedere più mostre.">
           <Pill variant="outline" small onClick={handleClear}>Cancella filtri</Pill>
-          <Pill as={Link} to="/" variant="primary" small>Portami in home</Pill>
+          <Pill as={Link} to="/" variant="primary" small>Torna alla home</Pill>
         </EmptyState>
       )}
 

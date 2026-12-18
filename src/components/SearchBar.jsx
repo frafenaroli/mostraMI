@@ -2,9 +2,8 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styles from './SearchBar.module.css';
 import { Icon } from '../icons/Icon';
-import { Pill } from './Pill';
 
-export function SearchBar({ onSurprise }) {
+export function SearchBar() {
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
 
@@ -14,30 +13,19 @@ export function SearchBar({ onSurprise }) {
   }
 
   return (
-    <form className={styles.wrap} onSubmit={handleSubmit}>
-      <div className={styles.desktopRow}>
-        <div className={styles.inputRow}>
-          <Icon name="search" size={16} color="oklch(46% 0.015 40)" />
-          <input
-            className={styles.input}
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Cerca per luogo, artista o parola chiave…"
-            aria-label="Cerca mostre, musei o gallerie"
-          />
-        </div>
-        <div className={styles.buttonRow}>
-          <Pill type="button" variant="secondary" onClick={onSurprise}>
-            <Icon name="sparkles" size={15} strokeWidth={1.6} />
-            Stupiscimi!
-          </Pill>
-          <Pill type="submit" variant="primary" className={styles.cercaButton}>
-            <Icon name="search" size={15} />
-            Cerca
-          </Pill>
-        </div>
-      </div>
+    <form className={styles.field} onSubmit={handleSubmit} role="search">
+      <Icon name="search" size={18} color="var(--color-text-muted)" />
+      <input
+        className={styles.input}
+        type="text"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="Cerca un luogo o un artista"
+        aria-label="Cerca mostre, musei o gallerie"
+      />
+      <button type="submit" className={`press ${styles.submit}`} aria-label="Cerca">
+        <Icon name="arrowRight" size={18} />
+      </button>
     </form>
   );
 }

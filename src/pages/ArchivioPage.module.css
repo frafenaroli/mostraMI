@@ -2,26 +2,25 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 20px 22px 0;
+  padding: 24px var(--page-pad) 0;
 }
 
 .title {
-  font: 500 22px var(--font-serif);
-  font-style: italic;
-  color: var(--color-text-strong);
+  font: 400 26px/1.15 var(--font-serif);
+  color: var(--color-text);
 }
 
 .loadMoreRow {
   display: flex;
   justify-content: center;
-  padding: 2px 0 22px;
+  padding: 8px 0 40px;
 }
 
 @media (min-width: 900px) {
   .topRow {
-    padding: 28px 52px 0;
+    padding-top: 32px;
   }
   .title {
-    font-size: 28px;
+    font-size: 36px;
   }
 }

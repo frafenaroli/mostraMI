@@ -1,70 +1,46 @@
-.wrap {
-  position: relative;
-  padding: 34px 22px 0;
-}
-
-.inputRow {
+.field {
   display: flex;
   align-items: center;
   gap: 10px;
-  background: var(--color-surface-glass);
-  backdrop-filter: blur(16px);
-  border: 1px solid var(--color-border-glass);
-  border-radius: var(--radius-pill);
-  padding: 14px 18px;
-  box-shadow: var(--shadow-soft);
-  margin-bottom: 12px;
+  height: 52px;
+  padding: 0 4px 0 16px;
+  background: var(--color-surface);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.field:focus-within {
+  box-shadow: 0 0 0 2px var(--viola-600);
 }
 
 .input {
+  flex: 1;
+  min-width: 0;
   border: none;
   outline: none;
   background: none;
-  flex: 1;
-  min-width: 0;
-  font: 400 13.5px var(--font-sans);
+  font: 400 15px var(--font-sans);
   color: var(--color-text);
 }
+
 .input::placeholder {
-  color: var(--color-text-quiet);
+  color: var(--color-text-muted);
 }
 
-.buttonRow {
+.submit {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 10px;
+  background: var(--viola-900);
+  color: #FFFFFF;
   display: flex;
-  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
 }
 
-.buttonRow > * {
-  flex: 1;
-}
-
-@media (min-width: 900px) {
-  .wrap {
-    padding: 0 52px 20px;
-  }
-  .inputRow {
-    flex: 1;
-    min-width: 260px;
-    max-width: 480px;
-    padding: 15px 22px;
-    margin-bottom: 0;
-  }
-  .input {
-    font-size: 14.5px;
-  }
-  .buttonRow {
-    display: contents;
-  }
-  .buttonRow > * {
-    flex: none;
-  }
-  .desktopRow {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    flex-wrap: wrap;
-  }
-  .cercaButton {
-    display: none;
-  }
+.submit:hover {
+  background: var(--viola-700);
 }

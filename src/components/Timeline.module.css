@@ -1,0 +1,56 @@
+.track {
+  position: relative;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--viola-100);
+}
+
+.perm {
+  background: var(--color-hairline);
+}
+
+.fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 2px;
+  background: var(--viola-600);
+  transform-origin: left center;
+  animation: draw 0.9s var(--ease-out) backwards;
+}
+
+.dot {
+  position: absolute;
+  top: -3px;
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  border-radius: 50%;
+  background: var(--viola-700);
+  animation: pop 1.2s var(--ease-pop) backwards;
+}
+
+.soon .dot {
+  background: var(--viola-200);
+}
+
+.lg {
+  height: 3px;
+}
+
+.lg .dot {
+  top: -4px;
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+}
+
+@keyframes draw {
+  from { transform: scaleX(0); }
+}
+
+@keyframes pop {
+  0%, 55% { transform: scale(0); }
+  100% { transform: scale(1); }
+}

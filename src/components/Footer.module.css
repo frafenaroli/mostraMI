@@ -1,34 +1,13 @@
 .footer {
-  position: relative;
-  margin-top: 10px;
-  padding: 16px 22px 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-}
-
-.copy {
-  font: 400 11.5px/1.6 var(--font-sans);
-  color: var(--color-text-soft);
+  padding: 32px var(--page-pad) 40px;
   text-align: center;
-}
-
-/* Claude Code icon sized to match the ❤️ emoji next to it. The source PNG
-   has transparent padding, so it needs a larger box to look the same height. */
-.ccLogo {
-  height: 1.5em;
-  width: auto;
-  vertical-align: -0.4em;
-  display: inline-block;
+  font: 400 12px/1.6 var(--font-sans);
+  color: var(--color-text-muted);
 }
 
 @media (min-width: 900px) {
   .footer {
-    margin-top: 44px;
-    padding: 26px 52px;
-  }
-  .copy {
-    font-size: 12px;
+    text-align: left;
+    padding-top: 48px;
   }
 }

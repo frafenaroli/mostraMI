@@ -1,7 +1,7 @@
 import {
   Ticket, Landmark, Image, Infinity as InfinityIcon, Box, MapPin, Tag,
   Search, X, ArrowLeft, ArrowUpRight, ArrowRight, ChevronRight, ChevronDown,
-  Sparkle, Clock, Calendar, Filter, SearchX, LayoutGrid, Droplet,
+  Clock, Calendar, Filter, SearchX, LayoutGrid, Droplet, Dices, Shuffle,
 } from 'lucide-react';
 
 // Semantic name -> lucide-react component. Keeps call sites (<Icon name="mostra" />)
@@ -22,7 +22,8 @@ const ICONS = {
   arrowRight: ArrowRight,
   chevronRight: ChevronRight,
   chevronDown: ChevronDown,
-  sparkles: Sparkle,
+  dices: Dices,
+  shuffle: Shuffle,
   clock: Clock,
   calendar: Calendar,
   mapPin: MapPin,
@@ -31,7 +32,7 @@ const ICONS = {
   droplet: Droplet,
 };
 
-export function Icon({ name, size = 20, color = 'currentColor', strokeWidth = 2, style, className }) {
+export function Icon({ name, size = 20, color = 'currentColor', strokeWidth = 1.5, style, className }) {
   const Cmp = ICONS[name];
   if (!Cmp) return null;
   return <Cmp size={size} color={color} strokeWidth={strokeWidth} style={style} className={className} aria-hidden="true" />;

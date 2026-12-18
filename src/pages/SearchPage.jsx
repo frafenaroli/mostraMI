@@ -43,27 +43,27 @@ export default function SearchPage() {
     ? `Nessun risultato per "${query}"${activeFilterCount ? ' con questi filtri' : ''}`
     : 'Nessun risultato con questi filtri';
   const emptyDesc = activeFilterCount
-    ? 'Prova a rimuovere qualche filtro attivo per vedere più risultati.'
-    : 'Prova con un altro termine, oppure esplora tutte le mostre disponibili.';
+    ? 'Prova a togliere qualche filtro per vedere più risultati.'
+    : 'Prova con un altro nome, oppure guarda tutte le mostre.';
 
   return (
     <PageShell>
       <div className={styles.topRow}>
-        <IconButton icon="back" to="/" label="Torna alla home" glass={false} />
+        <IconButton icon="back" to="/" label="Torna alla home" />
         <div className={styles.inputRow}>
-          <Icon name="search" size={15} color="oklch(46% 0.015 40)" />
+          <Icon name="search" size={18} color="var(--color-text-muted)" />
           <input
             className={styles.input}
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Cerca luogo, artista, keyword…"
+            placeholder="Cerca un luogo o un artista"
             aria-label="Cerca mostre, musei o gallerie"
             autoFocus
           />
           {query && (
             <button className={styles.clearBtn} onClick={() => setQuery('')} aria-label="Cancella ricerca">
-              <Icon name="close" size={13} color="var(--color-icon-quiet)" />
+              <Icon name="close" size={18} />
             </button>
           )}
         </div>
@@ -84,7 +84,7 @@ export default function SearchPage() {
           {(activeFilterCount > 0 || query) && (
             <Pill variant="outline" small onClick={() => { setFilters(EMPTY_FILTERS); setQuery(''); }}>Cancella ricerca</Pill>
           )}
-          <Pill as={Link} to="/" variant="primary" small>Portami in home</Pill>
+          <Pill as={Link} to="/" variant="primary" small>Torna alla home</Pill>
         </EmptyState>
       )}
 

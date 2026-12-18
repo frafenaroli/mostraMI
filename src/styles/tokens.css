@@ -1,44 +1,57 @@
 :root {
+  /* Viola: one family for the whole app. 50 is the page, 100 the timeline
+     track and the popup band, 600 the accent, 900 the Stupiscimi block. */
+  --viola-50: #F4F0F7;
+  --viola-100: #E9E0F1;
+  --viola-200: #D8C8E6;
+  --viola-600: #6E3D99;
+  --viola-700: #57307A;
+  --viola-900: #3A2047;
+
   /* Surfaces */
-  --color-bg: oklch(96% 0.012 70);
-  --color-surface: oklch(99% 0 0);
-  --color-surface-glass: oklch(99% 0 0 / 0.78);
-  --color-surface-glass-card: oklch(99% 0 0 / 0.72);
-  --color-surface-glass-strong: oklch(99% 0 0 / 0.85);
-  --color-border: oklch(90% 0.008 60);
-  --color-border-soft: oklch(89% 0.008 60);
-  --color-border-glass: oklch(100% 0 0 / 0.6);
-  --color-scrim: oklch(18% 0.01 40 / 0.5);
+  --color-bg: var(--viola-50);
+  --color-surface: #FFFFFF;
+  --color-hairline: rgba(40, 25, 55, 0.08);
+  --color-border: rgba(40, 25, 55, 0.16);
+  --color-scrim: rgba(46, 28, 60, 0.62);
 
-  /* Text */
-  --color-text-strong: oklch(20% 0.02 40);
-  --color-text: oklch(22% 0.02 40);
-  --color-text-muted: oklch(45% 0.015 40);
-  --color-text-soft: oklch(48% 0.015 40);
-  --color-text-quiet: oklch(50% 0.015 40);
-  --color-text-faint: oklch(46% 0.015 40);
-  --color-icon-quiet: oklch(60% 0.01 60);
+  /* Text: three roles */
+  --color-text: #26202B;
+  --color-text-secondary: #5B5463;
+  --color-text-muted: #736B7B;
+  --color-text-on-dark: #F4F0F7;
+  --color-text-on-dark-soft: #DCCBE3;
 
-  /* Accent gradient (mood: sobrio) */
-  --gradient-accent: linear-gradient(135deg, oklch(65% 0.14 20), oklch(65% 0.12 300));
-  --aura-rosa: oklch(88% 0.07 20 / 0.55);
-  --aura-lilla: oklch(87% 0.06 300 / 0.5);
-  --aura-pesca: oklch(90% 0.07 55 / 0.5);
+  /* Meaning */
+  --color-abbonamento: #3F8A60;
+  --color-fai: #2F7FA0;
+  --color-dissetami: #2F7FA0;
 
-  /* Type-specific (luogo) accent, used for the popup aura */
-  --accent-mostra: oklch(82% 0.11 20 / 0.9);
-
-  /* Shadows */
-  --shadow-glass: 0 6px 20px oklch(0% 0 0 / 0.04);
-  --shadow-soft: 0 4px 20px oklch(0% 0 0 / 0.05);
-  --shadow-modal: 0 24px 60px oklch(0% 0 0 / 0.35);
-  --shadow-sheet: 0 -10px 40px oklch(0% 0 0 / 0.3);
+  /* Depth */
+  --shadow-card: 0 0 0 1px rgba(40, 25, 55, 0.06), 0 2px 6px rgba(40, 25, 55, 0.04);
+  --shadow-card-hover: 0 0 0 1px rgba(40, 25, 55, 0.1), 0 6px 16px rgba(40, 25, 55, 0.08);
+  --shadow-modal: 0 16px 40px rgba(30, 15, 45, 0.28);
 
   /* Type */
   --font-serif: 'Fraunces', serif;
   --font-sans: 'Poppins', sans-serif;
 
+  /* Radius */
+  --radius-control: 12px;
+  --radius-card: 20px;
+  --radius-modal: 24px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-pop: cubic-bezier(0.3, 1.5, 0.5, 1);
+
   /* Layout */
   --page-max-width: 1280px;
-  --radius-pill: 100px;
+  --page-pad: 24px;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --page-pad: 48px;
+  }
 }

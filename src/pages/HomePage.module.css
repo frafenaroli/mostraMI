@@ -1,6 +1,37 @@
+.top {
+  padding: 40px var(--page-pad) 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 12px;
+}
+
+@media (min-width: 900px) {
+  .top {
+    padding-top: 56px;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    column-gap: 48px;
+    row-gap: 24px;
+    align-items: end;
+  }
+  .intro {
+    margin-bottom: 0;
+    gap: 32px;
+  }
+  .links {
+    grid-column: 1 / -1;
+  }
+}
+
 .status {
-  padding: 80px 22px;
+  padding: 80px var(--page-pad);
   text-align: center;
   font: 400 14px var(--font-sans);
-  color: var(--color-text-soft);
+  color: var(--color-text-secondary);
 }

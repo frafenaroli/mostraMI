@@ -13,17 +13,6 @@ export const LUOGO_LABELS = {
   altro: 'Altro',
 };
 
-// Hue components behind LUOGO_COLORS, used to color-code the popup's aura per luogo type.
-export const LUOGO_HUES = {
-  mostra: 20,
-  museo: 40,
-  galleria: 300,
-  'mostra-permanente': 190,
-  installazione: 80,
-  monumento: 250,
-  altro: 60,
-};
-
 export const TEMA_LABELS = {
   arte: 'Arte',
   scienza: 'Scienza',
@@ -34,21 +23,17 @@ export const TEMA_LABELS = {
   altro: 'Altro',
 };
 
-// Per-luogo color ramps (oklch), ported 1:1 from the approved design.
-export const LUOGO_COLORS = {
-  mostra: { solid: 'oklch(50% 0.14 20)', light: 'oklch(94% 0.03 20)', fg: 'oklch(50% 0.14 20)', border: 'oklch(88% 0.05 20)' },
-  museo: { solid: 'oklch(46% 0.03 40)', light: 'oklch(94% 0.02 40)', fg: 'oklch(46% 0.03 40)', border: 'oklch(87% 0.02 40)' },
-  galleria: { solid: 'oklch(48% 0.12 300)', light: 'oklch(94% 0.025 300)', fg: 'oklch(48% 0.12 300)', border: 'oklch(88% 0.045 300)' },
-  'mostra-permanente': { solid: 'oklch(48% 0.1 190)', light: 'oklch(94% 0.025 190)', fg: 'oklch(48% 0.1 190)', border: 'oklch(88% 0.045 190)' },
-  installazione: { solid: 'oklch(55% 0.13 80)', light: 'oklch(94% 0.03 80)', fg: 'oklch(50% 0.13 80)', border: 'oklch(88% 0.05 80)' },
-  monumento: { solid: 'oklch(48% 0.1 250)', light: 'oklch(94% 0.025 250)', fg: 'oklch(48% 0.1 250)', border: 'oklch(88% 0.045 250)' },
-  altro: { solid: 'oklch(45% 0.015 60)', light: 'oklch(93% 0.006 60)', fg: 'oklch(45% 0.015 60)', border: 'oklch(86% 0.008 60)' },
+// One dot colour per luogo type, all at the same lightness and chroma so they
+// read as one set next to the violet accent.
+export const LUOGO_DOTS = {
+  mostra: '#B4535B',
+  museo: '#8C6A55',
+  galleria: '#7E55AD',
+  'mostra-permanente': '#3F8A86',
+  installazione: '#9C7A2A',
+  monumento: '#4E6FAD',
+  altro: '#7A7380',
 };
-
-// Tema badges are uniformly "lilla" regardless of the specific tema (as approved in the design).
-export const TEMA_COLOR = { light: 'oklch(94% 0.025 300)', fg: 'oklch(48% 0.12 300)', border: 'oklch(88% 0.045 300)' };
-export const ABBONAMENTO_COLOR = { light: 'oklch(94% 0.03 150)', fg: 'oklch(45% 0.09 150)', border: 'oklch(88% 0.05 150)' };
-export const FAI_COLOR = { light: 'oklch(94% 0.03 210)', fg: 'oklch(46% 0.1 210)', border: 'oklch(88% 0.05 210)' };
 
 // Threshold for the "ultimi giorni" badge, in days-until-dataFine.
 const ULTIMI_GIORNI_SOGLIA = 14;
@@ -85,37 +70,65 @@ export function buildMapsUrl(sede, indirizzo) {
 
 export function formatDateRange(dataInizio, dataFine) {
   const fmt = (d) => new Date(d).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
-  return `${fmt(dataInizio)} — ${fmt(dataFine)}`;
+  return `${fmt(dataInizio)} – ${fmt(dataFine)}`;
 }
 
-// Decorates a raw exhibit with derived display data: periodo, tag list, colors.
+const MS_PER_DAY = 1000 * 60 * 60 * 24;
+
+// "17 feb", plus the year when the date is far enough away to be ambiguous.
+function shortDate(d, today) {
+  const opts = { day: 'numeric', month: 'short' };
+  if (Math.abs(d - today) > 300 * MS_PER_DAY) opts.year = 'numeric';
+  return d.toLocaleDateString('it-IT', opts).replace('.', '');
+}
+
+function plural(n, one, many) {
+  return n === 1 ? one : `${n} ${many}`;
+}
+
+// Everything the timeline needs: how far the show has run, the short dates
+// either side, and a countdown line ("Chiude tra 61 giorni").
+function timelineFor(exhibit, permanent, today) {
+  if (permanent) return { state: 'perm', pct: 0, when: 'Sempre aperto', countdown: null };
+  const start = new Date(exhibit.dataInizio);
+  const end = new Date(exhibit.dataFine);
+  const startShort = shortDate(start, today);
+  const endShort = shortDate(end, today);
+  if (today < start) {
+    const days = Math.ceil((start - today) / MS_PER_DAY);
+    return {
+      state: 'soon', pct: 0, startShort, endShort, when: `Dal ${startShort}`,
+      countdown: days <= 1 ? 'Apre domani' : `Apre tra ${days} giorni`,
+    };
+  }
+  const total = Math.max(end - start, MS_PER_DAY);
+  const pct = Math.min(1, Math.max(0, (today - start) / total));
+  const daysLeft = Math.ceil((end - today) / MS_PER_DAY);
+  let countdown;
+  if (daysLeft <= 0) countdown = 'Ultimo giorno';
+  else if (daysLeft === 1) countdown = 'Chiude domani';
+  else countdown = `Chiude tra ${plural(daysLeft, 'un giorno', 'giorni')}`;
+  return { state: 'run', pct, startShort, endShort, when: `Fino al ${endShort}`, countdown };
+}
+
+// Decorates a raw exhibit with derived display data: periodo, labels, timeline.
 export function decorateExhibit(exhibit, today = new Date()) {
   const periodo = getPeriodo(exhibit, today);
   const permanent = isPermanent(exhibit);
-  const luogoColor = LUOGO_COLORS[exhibit.luogo] || LUOGO_COLORS.altro;
-  const luogoHue = LUOGO_HUES[exhibit.luogo] ?? 60;
-  // `aura` is a light, airy pastel per tag used for the popup's blobs: light
-  // colours stay light where they overlap, so several never mix into grey mud.
-  const tags = [
-    { id: 'luogo', label: LUOGO_LABELS[exhibit.luogo] || exhibit.luogo, light: luogoColor.light, fg: luogoColor.fg, border: luogoColor.border, aura: `oklch(83% 0.11 ${luogoHue})` },
-    { id: 'tema', label: TEMA_LABELS[exhibit.tema] || exhibit.tema, light: TEMA_COLOR.light, fg: TEMA_COLOR.fg, border: TEMA_COLOR.border, aura: 'oklch(83% 0.11 300)' },
-  ];
-  if (exhibit.abbonamentoLombardia) {
-    tags.push({ id: 'abbonamento', label: 'Abb. Lombardia', light: ABBONAMENTO_COLOR.light, fg: ABBONAMENTO_COLOR.fg, border: ABBONAMENTO_COLOR.border, aura: 'oklch(82% 0.12 150)' });
-  }
-  if (exhibit.beneFai) {
-    tags.push({ id: 'fai', label: 'Bene FAI', light: FAI_COLOR.light, fg: FAI_COLOR.fg, border: FAI_COLOR.border, aura: 'oklch(82% 0.12 210)' });
-  }
+  const luogoLabel = LUOGO_LABELS[exhibit.luogo] || exhibit.luogo;
+  const temaLabel = TEMA_LABELS[exhibit.tema] || exhibit.tema;
   return {
     ...exhibit,
     periodo,
     isPermanent: permanent,
     isUltimiGiorni: !permanent && periodo === 'ultimi-giorni',
     isInArrivo: !permanent && periodo === 'in-arrivo',
-    tags,
-    luogoColor,
+    meta: `${luogoLabel} · ${temaLabel}`,
+    dot: LUOGO_DOTS[exhibit.luogo] || LUOGO_DOTS.altro,
+    badge: exhibit.abbonamentoLombardia ? 'Abbonamento' : exhibit.beneFai ? 'Bene FAI' : '',
+    timeline: timelineFor(exhibit, permanent, today),
     mapsUrl: buildMapsUrl(exhibit.sede, exhibit.indirizzo),
-    dateRangeLabel: permanent ? 'Permanente' : formatDateRange(exhibit.dataInizio, exhibit.dataFine),
+    dateRangeLabel: permanent ? 'Sempre aperto' : formatDateRange(exhibit.dataInizio, exhibit.dataFine),
   };
 }
 

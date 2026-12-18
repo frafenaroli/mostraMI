@@ -1,50 +1,59 @@
 .topRow {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 20px 22px 0;
+  gap: 12px;
+  padding: 24px var(--page-pad) 0;
 }
 
 .inputRow {
+  flex: 1;
   display: flex;
   align-items: center;
   gap: 10px;
+  height: 48px;
+  padding: 0 4px 0 16px;
   background: var(--color-surface);
-  border: 1.5px solid var(--color-border-soft);
-  border-radius: var(--radius-pill);
-  padding: 11px 16px;
-  flex: 1;
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.inputRow:focus-within {
+  box-shadow: 0 0 0 2px var(--viola-600);
 }
 
 .input {
+  flex: 1;
+  min-width: 0;
   border: none;
   outline: none;
   background: none;
-  flex: 1;
-  min-width: 0;
-  font: 400 13.5px var(--font-sans);
+  font: 400 15px var(--font-sans);
   color: var(--color-text);
 }
 
-.clearBtn {
-  border: none;
-  background: none;
-  cursor: pointer;
-  display: flex;
-  padding: 0;
+.input::placeholder {
+  color: var(--color-text-muted);
 }
 
-.loadMoreRow {
+.clearBtn {
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 20px;
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
   display: flex;
+  align-items: center;
   justify-content: center;
-  padding: 2px 0 22px;
+  padding: 0;
 }
 
 @media (min-width: 900px) {
   .topRow {
-    padding: 28px 52px 0;
+    padding-top: 32px;
   }
   .inputRow {
-    max-width: 480px;
+    max-width: 560px;
   }
 }

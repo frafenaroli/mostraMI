@@ -1,11 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useExhibitsData } from '../lib/ExhibitsContext';
 import { PageShell } from '../components/PageShell';
 import { Header } from '../components/Header';
 import { Hero } from '../components/Hero';
 import { SearchBar } from '../components/SearchBar';
-import { SurpriseBanner } from '../components/SurpriseBanner';
-import { ArchiveBanner } from '../components/ArchiveBanner';
+import { SurpriseBlock } from '../components/SurpriseBlock';
+import { ArchiveLinks } from '../components/ArchiveLinks';
 import { CarouselSection } from '../components/CarouselSection';
 import { SisterAppBanner } from '../components/SisterAppBanner';
 import { Footer } from '../components/Footer';
@@ -22,10 +22,17 @@ function pick6(list) {
   return a.slice(0, 6);
 }
 
+// The cascade entrance plays once per session, not on every return home.
+let hasAnimated = false;
+
 export default function HomePage() {
   const { status, exhibits, error } = useExhibitsData();
   const [surpriseId, setSurpriseId] = useState(null);
-  const [lastSurpriseId, setLastSurpriseId] = useState(null);
+  const [spin, setSpin] = useState(0);
+  const [animate] = useState(() => !hasAnimated);
+  useEffect(() => {
+    if (status === 'ready') hasAnimated = true;
+  }, [status]);
 
   const sections = useMemo(() => {
     if (!exhibits.length) return [];
@@ -36,51 +43,65 @@ export default function HomePage() {
     ].filter((s) => s.items.length > 0);
   }, [exhibits]);
 
+  const abbonamentoCount = useMemo(() => exhibits.filter((e) => e.abbonamentoLombardia).length, [exhibits]);
   const surprise = surpriseId ? exhibits.find((e) => e.id === surpriseId) : null;
 
   function handleSurprise() {
     if (!exhibits.length) return;
-    let candidates = exhibits;
-    if (lastSurpriseId && exhibits.length > 1) {
-      candidates = exhibits.filter((e) => e.id !== lastSurpriseId);
-    }
+    const candidates = exhibits.length > 1 ? exhibits.filter((e) => e.id !== surpriseId) : exhibits;
     const pick = candidates[Math.floor(Math.random() * candidates.length)];
     setSurpriseId(pick.id);
-    setLastSurpriseId(pick.id);
+    setSpin((n) => n + 1);
   }
 
-  if (status === 'loading') {
+  if (status !== 'ready') {
     return (
-      <PageShell aura>
+      <PageShell>
         <Header />
-        <div className={styles.status}>Caricamento mostre…</div>
+        <div className={styles.status}>
+          {status === 'loading'
+            ? 'Caricamento mostre…'
+            : `Non riesco a caricare le mostre in questo momento${error ? ` (${error.message})` : ''}`}
+        </div>
       </PageShell>
     );
   }
 
-  if (status === 'error') {
-    return (
-      <PageShell aura>
-        <Header />
-        <div className={styles.status}>Non riesco a caricare le mostre in questo momento.{error ? ` (${error.message})` : ''}</div>
-      </PageShell>
-    );
-  }
+  const rise = animate ? 'rise' : '';
+  const at = (ms) => ({ animationDelay: `${ms}ms` });
 
   return (
-    <PageShell aura>
+    <PageShell>
       <Header />
-      <Hero />
-      <SearchBar onSurprise={handleSurprise} />
-      {surprise && <SurpriseBanner exhibit={surprise} onDismiss={() => setSurpriseId(null)} />}
-      <ArchiveBanner />
-      {sections.map((section) => (
+      <div className={styles.top}>
+        <div className={`${styles.intro} ${rise}`}>
+          <Hero />
+          <SearchBar />
+        </div>
+        <SurpriseBlock
+          className={`${styles.surprise} ${rise}`}
+          style={at(80)}
+          total={exhibits.length}
+          pick={surprise}
+          spin={spin}
+          onShuffle={handleSurprise}
+        />
+        <ArchiveLinks
+          className={`${styles.links} ${rise}`}
+          style={at(140)}
+          total={exhibits.length}
+          abbonamento={abbonamentoCount}
+        />
+      </div>
+      {sections.map((section, i) => (
         <CarouselSection
           key={section.title}
           title={section.title}
           items={section.items}
           linkTo={section.linkTo}
           linkLabel={section.link}
+          animate={animate}
+          delay={animate ? 200 + i * 90 : 0}
         />
       ))}
       <SisterAppBanner />

@@ -1,148 +1,171 @@
 .scrim {
   position: fixed;
   inset: 0;
-  background: var(--color-scrim);
   z-index: 50;
+  background: var(--color-scrim);
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
+  padding: 12px;
   overflow-y: auto;
+  animation: fade 0.3s ease-out backwards;
 }
 
 .popup {
   position: relative;
   width: 100%;
   max-width: 480px;
+  margin: auto;
   background: var(--color-surface);
-  border-radius: 26px;
+  border-radius: var(--radius-modal);
   overflow: hidden;
   box-shadow: var(--shadow-modal);
-  margin: auto;
+  animation: sheet 0.55s var(--ease-out) 0.05s backwards;
 }
 
-/* Soft, subtle color blobs — one per tag — scattered around the card edges.
-   The rounded clip (matching the popup) keeps the blurred blobs from bleeding
-   past the corners on browsers that don't clip filtered layers by radius. */
-.auras {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+.band {
+  position: relative;
   overflow: hidden;
-  border-radius: 26px;
+  background: var(--viola-100);
+  padding: 20px 24px 44px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.aura {
+/* The luogo icon, large and faint, cut by the band's corner. */
+.watermark {
   position: absolute;
-  width: 300px;
-  height: 240px;
-  border-radius: 50%;
-  filter: blur(52px);
-  opacity: 0.6;
+  right: -12px;
+  bottom: -28px;
+  opacity: 0.12;
+  pointer-events: none;
+  animation: mark 0.9s var(--ease-out) 0.25s backwards;
 }
 
-.aura:nth-child(1) {
-  top: -110px;
-  left: -70px;
-}
-
-.aura:nth-child(2) {
-  top: -130px;
-  right: -70px;
-}
-
-.aura:nth-child(3) {
-  bottom: -140px;
-  left: -60px;
-}
-
-.aura:nth-child(4) {
-  bottom: -120px;
-  right: -80px;
-}
-
-.closeRow {
-  position: absolute;
-  top: 26px;
-  right: 20px;
-  z-index: 3;
-}
-
-/* Plain close icon, vertically centered with the tag row — no background. */
 .closeBtn {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: 22px;
+  background: transparent;
+  color: var(--viola-700);
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border: none;
-  background: none;
   cursor: pointer;
 }
 
-.titleRow {
-  position: relative;
-  padding: 28px 24px 0;
+.closeBtn:hover {
+  background: rgba(87, 48, 122, 0.08);
 }
 
-.tags {
-  display: flex;
-  gap: 6px;
-  margin-bottom: 12px;
-  flex-wrap: wrap;
-  /* Reserve room for the close button so wide tags never run under it. */
-  padding-right: 34px;
+.meta {
+  position: relative;
+  min-height: 20px;
+  padding-right: 40px;
+  color: var(--viola-700);
 }
 
 .name {
-  font: 600 19px/1.32 var(--font-serif);
+  position: relative;
+  font: 500 28px/1.12 var(--font-serif);
   color: var(--color-text);
 }
 
-.content {
-  position: relative;
-  padding: 16px 24px 28px;
+.body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
-.metaRow {
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font: 400 14px/1.4 var(--font-sans);
+}
+
+.fact {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.fact dt {
+  width: 18px;
+  height: 20px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
-  gap: 6px;
-  margin-bottom: 8px;
-  font: 600 12.5px var(--font-sans);
-  color: var(--color-text);
+  justify-content: center;
 }
 
-.metaRow:last-of-type {
-  margin-bottom: 16px;
+.factDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.run {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--viola-50);
+}
+
+.countdown {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--viola-600);
+}
+
+.runDates {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.runEnd {
+  color: var(--color-text);
+  font-weight: 500;
 }
 
 .descBreve {
-  font: 500 14px/1.55 var(--font-sans);
+  margin-top: 8px;
+  font: 400 18px/1.4 var(--font-serif);
   color: var(--color-text);
-  margin-bottom: 16px;
 }
 
 .descLunga {
   font: 400 14px/1.65 var(--font-sans);
-  color: var(--color-text-muted);
-  margin-bottom: 28px;
+  color: var(--color-text-secondary);
 }
 
 .actions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
+  margin-top: 12px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+  gap: 8px;
 }
 
-.actions > * {
-  width: 100%;
+@keyframes sheet {
+  from { opacity: 0; transform: translateY(40px); }
 }
 
-.status {
-  padding: 80px 22px;
-  text-align: center;
-  font: 400 14px var(--font-sans);
-  color: var(--color-text-soft);
+@keyframes mark {
+  from { opacity: 0; transform: translateX(24px); }
+}
+
+@media (min-width: 900px) {
+  .scrim {
+    padding: 32px;
+  }
 }

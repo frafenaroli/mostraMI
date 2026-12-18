@@ -1,50 +1,57 @@
 .section {
-  position: relative;
-  padding: 14px 0 0 22px;
+  margin-top: 40px;
 }
 
 .head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  margin-bottom: 14px;
-  padding-right: 22px;
+  padding: 0 var(--page-pad);
+  margin-bottom: 12px;
 }
 
 .title {
-  font: 500 17px var(--font-serif);
+  font: 500 21px var(--font-serif);
   color: var(--color-text);
 }
 
 .link {
-  font: 500 12px var(--font-sans);
-  color: var(--color-text-faint);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font: 400 13px var(--font-sans);
+  color: var(--color-text-secondary);
   text-decoration: none;
   white-space: nowrap;
+  align-self: center;
+}
+
+.link:hover {
+  color: var(--viola-600);
 }
 
 .track {
   display: flex;
-  gap: 14px;
+  gap: 12px;
   overflow-x: auto;
-  /* Generous bottom padding so the cards' drop shadow isn't clipped by the
-     scroll container (overflow-x forces overflow-y to clip as well). */
-  padding-bottom: 26px;
-  padding-right: 22px;
+  /* Room for the cards' shadow, which the scroll container would clip. */
+  padding: 4px var(--page-pad) 12px;
+  scroll-padding: 0 var(--page-pad);
+  scroll-snap-type: x proximity;
+}
+
+.track > * {
+  scroll-snap-align: start;
 }
 
 @media (min-width: 900px) {
   .section {
-    padding: 18px 52px 0;
+    margin-top: 48px;
   }
   .title {
-    font-size: 20px;
-  }
-  .link {
-    font-size: 13px;
+    font-size: 24px;
   }
   .track {
-    gap: 20px;
-    padding-right: 0;
+    gap: 16px;
   }
 }
