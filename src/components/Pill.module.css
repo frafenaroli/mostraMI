@@ -19,12 +19,12 @@
 }
 
 .primary {
-  background: var(--viola-600);
+  background: var(--pill-bg, var(--viola-600));
   color: #FFFFFF;
 }
 
 .primary:hover {
-  background: var(--viola-700);
+  background: var(--pill-bg-hover, var(--viola-700));
 }
 
 .outline {

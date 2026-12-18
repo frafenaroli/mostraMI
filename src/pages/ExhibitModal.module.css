@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: var(--color-scrim);
+  background: var(--cat-scrim, var(--color-scrim));
   display: flex;
   padding: 12px;
   overflow-y: auto;
@@ -24,7 +24,7 @@
 .band {
   position: relative;
   overflow: hidden;
-  background: var(--viola-100);
+  background: var(--cat-band, var(--viola-100));
   padding: 20px 24px 44px;
   display: flex;
   flex-direction: column;
@@ -36,7 +36,7 @@
   position: absolute;
   right: -12px;
   bottom: -28px;
-  opacity: 0.12;
+  opacity: 0.14;
   pointer-events: none;
   animation: mark 0.9s var(--ease-out) 0.25s backwards;
 }
@@ -52,7 +52,7 @@
   border: none;
   border-radius: 22px;
   background: transparent;
-  color: var(--viola-700);
+  color: var(--cat-ink, var(--viola-700));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -60,14 +60,14 @@
 }
 
 .closeBtn:hover {
-  background: rgba(87, 48, 122, 0.08);
+  background: color-mix(in srgb, var(--cat-ink, var(--viola-700)) 8%, transparent);
 }
 
 .meta {
   position: relative;
   min-height: 20px;
   padding-right: 40px;
-  color: var(--viola-700);
+  color: var(--cat-ink, var(--viola-700));
 }
 
 .name {
@@ -117,13 +117,13 @@
   gap: 10px;
   padding: 16px;
   border-radius: 10px;
-  background: var(--viola-50);
+  background: var(--cat-bg, var(--viola-50));
 }
 
 .countdown {
   font-size: 14px;
   font-weight: 500;
-  color: var(--viola-600);
+  color: var(--cat-accent, var(--viola-600));
 }
 
 .runDates {

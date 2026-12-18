@@ -5,6 +5,7 @@ import { Pill } from '../components/Pill';
 import { MetaLine } from '../components/MetaLine';
 import { Timeline } from '../components/Timeline';
 import { Icon } from '../icons/Icon';
+import { tintVars } from '../lib/exhibits';
 import styles from './ExhibitModal.module.css';
 
 export default function ExhibitModal() {
@@ -66,7 +67,7 @@ export default function ExhibitModal() {
   const { timeline } = exhibit;
 
   return (
-    <div className={styles.scrim} onClick={close}>
+    <div className={styles.scrim} style={tintVars(exhibit.luogo)} onClick={close}>
       <div
         className={styles.popup}
         role="dialog"
@@ -75,7 +76,7 @@ export default function ExhibitModal() {
         onClick={(e) => e.stopPropagation()}
       >
         <div className={styles.band}>
-          <Icon name={exhibit.luogo} size={136} strokeWidth={1} color="var(--viola-700)" className={styles.watermark} />
+          <Icon name={exhibit.luogo} size={136} strokeWidth={1} color="var(--cat-ink)" className={styles.watermark} />
           {closeButton}
           <MetaLine item={exhibit} className={styles.meta} />
           <h1 id="exhibit-title" className={styles.name}>{exhibit.name}</h1>

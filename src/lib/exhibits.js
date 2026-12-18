@@ -35,6 +35,37 @@ export const LUOGO_DOTS = {
   altro: '#7A7380',
 };
 
+// Per-luogo tints for the scheda: the band, the run block, the timeline, the
+// primary button and the scrim all take the colour of the luogo's dot.
+// accent keeps at least 5:1 against white; ink at least 7:1 against band.
+const t = (bg, band, track, accent, ink, scrim) => ({ bg, band, track, accent, ink, scrim });
+export const LUOGO_TINTS = {
+  mostra: t('#F9F3F3', '#F1DFE1', '#E5C8CA', '#B24F58', '#552529', 'rgba(53, 34, 36, 0.62)'),
+  museo: t('#F8F6F4', '#EEE7E2', '#DFD4CD', '#896853', '#4C3A2E', 'rgba(49, 42, 38, 0.62)'),
+  galleria: t('#F6F3F9', '#E8E0F0', '#D5C9E3', '#7E55AD', '#3C2853', 'rgba(43, 35, 52, 0.62)'),
+  'mostra-permanente': t('#F3F9F9', '#DFF1F0', '#C8E4E2', '#377875', '#265452', 'rgba(34, 52, 51, 0.62)'),
+  installazione: t('#FBF8F1', '#F5EDDB', '#EBDFC1', '#886A25', '#604B1A', 'rgba(57, 49, 30, 0.62)'),
+  monumento: t('#F3F5F9', '#DFE5F1', '#C8D2E4', '#4C6DA9', '#263654', 'rgba(34, 41, 52, 0.62)'),
+  altro: t('#F6F6F7', '#E8E7E9', '#D6D4D8', '#726C78', '#3D3A40', 'rgba(43, 42, 45, 0.62)'),
+};
+
+// CSS custom properties for a luogo's tint, set on the scheda's root.
+export function tintVars(luogo) {
+  const c = LUOGO_TINTS[luogo] || LUOGO_TINTS.altro;
+  return {
+    '--cat-bg': c.bg,
+    '--cat-band': c.band,
+    '--cat-accent': c.accent,
+    '--cat-ink': c.ink,
+    '--cat-scrim': c.scrim,
+    '--tl-track': c.track,
+    '--tl-fill': c.accent,
+    '--tl-dot': c.ink,
+    '--pill-bg': c.accent,
+    '--pill-bg-hover': c.ink,
+  };
+}
+
 // Threshold for the "ultimi giorni" badge, in days-until-dataFine.
 const ULTIMI_GIORNI_SOGLIA = 14;
 
