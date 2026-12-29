@@ -52,6 +52,8 @@
  {"sede": "BUILDING", "urls": ["https://building-gallery.com/mostre/"]},
  {"sede": "Memoriale della Shoah di Milano", "urls": ["https://memorialeshoah.it/"]},
  {"sede": "Spazio Leonardo", "urls": ["https://www.leonardoassicurazioni.it/"]},
+ {"sede": "Fondazione Luciana Matalon", "urls": ["https://www.fondazionematalon.org/"]},
+ {"sede": "Casa Museo Spazio Tadini", "urls": ["https://www.spaziotadini.com/"]},
  {"sede": "AGGREGATORE arte.it (5 pagine)", "urls": ["https://www.arte.it/calendario_mese.php?pro_nome=milano&lang=it&q=&p=1", "https://www.arte.it/calendario_mese.php?pro_nome=milano&lang=it&q=&p=2", "https://www.arte.it/calendario_mese.php?pro_nome=milano&lang=it&q=&p=3", "https://www.arte.it/calendario_mese.php?pro_nome=milano&lang=it&q=&p=4", "https://www.arte.it/calendario_mese.php?pro_nome=milano&lang=it&q=&p=5"]},
  {"sede": "AGGREGATORE mentelocale", "urls": ["https://www.mentelocale.it/milano/mostre/"]}
 ]
