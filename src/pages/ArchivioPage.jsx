@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useExhibitsData } from '../lib/ExhibitsContext';
 import { useFilters } from '../lib/useFilters';
@@ -14,7 +14,7 @@ import { Pill } from '../components/Pill';
 import { EMPTY_FILTERS, matchesFilters, sortExhibits, countActiveFilters, archiveTitle, filtersToParams } from '../lib/exhibits';
 import styles from './ArchivioPage.module.css';
 
-const PAGE_SIZE = 6;
+const PAGE_SIZE = 12;
 
 export default function ArchivioPage() {
   const { status, exhibits } = useExhibitsData();
@@ -30,6 +30,19 @@ export default function ArchivioPage() {
   );
   const visible = filtered.slice(0, visibleCount);
   const hasMore = filtered.length > visibleCount;
+
+  // Infinite scroll: load the next cards a screen before the end of the list.
+  // The button stays for browsers and keyboards that don't trigger it.
+  const moreRef = useRef(null);
+  useEffect(() => {
+    if (!hasMore || !moreRef.current) return undefined;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) setVisibleCount((c) => c + PAGE_SIZE);
+    }, { rootMargin: '0px 0px 800px 0px' });
+    observer.observe(moreRef.current);
+    return () => observer.disconnect();
+  }, [hasMore, visibleCount, status]);
+
   const activeFilterCount = countActiveFilters(filters);
   const mapQuery = filtersToParams(filters).toString();
 
@@ -63,7 +76,7 @@ export default function ArchivioPage() {
       {visible.length > 0 && <ResultsList items={visible} />}
 
       {hasMore && (
-        <div className={styles.loadMoreRow}>
+        <div ref={moreRef} className={styles.loadMoreRow}>
           <Pill variant="outline" onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}>Mostra altre</Pill>
         </div>
       )}
