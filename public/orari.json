@@ -115,8 +115,21 @@
       "05-01",
       "12-25"
     ],
-    "fonte": "https://www.milanofree.it/turismo/monumenti/castello-sforzesco-di-milano-storia-musei-orari-e-biglietti.html",
-    "verificato": null
+    "fonte": "https://www.milanocastello.it",
+    "verificato": "2027-01-01"
+  },
+  "Chiesa di San Vittore e 40 Martiri": {
+    "settimana": [
+      "",
+      "14:00-19:00",
+      "14:00-19:00",
+      "14:00-19:00",
+      "11:00-19:00",
+      "11:00-18:00",
+      "11:00-18:00"
+    ],
+    "fonte": "https://www.villepinart.com/contact-us",
+    "verificato": "2027-01-01"
   },
   "Cimitero Monumentale": {
     "settimana": [
@@ -146,6 +159,19 @@
       "2027-01-04/2027-01-06"
     ],
     "fonte": "https://www.fondazionearnaldopomodoro.it",
+    "verificato": "2027-01-01"
+  },
+  "Fondazione Luciana Matalon": {
+    "settimana": [
+      "",
+      "10:00-13:00, 14:00-19:00",
+      "10:00-13:00, 14:00-19:00",
+      "10:00-13:00, 14:00-19:00",
+      "10:00-13:00, 14:00-19:00",
+      "10:00-13:00, 14:00-19:00",
+      ""
+    ],
+    "fonte": "https://www.fondazionematalon.org/contatti/",
     "verificato": "2027-01-01"
   },
   "Fondazione Luigi Rovati - Museo d'Arte": {
@@ -249,6 +275,19 @@
     ],
     "fonte": "https://abbonamentomusei.it/en/spazio_espositivo/duomo-di-milano-museo-del-duomo-e-chiesa-di-san-gottardo-in-corte/",
     "verificato": null
+  },
+  "Leica Galerie Milano": {
+    "settimana": [
+      "",
+      "10:00-14:00, 15:00-19:00",
+      "10:00-14:00, 15:00-19:00",
+      "10:00-14:00, 15:00-19:00",
+      "10:00-14:00, 15:00-19:00",
+      "10:00-14:00, 15:00-19:00",
+      ""
+    ],
+    "fonte": "https://leica-camera.com/it-IT/leica-galleries/leica-gallery-milano",
+    "verificato": "2027-01-01"
   },
   "Leonardo3 Museum": {
     "settimana": [
@@ -619,6 +658,22 @@
     ],
     "fonte": "https://www.openstreetmap.org/copyright",
     "verificato": null
+  },
+  "Santa Maria delle Grazie": {
+    "settimana": [
+      "",
+      "08:15-19:00",
+      "08:15-19:00",
+      "08:15-19:00",
+      "08:15-19:00",
+      "08:15-19:00",
+      "08:15-19:00"
+    ],
+    "chiusure": [
+      "01-01"
+    ],
+    "fonte": "https://cenacolovinciano.org",
+    "verificato": "2027-01-01"
   },
   "Studio Museo Francesco Messina": {
     "settimana": [
