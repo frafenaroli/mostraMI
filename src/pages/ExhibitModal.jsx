@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams, useLocation } from 'react-router-dom';
 import { useExhibitsData } from '../lib/ExhibitsContext';
 import { Pill } from '../components/Pill';
-import { MetaLine } from '../components/MetaLine';
 import { LogoAbbonamento } from '../components/LogoAbbonamento';
 import { Timeline } from '../components/Timeline';
 import { Icon } from '../icons/Icon';
@@ -91,7 +90,7 @@ export default function ExhibitModal() {
         {closeButton}
         <div className={`${styles.band} ${foto ? styles.sottoFoto : ''}`}>
           {!foto && <Icon name={exhibit.luogo} size={136} strokeWidth={1} color="#FFFFFF" className={styles.watermark} />}
-          <MetaLine item={exhibit} className={styles.meta} />
+          <p className={styles.meta}>{exhibit.meta}</p>
           <h1 id="exhibit-title" className={styles.name}>{exhibit.titolo}</h1>
         </div>
 
