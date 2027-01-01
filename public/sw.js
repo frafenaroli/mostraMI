@@ -6,26 +6,28 @@
  *  - other same-origin static assets (hashed JS/CSS, fonts, icons, pictures): stale-while-revalidate.
  * URLs are relative to the SW scope, so the app works from any GitHub Pages subpath.
  */
-const VERSION = 'v7';
+const VERSION = 'v8';
 const SHELL_CACHE = `mostrami-shell-${VERSION}`;
 const ASSET_CACHE = `mostrami-assets-${VERSION}`;
 const DATA_CACHE = `mostrami-data-${VERSION}`;
 
 // App-shell essentials known by stable name (hashed assets are cached at runtime).
+// When an icon changes, raise its ?v= here, in index.html and in the manifest: with
+// the same address, browsers keep showing the copy they already have.
 const SHELL_ASSETS = [
   './',
   './index.html',
-  './manifest.webmanifest',
-  './favicon.svg',
-  './apple-touch-icon.png',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/icon-maskable-512.png',
+  './manifest.webmanifest?v=2',
+  './favicon.svg?v=2',
+  './apple-touch-icon.png?v=2',
+  './icons/icon-192.png?v=2',
+  './icons/icon-512.png?v=2',
+  './icons/icon-maskable-512.png?v=2',
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_ASSETS)).then(() => self.skipWaiting()),
+    caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_ASSETS.map((url) => new Request(url, { cache: 'reload' })))).then(() => self.skipWaiting()),
   );
 });
 

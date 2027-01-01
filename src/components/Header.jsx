@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom';
+import logo from '../assets/logo.svg';
 import styles from './Header.module.css';
 
-const LOGO_SRC = `${import.meta.env.BASE_URL}logo.svg`;
 
 export function Header() {
   return (
     <div className={styles.header}>
       <Link to="/" className={styles.logo} aria-label="MostraMI - home">
-        <img src={LOGO_SRC} alt="MostraMI" className={styles.logoImg} />
+        <img src={logo} alt="MostraMI" className={styles.logoImg} />
       </Link>
     </div>
   );
