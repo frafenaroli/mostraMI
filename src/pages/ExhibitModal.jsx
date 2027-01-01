@@ -84,7 +84,8 @@ export default function ExhibitModal() {
             className={styles.foto}
             src={foto.src}
             alt=""
-            style={{ objectPosition: foto.fuoco }}
+            /* The thumbnail is already there: it holds the place until the photo arrives. */
+            style={{ objectPosition: foto.fuoco, backgroundImage: `url("${foto.mini}")`, backgroundPosition: foto.fuoco }}
             onError={() => setFotoRotta(id)}
           />
         )}

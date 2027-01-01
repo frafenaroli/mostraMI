@@ -108,7 +108,7 @@ export function SurpriseBlock({ exhibits }) {
           const { item } = mazzo[posto];
           return (
             <div key={id} className={`${styles.carta} ${styles[POSTI[posto]]} ${esce && posto === 0 ? styles.esce : ''}`}>
-              <Anteprima key={item.id} item={item} className={styles.foto} />
+              <Anteprima key={item.id} item={item} subito className={styles.foto} />
             </div>
           );
         })}

@@ -12,8 +12,8 @@ export function CarouselSection({ title, items, linkTo, linkLabel, delay = 0, an
         </Link>
       </div>
       <div className={`${styles.track} hide-scrollbar`}>
-        {items.map((item) => (
-          <CarouselCard key={item.id} item={item} />
+        {items.map((item, i) => (
+          <CarouselCard key={item.id} item={item} subito={i < 2} />
         ))}
       </div>
     </section>

@@ -1,5 +1,7 @@
 import { LUOGO_TINTS } from './exhibits';
 
+const GRIGIO = [90, 0.004]; // hue and chroma for photos without a clear colour
+
 // The featured image for an exhibit: its own, else a photo of its venue, else
 // the stock photo of its tema.
 export function immaginePer(exhibit, { mostre = {}, sedi = {}, categorie = {} }) {
@@ -17,6 +19,12 @@ export function creditoImmagine({ autore, licenza, pagina, tipo }) {
   return `${CREDITI[tipo]}: ${chi}`;
 }
 
+// A light tone of the photo's main colour, shown while the photo loads.
+export function coloreAttesa({ colore }) {
+  const [hue, chroma] = colore || GRIGIO;
+  return `oklch(0.88 ${Math.min(chroma, 0.025)} ${hue})`;
+}
+
 // The scheda takes the photo's main colour, darkened so white text keeps at
 // least 7:1. Photos without a clear colour get a near-neutral grey; without a
 // photo the scheda takes the luogo's ink.
@@ -26,7 +34,7 @@ export function copertinaVars(exhibit) {
     const { ink } = LUOGO_TINTS[exhibit.luogo] || LUOGO_TINTS.altro;
     return { '--cop': ink, '--cop-fondo': `color-mix(in oklab, ${ink}, black 30%)` };
   }
-  const [hue, chroma] = img.colore || [90, 0.004];
+  const [hue, chroma] = img.colore || GRIGIO;
   return {
     '--cop': `oklch(0.36 ${Math.min(chroma, 0.085)} ${hue})`,
     '--cop-fondo': `oklch(0.24 ${Math.min(chroma, 0.05)} ${hue})`,

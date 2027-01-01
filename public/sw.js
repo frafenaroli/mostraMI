@@ -10,6 +10,8 @@ const VERSION = 'v8';
 const SHELL_CACHE = `mostrami-shell-${VERSION}`;
 const ASSET_CACHE = `mostrami-assets-${VERSION}`;
 const DATA_CACHE = `mostrami-data-${VERSION}`;
+// Not tied to the version: the pictures already saved survive an update of the app.
+const PHOTO_CACHE = 'mostrami-immagini';
 
 // App-shell essentials known by stable name (hashed assets are cached at runtime).
 // When an icon changes, raise its ?v= here, in index.html and in the manifest: with
@@ -32,7 +34,7 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  const keep = new Set([SHELL_CACHE, ASSET_CACHE, DATA_CACHE]);
+  const keep = new Set([SHELL_CACHE, ASSET_CACHE, DATA_CACHE, PHOTO_CACHE]);
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k))))
@@ -91,5 +93,5 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Everything else same-origin (hashed assets, icons, svg): fast + self-updating.
-  event.respondWith(staleWhileRevalidate(request, ASSET_CACHE));
+  event.respondWith(staleWhileRevalidate(request, url.pathname.includes('/immagini/') ? PHOTO_CACHE : ASSET_CACHE));
 });
