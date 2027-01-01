@@ -2,9 +2,9 @@
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: rgba(35, 28, 42, 0.62);
+  background: var(--color-scrim);
   display: flex;
-  padding: 12px;
+  padding: 8px;
   overflow-y: auto;
   animation: fade 0.3s ease-out backwards;
 }
@@ -14,7 +14,7 @@
   width: 100%;
   max-width: 480px;
   margin: auto;
-  background: linear-gradient(var(--cop, var(--viola-700)) 340px, var(--cop-fondo, var(--viola-900)) 760px);
+  background: linear-gradient(var(--cop, var(--rosso-scuro)) 260px, var(--cop-fondo, var(--inchiostro)) 600px);
   color: #FFFFFF;
   border-radius: var(--radius-modal);
   overflow: hidden;
@@ -22,6 +22,7 @@
   animation: sheet 0.55s var(--ease-out) 0.05s backwards;
 
   /* Everything inside sits on the photo's dark colour. */
+  --cat-accent: #FFFFFF;
   --color-text: #FFFFFF;
   --color-text-secondary: rgba(255, 255, 255, 0.86);
   --color-text-muted: rgba(255, 255, 255, 0.8);
@@ -40,7 +41,7 @@
 .foto {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  height: 200px;
   object-fit: cover;
   mask-image: linear-gradient(
     rgb(0 0 0 / 1.000) 28%,
@@ -62,10 +63,10 @@
 .band {
   position: relative;
   overflow: hidden;
-  padding: 20px 24px 12px;
+  padding: 20px 20px 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 2px;
 }
 
 /* The luogo icon, large and faint, cut by the band's corner. */
@@ -79,14 +80,14 @@
 }
 
 .sottoFoto {
-  margin-top: -36px;
+  margin-top: -32px;
   padding-top: 0;
 }
 
 .closeBtn {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 8px;
+  right: 8px;
   z-index: 1;
   width: 44px;
   height: 44px;
@@ -94,7 +95,7 @@
   border: none;
   border-radius: 22px;
   background: #FFFFFF;
-  color: #26202B;
+  color: #1D1D1B;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -102,7 +103,7 @@
 }
 
 .closeBtn:hover {
-  background: #EFEBF2;
+  background: #EBEBE7;
 }
 
 .meta {
@@ -113,13 +114,13 @@
 
 .name {
   position: relative;
-  font: 500 28px/1.12 var(--font-serif);
+  font: 100 27px/30px var(--font-serif);
   overflow-wrap: anywhere;
   color: var(--color-text);
 }
 
 .body {
-  padding: 24px;
+  padding: 12px 20px 16px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -128,18 +129,18 @@
 .facts {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  font: 400 14px/1.4 var(--font-sans);
+  gap: 6px;
+  font: 400 14px/20px var(--font-sans);
 }
 
 .fact {
   display: flex;
-  gap: 10px;
+  gap: 8px;
   align-items: flex-start;
 }
 
 .fact dt {
-  width: 18px;
+  width: 22px;
   height: 20px;
   flex-shrink: 0;
   display: flex;
@@ -156,14 +157,14 @@
 .run {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 16px;
+  gap: 9px;
+  padding: 10px 12px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.1);
 }
 
 .countdown {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 500;
   color: #FFFFFF;
 }
@@ -181,18 +182,17 @@
 }
 
 .descBreve {
-  margin-top: 8px;
-  font: 400 18px/1.4 var(--font-serif);
+  font: 500 15px/21px var(--font-sans);
   color: var(--color-text);
 }
 
 .descLunga {
-  font: 400 14px/1.65 var(--font-sans);
+  font: 400 14px/21px var(--font-sans);
   color: var(--color-text-secondary);
 }
 
 .actions {
-  margin-top: 12px;
+  margin-top: 4px;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
   gap: 8px;
@@ -200,7 +200,6 @@
 
 .credito {
   align-self: flex-start;
-  padding: 8px 0;
   font: 400 12px/1.4 var(--font-sans);
   color: var(--color-text-muted);
   text-decoration: none;

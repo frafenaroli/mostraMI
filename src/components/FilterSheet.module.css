@@ -38,18 +38,18 @@
   width: 36px;
   height: 4px;
   border-radius: 2px;
-  background: var(--viola-200);
+  background: var(--grigio-200);
 }
 
 .head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 8px 16px 8px 24px;
+  padding: 4px 8px 4px 20px;
 }
 
 .title {
-  font: 400 22px var(--font-serif);
+  font: 100 24px/28px var(--font-serif);
   color: var(--color-text);
 }
 
@@ -67,13 +67,13 @@
 }
 
 .closeBtn:hover {
-  background: var(--viola-50);
+  background: var(--grigio-50);
 }
 
 .body {
   flex: 1;
   overflow-y: auto;
-  padding: 8px 24px 24px;
+  padding: 8px 20px 20px;
 }
 
 .sectionLabel {
@@ -82,11 +82,15 @@
   margin-bottom: 8px;
 }
 
+.switchRow + .sectionLabel {
+  margin: 20px 0 0;
+}
+
 .chipWrap {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .chip {
@@ -96,7 +100,7 @@
   height: 36px;
   padding: 0 12px;
   border: none;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: var(--color-surface);
   box-shadow: inset 0 0 0 1px var(--color-border);
   font: 400 13px var(--font-sans);
@@ -106,12 +110,12 @@
 }
 
 .chip:hover {
-  box-shadow: inset 0 0 0 1px var(--viola-600);
+  box-shadow: inset 0 0 0 1px var(--rosso);
 }
 
 .chipActive,
 .chipActive:hover {
-  background: var(--viola-600);
+  background: var(--rosso);
   box-shadow: none;
   color: #FFFFFF;
 }
@@ -154,7 +158,7 @@
   flex-shrink: 0;
   padding: 3px;
   border-radius: 13px;
-  background: var(--viola-100);
+  background: var(--grigio-200);
   display: flex;
   transition: background-color 0.2s;
 }
@@ -164,12 +168,12 @@
   height: 20px;
   border-radius: 50%;
   background: #FFFFFF;
-  box-shadow: 0 1px 3px rgba(40, 25, 55, 0.2);
+  box-shadow: 0 1px 3px rgba(29, 29, 27, 0.2);
   transition: transform 0.2s var(--ease-out);
 }
 
 .switchOn {
-  background: var(--viola-600);
+  background: var(--rosso);
 }
 
 .switchOn .switchDot {
@@ -179,7 +183,7 @@
 .footer {
   display: flex;
   gap: 8px;
-  padding: 16px 24px 24px;
+  padding: 12px 20px 20px;
   border-top: 1px solid var(--color-hairline);
 }
 

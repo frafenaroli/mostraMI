@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import { useExhibitsData } from '../lib/ExhibitsContext';
 import { EMPTY_FILTERS } from '../lib/exhibits';
 import { groupByPlace, isOnMap } from '../lib/mappa';
@@ -29,8 +29,6 @@ let hasAnimated = false;
 
 export default function HomePage() {
   const { status, exhibits, error } = useExhibitsData();
-  const [surpriseId, setSurpriseId] = useState(null);
-  const [spin, setSpin] = useState(0);
   const [animate] = useState(() => !hasAnimated);
   useEffect(() => {
     if (status === 'ready') hasAnimated = true;
@@ -47,15 +45,8 @@ export default function HomePage() {
 
   const abbonamentoCount = useMemo(() => exhibits.filter((e) => e.abbonamentoLombardia).length, [exhibits]);
   const luoghiCount = useMemo(() => groupByPlace(exhibits.filter((e) => isOnMap(e, EMPTY_FILTERS, false))).length, [exhibits]);
-  const surprise = surpriseId ? exhibits.find((e) => e.id === surpriseId) : null;
-
-  function handleSurprise() {
-    if (!exhibits.length) return;
-    const candidates = exhibits.length > 1 ? exhibits.filter((e) => e.id !== surpriseId) : exhibits;
-    const pick = candidates[Math.floor(Math.random() * candidates.length)];
-    setSurpriseId(pick.id);
-    setSpin((n) => n + 1);
-  }
+  // Only places that can be visited today.
+  const visitabili = useMemo(() => exhibits.filter((e) => !e.isInArrivo), [exhibits]);
 
   if (status !== 'ready') {
     return (
@@ -71,7 +62,6 @@ export default function HomePage() {
   }
 
   const rise = animate ? 'rise' : '';
-  const at = (ms) => ({ animationDelay: `${ms}ms` });
 
   return (
     <PageShell>
@@ -81,32 +71,26 @@ export default function HomePage() {
           <Hero />
           <SearchBar />
         </div>
-        <SurpriseBlock
-          className={`${styles.surprise} ${rise}`}
-          style={at(80)}
-          total={exhibits.length}
-          pick={surprise}
-          spin={spin}
-          onShuffle={handleSurprise}
-        />
         <ArchiveLinks
-          className={`${styles.links} ${rise}`}
-          style={at(140)}
+          className={rise}
+          style={{ animationDelay: '80ms' }}
           total={exhibits.length}
           luoghi={luoghiCount}
           abbonamento={abbonamentoCount}
         />
       </div>
       {sections.map((section, i) => (
-        <CarouselSection
-          key={section.title}
-          title={section.title}
-          items={section.items}
-          linkTo={section.linkTo}
-          linkLabel={section.link}
-          animate={animate}
-          delay={animate ? 200 + i * 90 : 0}
-        />
+        <Fragment key={section.title}>
+          <CarouselSection
+            title={section.title}
+            items={section.items}
+            linkTo={section.linkTo}
+            linkLabel={section.link}
+            animate={animate}
+            delay={animate ? 140 + i * 90 : 0}
+          />
+          {i === 0 && visitabili.length > 0 && <SurpriseBlock exhibits={visitabili} />}
+        </Fragment>
       ))}
       <SisterAppBanner />
       <Footer />

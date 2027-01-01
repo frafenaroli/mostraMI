@@ -3,15 +3,13 @@
  *  - navigations: network-first, fall back to the cached app shell (index.html)
  *    so the SPA still boots offline (HashRouter resolves the route client-side).
  *  - mostre.json, sedi.json, orari.json, immagini.json: network-first, fall back to the last cached dataset.
- *  - other same-origin static assets (hashed JS/CSS, icons, svg): stale-while-revalidate.
- *  - Google Fonts (CSS + font files): cache-first, best-effort.
+ *  - other same-origin static assets (hashed JS/CSS, fonts, icons, pictures): stale-while-revalidate.
  * URLs are relative to the SW scope, so the app works from any GitHub Pages subpath.
  */
-const VERSION = 'v6';
+const VERSION = 'v7';
 const SHELL_CACHE = `mostrami-shell-${VERSION}`;
 const ASSET_CACHE = `mostrami-assets-${VERSION}`;
 const DATA_CACHE = `mostrami-data-${VERSION}`;
-const FONT_CACHE = `mostrami-fonts-${VERSION}`;
 
 // App-shell essentials known by stable name (hashed assets are cached at runtime).
 const SHELL_ASSETS = [
@@ -32,15 +30,13 @@ self.addEventListener('install', (event) => {
 });
 
 self.addEventListener('activate', (event) => {
-  const keep = new Set([SHELL_CACHE, ASSET_CACHE, DATA_CACHE, FONT_CACHE]);
+  const keep = new Set([SHELL_CACHE, ASSET_CACHE, DATA_CACHE]);
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(keys.filter((k) => !keep.has(k)).map((k) => caches.delete(k))))
       .then(() => self.clients.claim()),
   );
 });
-
-const FONT_HOSTS = new Set(['fonts.googleapis.com', 'fonts.gstatic.com']);
 
 async function networkFirst(request, cacheName, fallbackUrl) {
   const cache = await caches.open(cacheName);
@@ -71,28 +67,14 @@ async function staleWhileRevalidate(request, cacheName) {
   return cached || network || fetch(request);
 }
 
-async function cacheFirst(request, cacheName) {
-  const cache = await caches.open(cacheName);
-  const cached = await cache.match(request);
-  if (cached) return cached;
-  const res = await fetch(request);
-  if (res && (res.ok || res.type === 'opaque')) cache.put(request, res.clone());
-  return res;
-}
-
 self.addEventListener('fetch', (event) => {
   const { request } = event;
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
 
-  // Cross-origin: only handle Google Fonts (cache-first); ignore everything else.
-  if (url.origin !== self.location.origin) {
-    if (FONT_HOSTS.has(url.hostname)) {
-      event.respondWith(cacheFirst(request, FONT_CACHE).catch(() => fetch(request)));
-    }
-    return;
-  }
+  // Cross-origin requests are left to the browser.
+  if (url.origin !== self.location.origin) return;
 
   // App-shell navigations: network-first with offline fallback to index.html.
   if (request.mode === 'navigate') {

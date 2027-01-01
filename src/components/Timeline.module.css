@@ -2,7 +2,7 @@
   position: relative;
   height: 2px;
   border-radius: 2px;
-  background: var(--tl-track, var(--viola-100));
+  background: var(--tl-track, var(--grigio-100));
 }
 
 .perm {
@@ -15,7 +15,7 @@
   top: 0;
   bottom: 0;
   border-radius: 2px;
-  background: var(--tl-fill, var(--viola-600));
+  background: var(--tl-fill, var(--rosso));
   transform-origin: left center;
   animation: draw 0.9s var(--ease-out) backwards;
 }
@@ -27,12 +27,12 @@
   height: 8px;
   margin-left: -4px;
   border-radius: 50%;
-  background: var(--tl-dot, var(--viola-700));
+  background: var(--tl-dot, var(--rosso-scuro));
   animation: pop 1.2s var(--ease-pop) backwards;
 }
 
 .soon .dot {
-  background: var(--viola-200);
+  background: var(--grigio-200);
 }
 
 .lg {

@@ -1,5 +1,5 @@
 .header {
-  padding: 28px var(--page-pad) 0;
+  padding: 20px var(--page-pad) 0;
   display: flex;
   justify-content: center;
 }
@@ -10,7 +10,7 @@
 }
 
 .logoImg {
-  height: 22px;
+  height: 18px;
   width: auto;
   display: block;
 }
@@ -21,6 +21,6 @@
     padding-top: 32px;
   }
   .logoImg {
-    height: 26px;
+    height: 22px;
   }
 }

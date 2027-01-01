@@ -36,7 +36,7 @@ img, svg {
 }
 
 :focus-visible {
-  outline: 2px solid var(--cat-accent, var(--viola-600));
+  outline: 2px solid var(--cat-accent, var(--rosso));
   outline-offset: 2px;
 }
 
@@ -59,19 +59,22 @@ img, svg {
   border: 0;
 }
 
-/* Dates and figures: small caps with tabular numbers, like a museum label. */
-.sc {
-  font-variant-caps: all-small-caps;
-  letter-spacing: 0.04em;
-  font-variant-numeric: tabular-nums;
-}
-
 /* Tiny press feedback on anything tappable. */
 .press {
   transition: transform 0.12s ease-out, background-color 0.2s, box-shadow 0.2s, color 0.2s;
 }
 .press:active {
   transform: scale(0.97);
+}
+
+/* Widens the touch area of small controls to 44px. */
+.hit {
+  position: relative;
+}
+.hit::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
 }
 
 /* Entrance: a short fade and rise. Delays are set inline per element. */

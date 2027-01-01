@@ -3,6 +3,7 @@ import { useNavigate, useParams, useLocation } from 'react-router-dom';
 import { useExhibitsData } from '../lib/ExhibitsContext';
 import { Pill } from '../components/Pill';
 import { MetaLine } from '../components/MetaLine';
+import { LogoAbbonamento } from '../components/LogoAbbonamento';
 import { Timeline } from '../components/Timeline';
 import { Icon } from '../icons/Icon';
 import { copertinaVars, creditoImmagine } from '../lib/immagini';
@@ -91,7 +92,7 @@ export default function ExhibitModal() {
         <div className={`${styles.band} ${foto ? styles.sottoFoto : ''}`}>
           {!foto && <Icon name={exhibit.luogo} size={136} strokeWidth={1} color="#FFFFFF" className={styles.watermark} />}
           <MetaLine item={exhibit} className={styles.meta} />
-          <h1 id="exhibit-title" className={styles.name}>{exhibit.name}</h1>
+          <h1 id="exhibit-title" className={styles.name}>{exhibit.titolo}</h1>
         </div>
 
         <div className={styles.body}>
@@ -102,10 +103,10 @@ export default function ExhibitModal() {
                 <dd>{exhibit.sede}</dd>
               </div>
             )}
-            <div className={styles.fact}>
-              <dt><Icon name={exhibit.isPermanent ? 'mostra-permanente' : 'calendar'} size={18} color="var(--color-text-muted)" /><span className="visually-hidden">Quando</span></dt>
-              <dd>{exhibit.dateRangeLabel}</dd>
-            </div>
+            {exhibit.isPermanent && <div className={styles.fact}>
+              <dt><Icon name="mostra-permanente" size={18} color="var(--color-text-muted)" /><span className="visually-hidden">Quando</span></dt>
+              <dd>Permanente</dd>
+            </div>}
             {!exhibit.isInArrivo && (
               <div className={styles.fact}>
                 <dt><Icon name="clock" size={18} color="var(--color-text-muted)" /><span className="visually-hidden">Orari</span></dt>
@@ -114,7 +115,7 @@ export default function ExhibitModal() {
             )}
             {exhibit.abbonamentoLombardia && (
               <div className={styles.fact}>
-                <dt><span className={styles.factDot} style={{ background: 'var(--color-abbonamento)' }} /><span className="visually-hidden">Ingresso</span></dt>
+                <dt><LogoAbbonamento width={22} chiaro alt="" /><span className="visually-hidden">Ingresso</span></dt>
                 <dd>Con l'Abbonamento Musei Lombardia</dd>
               </div>
             )}
@@ -128,9 +129,9 @@ export default function ExhibitModal() {
 
           {timeline.state !== 'perm' && (
             <div className={styles.run}>
-              <span className={`sc ${styles.countdown}`}>{timeline.countdown}</span>
+              <span className={styles.countdown}>{timeline.countdown}</span>
               <Timeline timeline={timeline} size="lg" delay={600} />
-              <div className={`sc ${styles.runDates}`}>
+              <div className={styles.runDates}>
                 <span>{timeline.startShort}</span>
                 <span className={styles.runEnd}>{timeline.endShort}</span>
               </div>

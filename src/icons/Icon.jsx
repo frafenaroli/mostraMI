@@ -1,7 +1,7 @@
 import {
   Ticket, Landmark, Image, Infinity as InfinityIcon, Box, MapPin, Tag,
   Search, X, ArrowLeft, ArrowUpRight, ArrowRight, ChevronRight, ChevronDown,
-  Clock, Calendar, Filter, SearchX, LayoutGrid, Droplet, Dices, Shuffle,
+  Clock, ListFilter, SearchX, Droplet, Dices, Shuffle,
   Map as MapIcon, List, LocateFixed,
 } from 'lucide-react';
 
@@ -26,10 +26,8 @@ const ICONS = {
   dices: Dices,
   shuffle: Shuffle,
   clock: Clock,
-  calendar: Calendar,
   mapPin: MapPin,
-  filter: Filter,
-  grid: LayoutGrid,
+  filter: ListFilter,
   droplet: Droplet,
   map: MapIcon,
   list: List,

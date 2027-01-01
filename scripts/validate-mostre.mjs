@@ -131,6 +131,7 @@ const immagini = JSON.parse(readFileSync(IMMAGINI_PATH, 'utf8'));
 const knownIds = new Set(data.exhibits.map((e) => e.id));
 for (const [key, img] of [...Object.entries(immagini.mostre), ...Object.entries(immagini.sedi), ...Object.entries(immagini.categorie)]) {
   if (!img.file || !existsSync(join(ROOT, 'public', img.file))) errors.push(`immagini.json: "${key}" has no file ${img.file}.`);
+  else if (!existsSync(join(ROOT, 'public', img.file.replace('immagini/', 'immagini/mini/')))) errors.push(`immagini.json: "${key}" has no thumbnail — run npm run immagine -- --mini.`);
   if (!URL.canParse(img.pagina)) errors.push(`immagini.json: "${key}" needs the source page in "pagina".`);
 }
 for (const id of Object.keys(immagini.mostre)) if (!knownIds.has(id)) warnings.push(`immagini.json: "${id}" is no longer in mostre.json — delete it and its file.`);

@@ -6,7 +6,7 @@ export function immaginePer(exhibit, { mostre = {}, sedi = {}, categorie = {} })
   const sede = sedi[exhibit.sede];
   const img = mostre[exhibit.id] || sede || categorie[exhibit.tema] || categorie.altro;
   if (!img) return null;
-  return { ...img, src: `${import.meta.env.BASE_URL}${img.file}`, tipo: mostre[exhibit.id] ? 'mostra' : sede ? 'sede' : 'categoria' };
+  return { ...img, src: `${import.meta.env.BASE_URL}${img.file}`, mini: `${import.meta.env.BASE_URL}${img.file.replace('immagini/', 'immagini/mini/')}`, tipo: mostre[exhibit.id] ? 'mostra' : sede ? 'sede' : 'categoria' };
 }
 
 const CREDITI = { mostra: 'Immagine', sede: 'Foto della sede', categoria: 'Foto generica' };
@@ -26,7 +26,7 @@ export function copertinaVars(exhibit) {
     const { ink } = LUOGO_TINTS[exhibit.luogo] || LUOGO_TINTS.altro;
     return { '--cop': ink, '--cop-fondo': `color-mix(in oklab, ${ink}, black 30%)` };
   }
-  const [hue, chroma] = img.colore || [300, 0.008];
+  const [hue, chroma] = img.colore || [90, 0.004];
   return {
     '--cop': `oklch(0.36 ${Math.min(chroma, 0.085)} ${hue})`,
     '--cop-fondo': `oklch(0.24 ${Math.min(chroma, 0.05)} ${hue})`,

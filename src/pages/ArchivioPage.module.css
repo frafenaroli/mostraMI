@@ -1,12 +1,12 @@
 .topRow {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 24px var(--page-pad) 0;
+  gap: 0;
+  padding: 12px var(--page-pad) 0;
 }
 
 .title {
-  font: 400 26px/1.15 var(--font-serif);
+  font: 100 24px/28px var(--font-serif);
   color: var(--color-text);
 }
 
@@ -22,5 +22,6 @@
   }
   .title {
     font-size: 36px;
+    line-height: 42px;
   }
 }

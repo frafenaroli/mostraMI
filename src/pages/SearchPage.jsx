@@ -10,7 +10,7 @@ import { FilterSheet } from '../components/FilterSheet';
 import { EmptyState } from '../components/EmptyState';
 import { Pill } from '../components/Pill';
 import { Icon } from '../icons/Icon';
-import { EMPTY_FILTERS, matchesFilters, matchesQuery, sortExhibits, countActiveFilters } from '../lib/exhibits';
+import { DEFAULT_SORT, EMPTY_FILTERS, matchesFilters, matchesQuery, sortExhibits, countActiveFilters, resultsLabel } from '../lib/exhibits';
 import styles from './SearchPage.module.css';
 
 export default function SearchPage() {
@@ -19,7 +19,7 @@ export default function SearchPage() {
   const [query, setQuery] = useState(searchParams.get('q') || '');
   const [filters, setFilters] = useState(EMPTY_FILTERS);
   const now = useNow(filters.aperti);
-  const [sort, setSort] = useState('rilevanza');
+  const [sort, setSort] = useState(DEFAULT_SORT);
   const [sheetOpen, setSheetOpen] = useState(false);
 
   useEffect(() => {
@@ -72,9 +72,7 @@ export default function SearchPage() {
       </div>
 
       <ListToolbar
-        countLabel={query ? `${results.length} risultati per "${query}"` : `${results.length} risultati`}
-        sort={sort}
-        onCycleSort={setSort}
+        countLabel={resultsLabel(results, sort)}
         activeFilterCount={activeFilterCount}
         onToggleFilters={() => setSheetOpen(true)}
       />
@@ -96,6 +94,8 @@ export default function SearchPage() {
         filters={filters}
         onChange={setFilters}
         onClear={() => setFilters(EMPTY_FILTERS)}
+        sort={sort}
+        onSort={setSort}
         resultsCount={results.length}
       />
     </PageShell>

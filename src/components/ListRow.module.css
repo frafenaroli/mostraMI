@@ -1,35 +1,16 @@
 .row {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 20px;
-  background: var(--color-surface);
-  border-radius: 16px;
-  box-shadow: var(--shadow-card);
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--color-hairline);
   color: inherit;
 }
 
-.row:hover {
-  box-shadow: var(--shadow-card-hover);
+.row:hover h3 {
+  color: var(--rosso);
 }
 
-.name {
-  font: 500 18px/1.25 var(--font-serif);
-  color: var(--color-text);
-}
-
-.desc {
-  font: 400 13px/1.5 var(--font-sans);
-  color: var(--color-text-secondary);
-  margin-bottom: 8px;
-}
-
-@media (min-width: 900px) {
-  .row {
-    padding: 24px;
-    border-radius: var(--radius-card);
-  }
-  .desc {
-    flex: 1;
-  }
+.foto {
+  width: 64px;
+  height: 64px;
 }

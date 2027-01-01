@@ -23,7 +23,7 @@ export function SearchBar() {
         placeholder="Cerca un luogo o un artista"
         aria-label="Cerca mostre, musei o gallerie"
       />
-      <button type="submit" className={`press ${styles.submit}`} aria-label="Cerca">
+      <button type="submit" className={`press hit ${styles.submit}`} aria-label="Cerca">
         <Icon name="arrowRight" size={18} />
       </button>
     </form>

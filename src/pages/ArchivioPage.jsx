@@ -11,7 +11,7 @@ import { ResultsList } from '../components/ResultsList';
 import { FilterSheet } from '../components/FilterSheet';
 import { EmptyState } from '../components/EmptyState';
 import { Pill } from '../components/Pill';
-import { EMPTY_FILTERS, matchesFilters, sortExhibits, countActiveFilters, archiveTitle, filtersToParams } from '../lib/exhibits';
+import { DEFAULT_SORT, EMPTY_FILTERS, matchesFilters, sortExhibits, countActiveFilters, archiveTitle, filtersToParams, resultsLabel } from '../lib/exhibits';
 import styles from './ArchivioPage.module.css';
 
 const PAGE_SIZE = 12;
@@ -20,7 +20,7 @@ export default function ArchivioPage() {
   const { status, exhibits } = useExhibitsData();
   const { filters, setFilters } = useFilters();
   const now = useNow(filters.aperti);
-  const [sort, setSort] = useState('rilevanza');
+  const [sort, setSort] = useState(DEFAULT_SORT);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [sheetOpen, setSheetOpen] = useState(false);
 
@@ -66,9 +66,7 @@ export default function ArchivioPage() {
       </div>
 
       <ListToolbar
-        countLabel={`${filtered.length} risultati`}
-        sort={sort}
-        onCycleSort={setSort}
+        countLabel={resultsLabel(filtered, sort)}
         activeFilterCount={activeFilterCount}
         onToggleFilters={() => setSheetOpen(true)}
       />
@@ -94,6 +92,8 @@ export default function ArchivioPage() {
         filters={filters}
         onChange={handleFiltersChange}
         onClear={handleClear}
+        sort={sort}
+        onSort={setSort}
         resultsCount={filtered.length}
       />
     </PageShell>

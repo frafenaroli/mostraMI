@@ -3,9 +3,9 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 48px;
+  height: 44px;
   padding: 0 20px;
-  border-radius: var(--radius-control);
+  border-radius: 10px;
   font: 500 15px var(--font-sans);
   cursor: pointer;
   white-space: nowrap;
@@ -19,12 +19,12 @@
 }
 
 .primary {
-  background: var(--pill-bg, var(--viola-600));
+  background: var(--pill-bg, var(--rosso));
   color: var(--pill-text, #FFFFFF);
 }
 
 .primary:hover {
-  background: var(--pill-bg-hover, var(--viola-700));
+  background: var(--pill-bg-hover, var(--rosso-scuro));
 }
 
 .outline {
@@ -34,7 +34,7 @@
 }
 
 .outline:hover {
-  box-shadow: inset 0 0 0 1px var(--pill-bg, var(--viola-600));
+  box-shadow: inset 0 0 0 1px var(--pill-bg, var(--rosso));
 }
 
 .small {

@@ -4,9 +4,9 @@ import { Icon } from '../icons/Icon';
 const style = {
   width: 44,
   height: 44,
-  borderRadius: 22,
-  background: 'var(--color-surface)',
-  boxShadow: 'var(--shadow-card)',
+  // The icon, not its touch area, lines up with the page margin.
+  marginLeft: -13,
+  background: 'none',
   border: 'none',
   color: 'var(--color-text)',
   display: 'flex',

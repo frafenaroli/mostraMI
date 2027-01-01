@@ -1,6 +1,6 @@
 import styles from './Timeline.module.css';
 
-// The run of a show as a thin violet line, filled up to today with a dot on
+// The run of a show as a thin line, filled up to today with a dot on
 // today. Shows not open yet get an empty track with a pale dot at the start;
 // permanent places get a plain hairline.
 export function Timeline({ timeline, size = 'sm', delay = 0 }) {

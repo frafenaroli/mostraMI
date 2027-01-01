@@ -25,12 +25,11 @@ export const TEMA_LABELS = {
   altro: 'Altro',
 };
 
-// One dot colour per luogo type, all at the same lightness and chroma so they
-// read as one set next to the violet accent.
+// One dot colour per luogo type. Shows take the brand red, the others stay quieter.
 export const LUOGO_DOTS = {
-  mostra: '#B4535B',
+  mostra: '#C4262E',
   museo: '#8C6A55',
-  galleria: '#7E55AD',
+  galleria: '#5C7F47',
   'mostra-permanente': '#3F8A86',
   installazione: '#9C7A2A',
   monumento: '#4E6FAD',
@@ -40,9 +39,9 @@ export const LUOGO_DOTS = {
 // Per-luogo tints: accent (map pins) keeps at least 5:1 against white; ink is
 // the scheda's colour when there is no photo.
 export const LUOGO_TINTS = {
-  mostra: { accent: '#B24F58', ink: '#552529' },
+  mostra: { accent: '#C4262E', ink: '#552529' },
   museo: { accent: '#896853', ink: '#4C3A2E' },
-  galleria: { accent: '#7E55AD', ink: '#3C2853' },
+  galleria: { accent: '#4F7A3E', ink: '#2C4522' },
   'mostra-permanente': { accent: '#377875', ink: '#265452' },
   installazione: { accent: '#886A25', ink: '#604B1A' },
   monumento: { accent: '#4C6DA9', ink: '#263654' },
@@ -80,11 +79,6 @@ export function getPeriodo(exhibit, today = new Date()) {
 export function buildMapsUrl(sede, indirizzo) {
   const query = [sede, indirizzo].filter(Boolean).join(', ');
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
-}
-
-export function formatDateRange(dataInizio, dataFine) {
-  const fmt = (d) => new Date(d).toLocaleDateString('it-IT', { day: 'numeric', month: 'long', year: 'numeric' });
-  return `${fmt(dataInizio)} – ${fmt(dataFine)}`;
 }
 
 export const MS_PER_DAY = 1000 * 60 * 60 * 24;
@@ -133,28 +127,43 @@ export function decorateExhibit(exhibit, today = new Date()) {
   const temaLabel = TEMA_LABELS[exhibit.tema] || exhibit.tema;
   return {
     ...exhibit,
+    // For display: a word joiner keeps ranges like 1926-2026 on one line.
+    titolo: exhibit.name.replace(/(\d)-(?=\d)/g, '$1-\u2060'),
     periodo,
     isPermanent: permanent,
     isUltimiGiorni: !permanent && periodo === 'ultimi-giorni',
     isInArrivo: !permanent && periodo === 'in-arrivo',
     meta: `${luogoLabel} · ${temaLabel}`,
     dot: LUOGO_DOTS[exhibit.luogo] || LUOGO_DOTS.altro,
-    badge: exhibit.abbonamentoLombardia ? 'Abbonamento' : exhibit.beneFai ? 'Bene FAI' : '',
     timeline: timelineFor(exhibit, permanent, today),
     mapsUrl: buildMapsUrl(exhibit.sede, exhibit.indirizzo),
-    dateRangeLabel: permanent ? 'Permanente' : formatDateRange(exhibit.dataInizio, exhibit.dataFine),
   };
 }
 
-export const SORT_OPTIONS = ['rilevanza', 'alfabetico', 'scadenza'];
-export const SORT_LABELS = { rilevanza: 'Rilevanza', alfabetico: 'Alfabetico', scadenza: 'In scadenza' };
+export const SORT_OPTIONS = [
+  { key: 'scadenza', label: 'Scadenza', summary: 'per scadenza' },
+  { key: 'alfabetico', label: 'Alfabetico', summary: 'in ordine alfabetico' },
+];
+export const DEFAULT_SORT = 'scadenza';
+
+// "159 risultati, per scadenza". Permanent places alone have no closing date to sort by.
+export function resultsLabel(list, sortKey) {
+  const count = list.length === 1 ? '1 risultato' : `${list.length} risultati`;
+  if (list.length < 2 || (sortKey === 'scadenza' && list.every((e) => e.isPermanent))) return count;
+  return `${count}, ${SORT_OPTIONS.find((o) => o.key === sortKey).summary}`;
+}
 
 const PERIODO_RANK = { 'ultimi-giorni': 0, 'in-corso': 1, 'in-arrivo': 2 };
 
 export function sortExhibits(list, sortKey) {
   if (sortKey === 'alfabetico') return [...list].sort((a, b) => a.name.localeCompare(b.name, 'it'));
-  if (sortKey === 'scadenza') return [...list].sort((a, b) => PERIODO_RANK[a.periodo] - PERIODO_RANK[b.periodo]);
-  return list;
+  // What closes first, then what opens first, then the permanent places.
+  const key = (e) => (e.isPermanent ? [3, e.name] : [PERIODO_RANK[e.periodo], e.isInArrivo ? e.dataInizio : e.dataFine]);
+  return [...list].sort((a, b) => {
+    const [ra, ka] = key(a);
+    const [rb, kb] = key(b);
+    return ra - rb || ka.localeCompare(kb, 'it');
+  });
 }
 
 // Running today (or permanent) and at a venue whose known hours include `now`.

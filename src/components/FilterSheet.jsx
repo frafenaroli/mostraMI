@@ -1,7 +1,7 @@
 import styles from './FilterSheet.module.css';
 import { Icon } from '../icons/Icon';
 import { Pill } from './Pill';
-import { LUOGO_LABELS, TEMA_LABELS, LUOGO_DOTS } from '../lib/exhibits';
+import { LUOGO_LABELS, TEMA_LABELS, LUOGO_DOTS, SORT_OPTIONS } from '../lib/exhibits';
 
 const LUOGO_OPTIONS = [{ key: 'tutti', label: 'Tutti' }, ...Object.keys(LUOGO_LABELS).map((key) => ({ key, label: LUOGO_LABELS[key] }))];
 const TEMA_OPTIONS = Object.keys(TEMA_LABELS).map((key) => ({ key, label: TEMA_LABELS[key] }));
@@ -34,8 +34,9 @@ function Switch({ label, hint, active, onClick, bordered }) {
   );
 }
 
+// `sort` and `onSort` are only for lists.
 // `inArrivo` ({ active, onToggle }) is only for the map, which leaves upcoming shows out by default.
-export function FilterSheet({ open, onClose, filters, onChange, onClear, resultsCount, inArrivo }) {
+export function FilterSheet({ open, onClose, filters, onChange, onClear, resultsCount, sort, onSort, inArrivo }) {
   if (!open) return null;
 
   function setLuogo(key) {
@@ -68,6 +69,17 @@ export function FilterSheet({ open, onClose, filters, onChange, onClear, results
         </div>
 
         <div className={styles.body}>
+          {onSort && (
+            <>
+              <h3 className={styles.sectionLabel}>Ordina per</h3>
+              <div className={styles.chipWrap}>
+                {SORT_OPTIONS.map((opt) => (
+                  <Chip key={opt.key} active={sort === opt.key} onClick={() => onSort(opt.key)}>{opt.label}</Chip>
+                ))}
+              </div>
+            </>
+          )}
+
           <h3 className={styles.sectionLabel}>Luogo</h3>
           <div className={styles.chipWrap}>
             {LUOGO_OPTIONS.map((opt) => (

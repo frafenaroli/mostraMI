@@ -73,8 +73,8 @@ research is done with the built-in web tools in this session.
    Never guess: a venue without reliable hours, open by appointment, or whose
    shows each keep different hours (Fabbrica del Vapore) stays out of the file
    and the app shows "Orari da verificare". Give priority to venues added now.
-7. **Add featured images** (`public/immagini.json`, shown only in the open
-   scheda). `npm run validate` lists the temporary shows without one. Order of
+7. **Add featured images** (`public/immagini.json`, shown in the open scheda and,
+   as a thumbnail, in cards and lists). `npm run validate` lists the temporary shows without one. Order of
    preference: (1) the cover on the museum's own site (`og:image` first, then the
    page's images); (2) the press-kit picture as published by the press (arte.it,
    mentelocale.it, finestresullarte.info), never an agency or staff photographer's
@@ -85,7 +85,7 @@ research is done with the built-in web tools in this session.
    NODE_USE_ENV_PROXY=1 npm run immagine -- <id> <image url or file> --pagina <source page>
    ```
 
-   The script saves a reduced copy and the photo's main colour. Rules:
+   The script saves a reduced copy, a thumbnail and the photo's main colour. Rules:
    - **Never use AI-generated images.** Reject files named after an AI tool (e.g.
      "ChatGPT Image"), pictures that look generated and any you are unsure about.
    - Reject logos, text-only banners and pictures of another show. arte.it gives
@@ -94,7 +94,7 @@ research is done with the built-in web tools in this session.
      (`sedi`), then to the stock photo of its `tema`. For a venue without a photo
      look on Wikimedia Commons and pass `"sede:<exact sede>"` as the id. For an artist dead
      for over 70 years, a free photo of a work from Wikimedia Commons is a good alternative (pass `--autore` and `--licenza`).
-   - When you prune a show, delete its entry and its file in `public/immagini/`.
+   - When you prune a show, delete its entry and its files in `public/immagini/` and `public/immagini/mini/`.
 8. **Validate**: run `npm run validate`. It must print `✓ ... is valid`. Fix any
    `✗` errors before continuing. (Warnings about ended shows mean you missed a
    prune — go back and remove them.)

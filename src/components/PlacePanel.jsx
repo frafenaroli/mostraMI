@@ -23,8 +23,8 @@ export function PlacePanel({ place, onClose, ref }) {
           <li key={item.id}>
             <ExhibitLink id={item.id} className={styles.row}>
               <MetaLine item={item} />
-              <span className={styles.name}>{item.name}</span>
-              <span className={`sc ${styles.when}`}>{item.timeline.when}</span>
+              <span className={styles.name}>{item.titolo}</span>
+              <span className={styles.when}>{item.timeline.when}</span>
             </ExhibitLink>
           </li>
         ))}

@@ -8,6 +8,8 @@
  * Optional: --fuoco "50% 20%" sets the crop's focus (CSS object-position).
  * Saves a reduced copy in public/immagini/ and the photo's main colour as
  * OKLCH [hue, chroma], or null when the photo has no clear colour.
+ * It also saves a thumbnail in public/immagini/mini/, used by cards and lists;
+ * `npm run immagine -- --mini` rebuilds the missing ones.
  * Look at the image before adding it: many pages return a logo, a default
  * picture or another show's photo.
  */
@@ -22,8 +24,24 @@ const JSON_PATH = join(PUBLIC, 'immagini.json');
 
 const { values: opt, positionals } = parseArgs({
   allowPositionals: true,
-  options: { pagina: { type: 'string' }, autore: { type: 'string' }, licenza: { type: 'string' }, fuoco: { type: 'string' } },
+  options: { pagina: { type: 'string' }, autore: { type: 'string' }, licenza: { type: 'string' }, fuoco: { type: 'string' }, mini: { type: 'boolean' } },
 });
+
+// Enough for a 100px square at 2.6x; the crop is left to CSS, which knows the focus.
+async function miniatura(file) {
+  const out = join(PUBLIC, file.replace('immagini/', 'immagini/mini/'));
+  mkdirSync(dirname(out), { recursive: true });
+  await sharp(join(PUBLIC, file)).resize({ width: 264, height: 264, fit: 'outside', withoutEnlargement: true }).webp({ quality: 74 }).toFile(out);
+}
+
+if (opt.mini) {
+  const files = Object.values(JSON.parse(readFileSync(JSON_PATH, 'utf8'))).flatMap((g) => Object.values(g)).map((i) => i.file);
+  const missing = [...new Set(files)].filter((f) => !existsSync(join(PUBLIC, f.replace('immagini/', 'immagini/mini/'))));
+  await Promise.all(missing.map(miniatura));
+  console.log(`✓ ${missing.length} thumbnails`);
+  process.exit(0);
+}
+
 const [key, origin] = positionals;
 if (!key || !origin || !opt.pagina) {
   console.error('Usage: npm run immagine -- <id | sede:name | categoria:tema> <url | file> --pagina <source page>');
@@ -76,6 +94,7 @@ const file = `immagini/${slug}.webp`;
 mkdirSync(join(PUBLIC, 'immagini'), { recursive: true });
 await sharp(input).rotate().flatten({ background: '#fff' }).resize({ width: 1100, height: 1100, fit: 'inside', withoutEnlargement: true })
   .webp({ quality: 78 }).toFile(join(PUBLIC, file));
+await miniatura(file);
 
 const db = existsSync(JSON_PATH) ? JSON.parse(readFileSync(JSON_PATH, 'utf8')) : { mostre: {}, sedi: {}, categorie: {} };
 const entry = { file, pagina: opt.pagina, colore: await mainColour(input) };
