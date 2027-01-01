@@ -1,11 +1,11 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams, useLocation } from 'react-router-dom';
 import { useExhibitsData } from '../lib/ExhibitsContext';
 import { Pill } from '../components/Pill';
 import { MetaLine } from '../components/MetaLine';
 import { Timeline } from '../components/Timeline';
 import { Icon } from '../icons/Icon';
-import { tintVars } from '../lib/exhibits';
+import { copertinaVars, creditoImmagine } from '../lib/immagini';
 import { statoOrario } from '../lib/orari';
 import styles from './ExhibitModal.module.css';
 
@@ -15,6 +15,7 @@ export default function ExhibitModal() {
   const navigate = useNavigate();
   const location = useLocation();
   const closeRef = useRef(null);
+  const [fotoRotta, setFotoRotta] = useState(null);
 
   const close = () => {
     const bg = location.state?.backgroundLocation;
@@ -66,9 +67,10 @@ export default function ExhibitModal() {
   }
 
   const { timeline } = exhibit;
+  const foto = fotoRotta === id ? null : exhibit.immagine;
 
   return (
-    <div className={styles.scrim} style={tintVars(exhibit.luogo)} onClick={close}>
+    <div className={styles.scrim} style={copertinaVars(exhibit)} onClick={close}>
       <div
         className={styles.popup}
         role="dialog"
@@ -76,9 +78,18 @@ export default function ExhibitModal() {
         aria-labelledby="exhibit-title"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className={styles.band}>
-          <Icon name={exhibit.luogo} size={136} strokeWidth={1} color="var(--cat-ink)" className={styles.watermark} />
-          {closeButton}
+        {foto && (
+          <img
+            className={styles.foto}
+            src={foto.src}
+            alt=""
+            style={{ objectPosition: foto.fuoco }}
+            onError={() => setFotoRotta(id)}
+          />
+        )}
+        {closeButton}
+        <div className={`${styles.band} ${foto ? styles.sottoFoto : ''}`}>
+          {!foto && <Icon name={exhibit.luogo} size={136} strokeWidth={1} color="#FFFFFF" className={styles.watermark} />}
           <MetaLine item={exhibit} className={styles.meta} />
           <h1 id="exhibit-title" className={styles.name}>{exhibit.name}</h1>
         </div>
@@ -140,6 +151,12 @@ export default function ExhibitModal() {
               </Pill>
             )}
           </div>
+
+          {foto && (
+            <a className={styles.credito} href={foto.pagina} target="_blank" rel="noreferrer">
+              {creditoImmagine(foto)}
+            </a>
+          )}
         </div>
       </div>
     </div>

@@ -2,7 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: 50;
-  background: var(--cat-scrim, var(--color-scrim));
+  background: rgba(35, 28, 42, 0.62);
   display: flex;
   padding: 12px;
   overflow-y: auto;
@@ -14,18 +14,55 @@
   width: 100%;
   max-width: 480px;
   margin: auto;
-  background: var(--color-surface);
+  background: linear-gradient(var(--cop, var(--viola-700)) 340px, var(--cop-fondo, var(--viola-900)) 760px);
+  color: #FFFFFF;
   border-radius: var(--radius-modal);
   overflow: hidden;
   box-shadow: var(--shadow-modal);
   animation: sheet 0.55s var(--ease-out) 0.05s backwards;
+
+  /* Everything inside sits on the photo's dark colour. */
+  --color-text: #FFFFFF;
+  --color-text-secondary: rgba(255, 255, 255, 0.86);
+  --color-text-muted: rgba(255, 255, 255, 0.8);
+  --color-surface: transparent;
+  --color-border: rgba(255, 255, 255, 0.5);
+  --tl-track: rgba(255, 255, 255, 0.28);
+  --tl-fill: #FFFFFF;
+  --tl-dot: #FFFFFF;
+  --pill-bg: #FFFFFF;
+  --pill-bg-hover: rgba(255, 255, 255, 0.88);
+  --pill-text: var(--cop-fondo);
+}
+
+/* The photo melts into the scheda's colour along a smootherstep curve, so the
+   fade has no visible start or end. */
+.foto {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  mask-image: linear-gradient(
+    rgb(0 0 0 / 1.000) 28%,
+    rgb(0 0 0 / 0.995) 34%,
+    rgb(0 0 0 / 0.965) 40%,
+    rgb(0 0 0 / 0.896) 46%,
+    rgb(0 0 0 / 0.790) 52%,
+    rgb(0 0 0 / 0.653) 58%,
+    rgb(0 0 0 / 0.500) 64%,
+    rgb(0 0 0 / 0.347) 70%,
+    rgb(0 0 0 / 0.210) 76%,
+    rgb(0 0 0 / 0.104) 82%,
+    rgb(0 0 0 / 0.035) 88%,
+    rgb(0 0 0 / 0.005) 94%,
+    rgb(0 0 0 / 0.000) 100%
+  );
 }
 
 .band {
   position: relative;
   overflow: hidden;
-  background: var(--cat-band, var(--viola-100));
-  padding: 20px 24px 44px;
+  padding: 20px 24px 12px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -41,18 +78,23 @@
   animation: mark 0.9s var(--ease-out) 0.25s backwards;
 }
 
+.sottoFoto {
+  margin-top: -36px;
+  padding-top: 0;
+}
+
 .closeBtn {
   position: absolute;
-  top: 8px;
-  right: 10px;
+  top: 12px;
+  right: 12px;
   z-index: 1;
   width: 44px;
   height: 44px;
   padding: 0;
   border: none;
   border-radius: 22px;
-  background: transparent;
-  color: var(--cat-ink, var(--viola-700));
+  background: #FFFFFF;
+  color: #26202B;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -60,14 +102,13 @@
 }
 
 .closeBtn:hover {
-  background: color-mix(in srgb, var(--cat-ink, var(--viola-700)) 8%, transparent);
+  background: #EFEBF2;
 }
 
 .meta {
   position: relative;
   min-height: 20px;
-  padding-right: 40px;
-  color: var(--cat-ink, var(--viola-700));
+  color: #FFFFFF;
 }
 
 .name {
@@ -117,13 +158,13 @@
   gap: 10px;
   padding: 16px;
   border-radius: 10px;
-  background: var(--cat-bg, var(--viola-50));
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .countdown {
   font-size: 14px;
   font-weight: 500;
-  color: var(--cat-accent, var(--viola-600));
+  color: #FFFFFF;
 }
 
 .runDates {
@@ -154,6 +195,18 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
   gap: 8px;
+}
+
+.credito {
+  align-self: flex-start;
+  padding: 8px 0;
+  font: 400 12px/1.4 var(--font-sans);
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.credito:hover {
+  text-decoration: underline;
 }
 
 @keyframes sheet {

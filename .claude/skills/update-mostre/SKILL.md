@@ -73,14 +73,33 @@ research is done with the built-in web tools in this session.
    Never guess: a venue without reliable hours, open by appointment, or whose
    shows each keep different hours (Fabbrica del Vapore) stays out of the file
    and the app shows "Orari da verificare". Give priority to venues added now.
-7. **Validate**: run `npm run validate`. It must print `✓ ... is valid`. Fix any
+7. **Add featured images** (`public/immagini.json`, shown only in the open
+   scheda). `npm run validate` lists the temporary shows without one. Look for
+   the show's own picture on its official page (`og:image` first, then the page's
+   images), **open it and look at it**, then:
+
+   ```sh
+   NODE_USE_ENV_PROXY=1 npm run immagine -- <id> <image url or file> --pagina <source page>
+   ```
+
+   The script saves a reduced copy and the photo's main colour. Rules:
+   - **Never use AI-generated images.** Reject files named after an AI tool (e.g.
+     "ChatGPT Image"), pictures that look generated and any you are unsure about.
+   - Reject logos, text-only banners and pictures of another show. arte.it gives
+     Hayez's "Il bacio" when it has no image: that is its default, not the show's.
+   - If nothing fits, add nothing: the scheda falls back to the stock photo of
+     its `tema`. For an artist dead for over 70 years, a free photo of a work from
+     Wikimedia Commons is a good alternative (pass `--autore` and `--licenza`).
+   - When you prune a show, delete its entry and its file in `public/immagini/`.
+8. **Validate**: run `npm run validate`. It must print `✓ ... is valid`. Fix any
    `✗` errors before continuing. (Warnings about ended shows mean you missed a
    prune — go back and remove them.)
-8. **Publish** — commit `public/mostre.json`, `public/sedi.json` and `public/orari.json` and push them to `main`; the Deploy
+9. **Publish** — commit `public/mostre.json`, `public/sedi.json`, `public/orari.json`,
+   `public/immagini.json` and `public/immagini/` and push them to `main`; the Deploy
    workflow then rebuilds the site (and re-runs validation as a safety gate):
 
    ```sh
-   git add public/mostre.json public/sedi.json public/orari.json
+   git add public/mostre.json public/sedi.json public/orari.json public/immagini.json public/immagini
    git commit -m "Refresh mostre.json (<date>): <one-line summary>"
    git push origin HEAD:main
    ```
@@ -92,7 +111,7 @@ research is done with the built-in web tools in this session.
    in the Claude-on-the-web environment (it fails with `gh: not found`) — prefer
    `git push` here and keep the script only for a local checkout where `gh` is
    authenticated.
-9. **Confirm the deploy** finished: watch the latest `deploy.yml` run on `main`
+10. **Confirm the deploy** finished: watch the latest `deploy.yml` run on `main`
    until it reports `success` (via the GitHub MCP `actions_list` / `actions_get`
    tools, or by polling `/actions/runs?branch=main` with `$GITHUB_TOKEN`). Then
    give the user a short summary: what was added, what was pruned, and the new

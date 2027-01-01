@@ -3,7 +3,7 @@
 // stale-content issues (ended shows, low count) are printed as warnings only.
 //
 // Run with: npm run validate
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { LUOGO_LABELS, TEMA_LABELS } from '../src/lib/exhibits.js';
@@ -12,6 +12,7 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_PATH = join(ROOT, 'public', 'mostre.json');
 
 const ORARI_PATH = join(ROOT, 'public', 'orari.json');
+const IMMAGINI_PATH = join(ROOT, 'public', 'immagini.json');
 const SEDI_PATH = join(ROOT, 'public', 'sedi.json');
 
 const LUOGO = Object.keys(LUOGO_LABELS);
@@ -124,6 +125,17 @@ for (const [sede, o] of Object.entries(orari)) {
 const noHours = [...new Set(data.exhibits.map((e) => e.sede))].filter((sede) => !orari[sede]);
 if (noHours.length) warnings.push(`${noHours.length} venues have no opening hours in orari.json: ${noHours.join(', ')}.`);
 if (oldHours.length) warnings.push(`${oldHours.length} venues have hours never checked on the official site, or over ${HOURS_MAX_AGE_DAYS} days ago: ${oldHours.join(', ')}.`);
+
+// Featured images: every entry needs its file and source page -> error.
+const immagini = JSON.parse(readFileSync(IMMAGINI_PATH, 'utf8'));
+const knownIds = new Set(data.exhibits.map((e) => e.id));
+for (const [key, img] of [...Object.entries(immagini.mostre), ...Object.entries(immagini.categorie)]) {
+  if (!img.file || !existsSync(join(ROOT, 'public', img.file))) errors.push(`immagini.json: "${key}" has no file ${img.file}.`);
+  if (!URL.canParse(img.pagina)) errors.push(`immagini.json: "${key}" needs the source page in "pagina".`);
+}
+for (const id of Object.keys(immagini.mostre)) if (!knownIds.has(id)) warnings.push(`immagini.json: "${id}" is no longer in mostre.json — delete it and its file.`);
+const noImage = data.exhibits.filter((e) => !isPermanent(e) && !immagini.mostre[e.id]).map((e) => e.id);
+if (noImage.length) warnings.push(`${noImage.length} shows use the stock photo of their tema: ${noImage.join(', ')}.`);
 
 if (data.exhibits.length < MIN_ENTRIES) {
   warnings.push(`only ${data.exhibits.length} entries (target is at least ${MIN_ENTRIES}).`);

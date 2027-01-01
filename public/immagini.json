@@ -1,0 +1,381 @@
+{
+  "mostre": {
+    "lucio-fontana-che-splendida-giornata-tornabuoni": {
+      "file": "immagini/lucio-fontana-che-splendida-giornata-tornabuoni.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-lucio-fontana-che-splendida-giornata-104515",
+      "colore": [
+        24,
+        0.13
+      ]
+    },
+    "federico-garolla-gente-ditalia-diocesano": {
+      "file": "immagini/federico-garolla-gente-ditalia-diocesano.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-federico-garolla-gente-d-italia-fotografie-1948-1968-104269",
+      "colore": null
+    },
+    "artemisia-gentileschi-annunciazione-diocesano": {
+      "file": "immagini/artemisia-gentileschi-annunciazione-diocesano.webp",
+      "pagina": "https://www.finestresullarte.info/en/exhibitions/artemisia-gentileschi-s-the-annunciation-is-the-masterpiece-for-milan-2026",
+      "colore": [
+        72,
+        0.071
+      ]
+    },
+    "marina-abramovic-element-citterio": {
+      "file": "immagini/marina-abramovic-element-citterio.webp",
+      "pagina": "https://www.finestresullarte.info/mostre/marina-abramovic-porta-sue-performance-digitali-sul-ledwall-di-palazzo-citterio",
+      "colore": [
+        43,
+        0.065
+      ]
+    },
+    "wildlife-photographer-62-permanente": {
+      "file": "immagini/wildlife-photographer-62-permanente.webp",
+      "pagina": "https://www.mentelocale.it/milano/146483-wildlife-photographer-of-the-year-2026-la-mostra-al-museo-della-permanente.htm",
+      "colore": null
+    },
+    "costantino-nivola-scolpire-il-vento-triennale": {
+      "file": "immagini/costantino-nivola-scolpire-il-vento-triennale.webp",
+      "pagina": "https://triennale.org/en/events/costantino-nivola",
+      "colore": null
+    },
+    "alberto-giacometti-e-l-italia-palazzo-reale": {
+      "file": "immagini/alberto-giacometti-e-l-italia-palazzo-reale.webp",
+      "pagina": "https://www.finestresullarte.info/mostre/alberto-giacometti-italia-palazzo-reale-oltre-cento-opere-raccontano-legame-con-penisola",
+      "colore": null
+    },
+    "enrico-cattaneo-castello-sforzesco": {
+      "file": "immagini/enrico-cattaneo-castello-sforzesco.webp",
+      "pagina": "https://www.finestresullarte.info/mostre/enrico-cattaneo-cinquant-anni-dietro-obiettivo-milano-riscopre-protagonista-della-fotografia",
+      "colore": null
+    },
+    "un-tiziano-per-milano-poldi-pezzoli": {
+      "file": "immagini/un-tiziano-per-milano-poldi-pezzoli.webp",
+      "pagina": "https://museopoldipezzoli.it/scopri/mostre-ed-eventi/evento/un-tiziano-per-milano/",
+      "colore": [
+        53,
+        0.078
+      ]
+    },
+    "maestri-di-brera-citterio": {
+      "file": "immagini/maestri-di-brera-citterio.webp",
+      "pagina": "https://palazzocitterio.org/news/mostra/i-maestri-di-brera-insegnare-larte/",
+      "colore": [
+        73,
+        0.051
+      ]
+    },
+    "paolo-tilche-triennale": {
+      "file": "immagini/paolo-tilche-triennale.webp",
+      "pagina": "https://triennale.org/eventi/paolo-tilche-liberta-design-tutti-giorni",
+      "colore": [
+        50,
+        0.13
+      ]
+    },
+    "duomottocento-museo-duomo": {
+      "file": "immagini/duomottocento-museo-duomo.webp",
+      "pagina": "https://www.duomomilano.it/duomottocento-mostra-museo-del-duomo/",
+      "colore": [
+        254,
+        0.074
+      ]
+    },
+    "dal-vivo-a-milano-palazzo-morando": {
+      "file": "immagini/dal-vivo-a-milano-palazzo-morando.webp",
+      "pagina": "https://www.mentelocale.it/milano/142646-dal-vivo-a-milano-la-mostra-fotografica-che-racconta-i-live-in-citt-a-palazzo-morando.htm",
+      "colore": [
+        256,
+        0.068
+      ]
+    },
+    "cini-boeri-triennale": {
+      "file": "immagini/cini-boeri-triennale.webp",
+      "pagina": "https://triennale.org/eventi/cini-boeri",
+      "colore": [
+        76,
+        0.068
+      ]
+    },
+    "richard-sapper-triennale": {
+      "file": "immagini/richard-sapper-triennale.webp",
+      "pagina": "https://triennale.org/eventi/richard-sapper",
+      "colore": [
+        65,
+        0.072
+      ]
+    },
+    "nanda-vigo-santambrogio": {
+      "file": "immagini/nanda-vigo-santambrogio.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-nanda-vigo-oltre-lo-spazio-e-il-tempo-104931",
+      "colore": [
+        14,
+        0.13
+      ]
+    },
+    "yuval-avital-esseri-nonesseri-building": {
+      "file": "immagini/yuval-avital-esseri-nonesseri-building.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-yuval-avital-esseri-nonesseri-105122",
+      "colore": [
+        42,
+        0.13
+      ]
+    },
+    "beato-angelico-adrian-paci-diocesano": {
+      "file": "immagini/beato-angelico-adrian-paci-diocesano.webp",
+      "pagina": "https://www.finestresullarte.info/mostre/compianto-di-beato-angelico-incontra-adrian-paci-milano-dialogo-sul-dolore-sulla-speranza",
+      "colore": [
+        66,
+        0.085
+      ]
+    },
+    "tra-giardino-e-paesaggio-spazio-leonardo": {
+      "file": "immagini/tra-giardino-e-paesaggio-spazio-leonardo.webp",
+      "pagina": "https://www.mentelocale.it/milano/138619-tra-giardino-e-paesaggio-allo-spazio-leonardo-la-mostra-di-anna-scaravella-e-matteo-carassale.htm",
+      "colore": [
+        114,
+        0.068
+      ]
+    },
+    "bellezza-ideale-canova-brera": {
+      "file": "immagini/bellezza-ideale-canova-brera.webp",
+      "pagina": "https://pinacotecabrera.org/news/mostra/la-bellezza-e-lideale/",
+      "colore": null
+    },
+    "pinacoteca-viaggiante-brera": {
+      "file": "immagini/pinacoteca-viaggiante-brera.webp",
+      "pagina": "https://pinacotecabrera.org/news/mostra/pinacoteca-viaggiante/",
+      "colore": [
+        58,
+        0.104
+      ]
+    },
+    "mcarthur-binion-massimo-de-carlo": {
+      "file": "immagini/mcarthur-binion-massimo-de-carlo.webp",
+      "pagina": "https://www.massimodecarlo.com/exhibitions/circles-and-squares",
+      "colore": [
+        42,
+        0.104
+      ]
+    },
+    "nino-ferrari-castello": {
+      "file": "immagini/nino-ferrari-castello.webp",
+      "pagina": "https://www.mentelocale.it/milano/141781-nino-ferrari-la-forma-moderna-del-metallo-mostra-al-castello-sforzesco.htm",
+      "colore": null
+    },
+    "the-plot-arte-neuroscienze": {
+      "file": "immagini/the-plot-arte-neuroscienze.webp",
+      "pagina": "https://www.mentelocale.it/milano/148155-the-plot-l-arte-racconta-le-neuroscienze-la-mostra-alla-sala-degli-orologi-di-milano.htm",
+      "colore": [
+        56,
+        0.072
+      ]
+    },
+    "nuragica-factory-nolo": {
+      "file": "immagini/nuragica-factory-nolo.webp",
+      "pagina": "https://www.mentelocale.it/milano/150157-nuragica-la-mostra-immersiva-alla-scoperta-del-passato-della-sardegna.htm",
+      "colore": [
+        47,
+        0.097
+      ]
+    },
+    "tadini-per-sisal-spazio-tadini": {
+      "file": "immagini/tadini-per-sisal-spazio-tadini.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-tadini-per-sisal-spazio-del-possibile-104780",
+      "colore": [
+        27,
+        0.13
+      ]
+    },
+    "cannarella-spazio-tadini": {
+      "file": "immagini/cannarella-spazio-tadini.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-karam-sebastiano-cannarella-tutto-ha-un-prezzo-quello-che-resta-quanto-vale-105114",
+      "colore": [
+        262,
+        0.043
+      ]
+    },
+    "paolo-conti-poliart": {
+      "file": "immagini/paolo-conti-poliart.webp",
+      "pagina": "https://www.mentelocale.it/milano/150960-paolo-conti-la-montagna-incantata-galv-1969-1973-la-mostra-alla-poliart-contemporary.htm",
+      "colore": [
+        87,
+        0.07
+      ]
+    },
+    "sottsass-design-metaphors-triennale": {
+      "file": "immagini/sottsass-design-metaphors-triennale.webp",
+      "pagina": "https://triennale.org/eventi/ettore-sottsass",
+      "colore": [
+        233,
+        0.08
+      ]
+    },
+    "matisse-mondo-in-una-stanza-mudec": {
+      "file": "immagini/matisse-mondo-in-una-stanza-mudec.webp",
+      "pagina": "https://www.mudec.it/en/matisse/",
+      "colore": [
+        262,
+        0.13
+      ]
+    },
+    "oriana-fallaci-palazzo-reale": {
+      "file": "immagini/oriana-fallaci-palazzo-reale.webp",
+      "pagina": "https://www.palazzorealemilano.it/mostre/mostre-in-corso",
+      "colore": null
+    },
+    "dali-e-la-moda-palazzo-reale": {
+      "file": "immagini/dali-e-la-moda-palazzo-reale.webp",
+      "pagina": "https://www.palazzorealemilano.it/it/mostre/mostre-in-programma",
+      "colore": [
+        81,
+        0.051
+      ]
+    },
+    "inge-morath-sguardo-laterale-fabbrica-vapore": {
+      "file": "immagini/inge-morath-sguardo-laterale-fabbrica-vapore.webp",
+      "pagina": "https://www.fabbricadelvapore.org/-/inge_morath_lo_sguardo_laterale/",
+      "colore": null,
+      "fuoco": "50% 30%"
+    },
+    "cento-anni-per-brera-amici-pinacoteca": {
+      "file": "immagini/cento-anni-per-brera-amici-pinacoteca.webp",
+      "pagina": "https://pinacotecabrera.org/mostre-ed-eventi/mostre/",
+      "colore": [
+        63,
+        0.058
+      ]
+    },
+    "martin-parr-ironia-amore-varesina204": {
+      "file": "immagini/martin-parr-ironia-amore-varesina204.webp",
+      "pagina": "https://www.varesina204.it/eventi/martin-parr/",
+      "colore": [
+        86,
+        0.049
+      ],
+      "fuoco": "50% 68%"
+    },
+    "carla-cerati-plurale-femminile-palazzo-reale": {
+      "file": "immagini/carla-cerati-plurale-femminile-palazzo-reale.webp",
+      "pagina": "https://www.palazzorealemilano.it/-/carla-cerati.-plurale-femminile-fotografia-e-scrittura-1926-2026",
+      "colore": null
+    },
+    "i-brueghel-palazzo-reale": {
+      "file": "immagini/i-brueghel-palazzo-reale.webp",
+      "pagina": "https://www.palazzorealemilano.it/web/palazzo-reale-milano/-/brueghel",
+      "colore": [
+        74,
+        0.059
+      ]
+    },
+    "fabrizio-ferri-raw-palazzo-reale": {
+      "file": "immagini/fabrizio-ferri-raw-palazzo-reale.webp",
+      "pagina": "https://www.palazzorealemilano.it/mostre/mostre-in-programma",
+      "colore": null
+    },
+    "bruno-munari-palazzo-reale": {
+      "file": "immagini/bruno-munari-palazzo-reale.webp",
+      "pagina": "https://www.palazzorealemilano.it/w/bruno-munari",
+      "colore": [
+        90,
+        0.13
+      ]
+    },
+    "modernita-brasiliane-novecento": {
+      "file": "immagini/modernita-brasiliane-novecento.webp",
+      "pagina": "https://www.comune.milano.it/web/museo-del-900/w/modernit%C3%A0-brasiliane.-segall-portinari-e-di-cavalcanti",
+      "colore": [
+        66,
+        0.087
+      ]
+    },
+    "doris-salcedo-pac": {
+      "file": "immagini/doris-salcedo-pac.webp",
+      "pagina": "https://www.pacmilano.it/exhibitions/doris-salcedo/",
+      "colore": null,
+      "fuoco": "50% 45%"
+    },
+    "zanuso-sapper-stilografica-adi": {
+      "file": "immagini/zanuso-sapper-stilografica-adi.webp",
+      "pagina": "https://www.adidesignmuseum.org/mostre/mostre-temporanee/",
+      "colore": null
+    },
+    "interazioni-giudiziose-maldonado-adi": {
+      "file": "immagini/interazioni-giudiziose-maldonado-adi.webp",
+      "pagina": "https://www.adidesignmuseum.org/mostre/mostre-temporanee/interazioni-giudiziose-sensible-interactions/",
+      "colore": [
+        21,
+        0.13
+      ]
+    }
+  },
+  "categorie": {
+    "arte": {
+      "file": "immagini/categoria-arte.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Pinacoteca_di_brera%2C_corridoio_del_mantegna_01.jpg",
+      "colore": [
+        58,
+        0.094
+      ],
+      "autore": "Francesco Bini",
+      "licenza": "CC BY-SA 4.0"
+    },
+    "fotografia": {
+      "file": "immagini/categoria-fotografia.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Dark_room.jpg",
+      "colore": [
+        26,
+        0.13
+      ],
+      "autore": "Inkaroad",
+      "licenza": "CC BY-SA 3.0"
+    },
+    "design": {
+      "file": "immagini/categoria-design.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Thonet_chairs_Wien_museum_Karlplatz.jpg",
+      "colore": [
+        55,
+        0.092
+      ],
+      "autore": "Yelkrokoyade",
+      "licenza": "CC BY-SA 3.0"
+    },
+    "scienza": {
+      "file": "immagini/categoria-scienza.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Ammonite_1.JPG",
+      "colore": [
+        76,
+        0.059
+      ],
+      "autore": "Mokkie",
+      "licenza": "CC BY-SA 4.0"
+    },
+    "altro": {
+      "file": "immagini/categoria-altro.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:20120811_%2819%29a.jpg",
+      "colore": null,
+      "autore": "Fabio G. L.",
+      "licenza": "CC BY-SA 3.0"
+    },
+    "architettura": {
+      "file": "immagini/categoria-architettura.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Galleria_Vittorio_Emanuele_II_%2845296173451%29.jpg",
+      "colore": [
+        61,
+        0.043
+      ],
+      "autore": "Daniel, Glasgow",
+      "licenza": "CC BY 2.0"
+    },
+    "storia": {
+      "file": "immagini/categoria-storia.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Centrale_Montemartini%2C_Rome_%2832584358606%29.jpg",
+      "colore": [
+        254,
+        0.056
+      ],
+      "autore": "Carole Raddato",
+      "licenza": "CC BY-SA 2.0"
+    }
+  }
+}
