@@ -129,13 +129,15 @@ if (oldHours.length) warnings.push(`${oldHours.length} venues have hours never c
 // Featured images: every entry needs its file and source page -> error.
 const immagini = JSON.parse(readFileSync(IMMAGINI_PATH, 'utf8'));
 const knownIds = new Set(data.exhibits.map((e) => e.id));
-for (const [key, img] of [...Object.entries(immagini.mostre), ...Object.entries(immagini.categorie)]) {
+for (const [key, img] of [...Object.entries(immagini.mostre), ...Object.entries(immagini.sedi), ...Object.entries(immagini.categorie)]) {
   if (!img.file || !existsSync(join(ROOT, 'public', img.file))) errors.push(`immagini.json: "${key}" has no file ${img.file}.`);
   if (!URL.canParse(img.pagina)) errors.push(`immagini.json: "${key}" needs the source page in "pagina".`);
 }
 for (const id of Object.keys(immagini.mostre)) if (!knownIds.has(id)) warnings.push(`immagini.json: "${id}" is no longer in mostre.json — delete it and its file.`);
+const sediNote = new Set(data.exhibits.map((e) => e.sede));
+for (const sede of Object.keys(immagini.sedi)) if (!sediNote.has(sede)) warnings.push(`immagini.json: venue "${sede}" is no longer in mostre.json.`);
 const noImage = data.exhibits.filter((e) => !isPermanent(e) && !immagini.mostre[e.id]).map((e) => e.id);
-if (noImage.length) warnings.push(`${noImage.length} shows use the stock photo of their tema: ${noImage.join(', ')}.`);
+if (noImage.length) warnings.push(`${noImage.length} shows have no image of their own (they show their venue, or the stock photo of their tema): ${noImage.join(', ')}.`);
 
 if (data.exhibits.length < MIN_ENTRIES) {
   warnings.push(`only ${data.exhibits.length} entries (target is at least ${MIN_ENTRIES}).`);

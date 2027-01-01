@@ -87,8 +87,9 @@ research is done with the built-in web tools in this session.
      "ChatGPT Image"), pictures that look generated and any you are unsure about.
    - Reject logos, text-only banners and pictures of another show. arte.it gives
      Hayez's "Il bacio" when it has no image: that is its default, not the show's.
-   - If nothing fits, add nothing: the scheda falls back to the stock photo of
-     its `tema`. For an artist dead for over 70 years, a free photo of a work from
+   - If nothing fits, add nothing: the scheda falls back to the photo of its venue
+     (`sedi`), then to the stock photo of its `tema`. For a venue without a photo
+     look on Wikimedia Commons and pass `"sede:<exact sede>"` as the id. For an artist dead for over 70 years, a free photo of a work from
      Wikimedia Commons is a good alternative (pass `--autore` and `--licenza`).
    - When you prune a show, delete its entry and its file in `public/immagini/`.
 8. **Validate**: run `npm run validate`. It must print `✓ ... is valid`. Fix any

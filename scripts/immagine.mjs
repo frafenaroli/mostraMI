@@ -2,6 +2,7 @@
 /* Adds one featured image to public/immagini.json.
  *
  *   npm run immagine -- <exhibit id> <image url or file> --pagina <source page>
+ *   npm run immagine -- "sede:<exact sede>" <image url or file> --pagina <source page> --autore "…" --licenza "CC BY-SA 4.0"
  *   npm run immagine -- categoria:<tema> <image url or file> --pagina <source page> --autore "…" --licenza "CC BY-SA 4.0"
  *
  * Optional: --fuoco "50% 20%" sets the crop's focus (CSS object-position).
@@ -25,7 +26,7 @@ const { values: opt, positionals } = parseArgs({
 });
 const [key, origin] = positionals;
 if (!key || !origin || !opt.pagina) {
-  console.error('Usage: npm run immagine -- <id | categoria:tema> <url | file> --pagina <source page>');
+  console.error('Usage: npm run immagine -- <id | sede:name | categoria:tema> <url | file> --pagina <source page>');
   process.exit(1);
 }
 
@@ -70,16 +71,16 @@ export async function mainColour(buffer) {
 }
 
 const input = await load(origin);
-const file = `immagini/${key.replace(':', '-')}.webp`;
+const slug = key.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-$/, '');
+const file = `immagini/${slug}.webp`;
 mkdirSync(join(PUBLIC, 'immagini'), { recursive: true });
 await sharp(input).rotate().flatten({ background: '#fff' }).resize({ width: 1100, height: 1100, fit: 'inside', withoutEnlargement: true })
   .webp({ quality: 78 }).toFile(join(PUBLIC, file));
 
-const db = existsSync(JSON_PATH) ? JSON.parse(readFileSync(JSON_PATH, 'utf8')) : { mostre: {}, categorie: {} };
+const db = existsSync(JSON_PATH) ? JSON.parse(readFileSync(JSON_PATH, 'utf8')) : { mostre: {}, sedi: {}, categorie: {} };
 const entry = { file, pagina: opt.pagina, colore: await mainColour(input) };
 for (const k of ['autore', 'licenza', 'fuoco']) if (opt[k]) entry[k] = opt[k];
-const tema = key.startsWith('categoria:') && key.slice('categoria:'.length);
-if (tema) db.categorie[tema] = entry;
-else db.mostre[key] = entry;
+const [, tipo, nome] = key.match(/^(sede|categoria):(.+)$/) ?? [null, 'mostra', key];
+db[{ mostra: 'mostre', sede: 'sedi', categoria: 'categorie' }[tipo]][nome] = entry;
 writeFileSync(JSON_PATH, `${JSON.stringify(db, null, 2)}\n`);
 console.log(`✓ ${key} → ${file}, colore ${JSON.stringify(entry.colore)}`);

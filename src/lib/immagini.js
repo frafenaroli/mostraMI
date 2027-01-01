@@ -1,17 +1,20 @@
 import { LUOGO_TINTS } from './exhibits';
 
-// The featured image for an exhibit: its own, or the stock photo of its tema.
-export function immaginePer(exhibit, { mostre = {}, categorie = {} }) {
-  const own = mostre[exhibit.id];
-  const img = own || categorie[exhibit.tema] || categorie.altro;
+// The featured image for an exhibit: its own, else a photo of its venue, else
+// the stock photo of its tema.
+export function immaginePer(exhibit, { mostre = {}, sedi = {}, categorie = {} }) {
+  const sede = sedi[exhibit.sede];
+  const img = mostre[exhibit.id] || sede || categorie[exhibit.tema] || categorie.altro;
   if (!img) return null;
-  return { ...img, src: `${import.meta.env.BASE_URL}${img.file}`, diCategoria: !own };
+  return { ...img, src: `${import.meta.env.BASE_URL}${img.file}`, tipo: mostre[exhibit.id] ? 'mostra' : sede ? 'sede' : 'categoria' };
 }
 
+const CREDITI = { mostra: 'Immagine', sede: 'Foto della sede', categoria: 'Foto generica' };
+
 // Who to credit: author and licence when known, else the source site.
-export function creditoImmagine({ autore, licenza, pagina, diCategoria }) {
+export function creditoImmagine({ autore, licenza, pagina, tipo }) {
   const chi = autore ? [autore, licenza].filter(Boolean).join(', ') : new URL(pagina).hostname.replace(/^www\./, '');
-  return `${diCategoria ? 'Foto generica' : 'Immagine'}: ${chi}`;
+  return `${CREDITI[tipo]}: ${chi}`;
 }
 
 // The scheda takes the photo's main colour, darkened so white text keeps at
