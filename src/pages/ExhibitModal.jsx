@@ -46,7 +46,7 @@ export default function ExhibitModal() {
   const exhibit = exhibits.find((e) => e.id === id);
   const closeButton = (
     <button ref={closeRef} className={`press ${styles.closeBtn}`} onClick={close} aria-label="Chiudi" type="button">
-      <Icon name="close" size={18} />
+      <Icon name="close" size={16} />
     </button>
   );
 
@@ -54,8 +54,8 @@ export default function ExhibitModal() {
     return (
       <div className={styles.scrim} onClick={close}>
         <div className={styles.popup} role="dialog" aria-modal="true" onClick={(e) => e.stopPropagation()}>
+          {closeButton}
           <div className={styles.band}>
-            {closeButton}
             <h1 className={styles.name}>Mostra non trovata</h1>
           </div>
           <div className={styles.body}>
@@ -78,6 +78,7 @@ export default function ExhibitModal() {
         aria-labelledby="exhibit-title"
         onClick={(e) => e.stopPropagation()}
       >
+        {closeButton}
         {foto && (
           <img
             className={styles.foto}
@@ -87,7 +88,6 @@ export default function ExhibitModal() {
             onError={() => setFotoRotta(id)}
           />
         )}
-        {closeButton}
         <div className={`${styles.band} ${foto ? styles.sottoFoto : ''}`}>
           {!foto && <Icon name={exhibit.luogo} size={136} strokeWidth={1} color="#FFFFFF" className={styles.watermark} />}
           <p className={styles.meta}>{exhibit.meta}</p>
@@ -98,23 +98,23 @@ export default function ExhibitModal() {
           <dl className={styles.facts}>
             {exhibit.sede !== exhibit.name && (
               <div className={styles.fact}>
-                <dt><Icon name="mapPin" size={18} color="var(--color-text-muted)" /><span className="visually-hidden">Dove</span></dt>
+                <dt><Icon name="mapPin" size={15} color="var(--color-text-muted)" /><span className="visually-hidden">Dove</span></dt>
                 <dd>{exhibit.sede}</dd>
               </div>
             )}
             {exhibit.isPermanent && <div className={styles.fact}>
-              <dt><Icon name="mostra-permanente" size={18} color="var(--color-text-muted)" /><span className="visually-hidden">Quando</span></dt>
+              <dt><Icon name="mostra-permanente" size={15} color="var(--color-text-muted)" /><span className="visually-hidden">Quando</span></dt>
               <dd>Permanente</dd>
             </div>}
             {!exhibit.isInArrivo && (
               <div className={styles.fact}>
-                <dt><Icon name="clock" size={18} color="var(--color-text-muted)" /><span className="visually-hidden">Orari</span></dt>
+                <dt><Icon name="clock" size={15} color="var(--color-text-muted)" /><span className="visually-hidden">Orari</span></dt>
                 <dd>{statoOrario(exhibit.orari).testo}</dd>
               </div>
             )}
             {exhibit.abbonamentoLombardia && (
               <div className={styles.fact}>
-                <dt><LogoAbbonamento width={22} chiaro alt="" /><span className="visually-hidden">Ingresso</span></dt>
+                <dt><LogoAbbonamento width={18} chiaro alt="" /><span className="visually-hidden">Ingresso</span></dt>
                 <dd>Con l'Abbonamento Musei Lombardia</dd>
               </div>
             )}

@@ -17,7 +17,9 @@
   background: linear-gradient(var(--cop, var(--rosso-scuro)) 260px, var(--cop-fondo, var(--inchiostro)) 600px);
   color: #FFFFFF;
   border-radius: var(--radius-modal);
-  overflow: hidden;
+  /* Clip, unlike hidden, lets the close button stick while the scheda scrolls. */
+  display: flow-root;
+  overflow: clip;
   box-shadow: var(--shadow-modal);
   animation: sheet 0.55s var(--ease-out) 0.05s backwards;
 
@@ -85,21 +87,30 @@
 }
 
 .closeBtn {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  z-index: 1;
-  width: 44px;
-  height: 44px;
+  /* Floats over the scheda without taking up room, and stays in reach. */
+  position: sticky;
+  top: 12px;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  margin: 12px 12px -44px auto;
   padding: 0;
   border: none;
-  border-radius: 22px;
+  border-radius: 50%;
   background: #FFFFFF;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
   color: #1D1D1B;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
+}
+
+.closeBtn::after {
+  /* 44px touch area */
+  content: '';
+  position: absolute;
+  inset: -6px;
 }
 
 .closeBtn:hover {
@@ -141,7 +152,7 @@
 }
 
 .fact dt {
-  width: 22px;
+  width: 18px;
   height: 20px;
   flex-shrink: 0;
   display: flex;
