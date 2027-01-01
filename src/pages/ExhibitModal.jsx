@@ -120,7 +120,7 @@ export default function ExhibitModal() {
             )}
             {exhibit.beneFai && (
               <div className={styles.fact}>
-                <dt><span className={styles.factDot} style={{ background: 'var(--color-fai)' }} /><span className="visually-hidden">Ente</span></dt>
+                <dt><Icon name="museo" size={15} color="var(--color-text-muted)" /><span className="visually-hidden">Ente</span></dt>
                 <dd>Bene FAI</dd>
               </div>
             )}

@@ -160,12 +160,6 @@
   justify-content: center;
 }
 
-.factDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-}
-
 .run {
   display: flex;
   flex-direction: column;
