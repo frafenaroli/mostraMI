@@ -18,7 +18,7 @@ export function ArchiveLinks({ total, luoghi, abbonamento, className = '', style
     <nav className={`${styles.list} ${className}`} style={style} aria-label="Elenchi">
       <Row to="/mostre" icon={<Icon name="list" size={18} />} label="Tutte le mostre" count={total} />
       <Row to="/mappa" icon={<Icon name="map" size={18} />} label="Mappa dei luoghi" count={luoghi} />
-      <Row to="/mostre?abbonamento=1" icon={<LogoAbbonamento width={18} alt="" />} label="Con l'Abbonamento Musei" count={abbonamento} />
+      <Row to="/mostre?abbonamento=1" icon={<LogoAbbonamento width={18} alt="" />} label="Abbonamento Musei Lombardia" count={abbonamento} />
     </nav>
   );
 }

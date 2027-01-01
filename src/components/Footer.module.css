@@ -5,6 +5,15 @@
   color: var(--color-text-muted);
 }
 
+/* The picture has empty space above and below: this box makes the character as
+   tall as the heart next to it. */
+.clawd {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  vertical-align: -5px;
+}
+
 @media (min-width: 900px) {
   .footer {
     text-align: left;

@@ -116,7 +116,7 @@ export default function ExhibitModal() {
             {exhibit.abbonamentoLombardia && (
               <div className={styles.fact}>
                 <dt><LogoAbbonamento width={18} chiaro alt="" /><span className="visually-hidden">Ingresso</span></dt>
-                <dd>Con l'Abbonamento Musei Lombardia</dd>
+                <dd>Abbonamento Musei Lombardia</dd>
               </div>
             )}
             {exhibit.beneFai && (
