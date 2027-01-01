@@ -11,6 +11,8 @@ import { LUOGO_LABELS, TEMA_LABELS } from '../src/lib/exhibits.js';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_PATH = join(ROOT, 'public', 'mostre.json');
 
+const SEDI_PATH = join(ROOT, 'public', 'sedi.json');
+
 const LUOGO = Object.keys(LUOGO_LABELS);
 const TEMA = Object.keys(TEMA_LABELS);
 const REQUIRED = [
@@ -24,10 +26,17 @@ const errors = [];
 const warnings = [];
 
 let data;
+let sedi;
 try {
   data = JSON.parse(readFileSync(DATA_PATH, 'utf8'));
 } catch (e) {
   console.error(`✗ public/mostre.json is not valid JSON: ${e.message}`);
+  process.exit(1);
+}
+try {
+  sedi = JSON.parse(readFileSync(SEDI_PATH, 'utf8'));
+} catch (e) {
+  console.error(`✗ public/sedi.json is not valid JSON: ${e.message}`);
   process.exit(1);
 }
 
@@ -68,6 +77,14 @@ for (const [i, e] of data.exhibits.entries()) {
   if (!Number.isNaN(end.getTime()) && !isPermanent(e) && end < today) {
     warnings.push(`${at}: exhibition ended on ${e.dataFine} — consider pruning.`);
   }
+}
+
+// A venue without coordinates is only missing from the map -> warning.
+for (const sede of new Set(data.exhibits.map((e) => e.sede))) {
+  if (sede && !sedi[sede]) warnings.push(`"${sede}" has no coordinates in sedi.json — run npm run geocode.`);
+}
+for (const [sede, { lat, lng }] of Object.entries(sedi)) {
+  if (!(lat > 45.35 && lat < 45.56 && lng > 9.03 && lng < 9.3)) errors.push(`sedi.json: "${sede}" is not in Milan (${lat}, ${lng}).`);
 }
 
 if (data.exhibits.length < MIN_ENTRIES) {

@@ -47,14 +47,27 @@ research is done with the built-in web tools in this session.
    - Follow the Schema and Rules exactly.
 4. **Update `generatedAt`** to the current UTC timestamp
    (`new Date().toISOString()`).
-5. **Validate**: run `npm run validate`. It must print `✓ ... is valid`. Fix any
+5. **Locate new venues** for the map:
+
+   ```sh
+   NODE_USE_ENV_PROXY=1 npm run geocode
+   ```
+
+   It looks up on OpenStreetMap only the venues that `public/sedi.json` lacks (or
+   whose `indirizzo` changed). Check that each `→` result is the right place. For
+   a `⚠ approximate` or `✗` line, find the coordinates and write them in
+   `public/sedi.json` by hand: they are kept as long as `indirizzo` matches the
+   data. If Nominatim stops answering, wait a minute and re-run: it resumes. If it
+   still fails, publish anyway (those venues are just missing from the map) and
+   say so in the summary.
+6. **Validate**: run `npm run validate`. It must print `✓ ... is valid`. Fix any
    `✗` errors before continuing. (Warnings about ended shows mean you missed a
    prune — go back and remove them.)
-6. **Publish** — commit `public/mostre.json` and push it to `main`; the Deploy
+7. **Publish** — commit `public/mostre.json` and `public/sedi.json` and push them to `main`; the Deploy
    workflow then rebuilds the site (and re-runs validation as a safety gate):
 
    ```sh
-   git add public/mostre.json
+   git add public/mostre.json public/sedi.json
    git commit -m "Refresh mostre.json (<date>): <one-line summary>"
    git push origin HEAD:main
    ```
@@ -66,7 +79,7 @@ research is done with the built-in web tools in this session.
    in the Claude-on-the-web environment (it fails with `gh: not found`) — prefer
    `git push` here and keep the script only for a local checkout where `gh` is
    authenticated.
-7. **Confirm the deploy** finished: watch the latest `deploy.yml` run on `main`
+8. **Confirm the deploy** finished: watch the latest `deploy.yml` run on `main`
    until it reports `success` (via the GitHub MCP `actions_list` / `actions_get`
    tools, or by polling `/actions/runs?branch=main` with `$GITHUB_TOKEN`). Then
    give the user a short summary: what was added, what was pruned, and the new

@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useExhibitsData } from '../lib/ExhibitsContext';
+import { EMPTY_FILTERS } from '../lib/exhibits';
+import { groupByPlace, isOnMap } from '../lib/mappa';
 import { PageShell } from '../components/PageShell';
 import { Header } from '../components/Header';
 import { Hero } from '../components/Hero';
@@ -44,6 +46,7 @@ export default function HomePage() {
   }, [exhibits]);
 
   const abbonamentoCount = useMemo(() => exhibits.filter((e) => e.abbonamentoLombardia).length, [exhibits]);
+  const luoghiCount = useMemo(() => groupByPlace(exhibits.filter((e) => isOnMap(e, EMPTY_FILTERS, false))).length, [exhibits]);
   const surprise = surpriseId ? exhibits.find((e) => e.id === surpriseId) : null;
 
   function handleSurprise() {
@@ -90,6 +93,7 @@ export default function HomePage() {
           className={`${styles.links} ${rise}`}
           style={at(140)}
           total={exhibits.length}
+          luoghi={luoghiCount}
           abbonamento={abbonamentoCount}
         />
       </div>

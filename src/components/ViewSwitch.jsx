@@ -1,0 +1,13 @@
+import { Link } from 'react-router-dom';
+import styles from './ViewSwitch.module.css';
+import { Icon } from '../icons/Icon';
+
+// Goes from the list to the map and back, keeping the filters in the URL.
+export function ViewSwitch({ to, icon, label }) {
+  return (
+    <Link to={to} replace className={`press ${styles.switch}`}>
+      <Icon name={icon} size={16} />
+      {label}
+    </Link>
+  );
+}

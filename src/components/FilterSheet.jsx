@@ -31,7 +31,8 @@ function Switch({ label, active, onClick, bordered }) {
   );
 }
 
-export function FilterSheet({ open, onClose, filters, onChange, onClear, resultsCount }) {
+// `inArrivo` ({ active, onToggle }) is only for the map, which leaves upcoming shows out by default.
+export function FilterSheet({ open, onClose, filters, onChange, onClear, resultsCount, inArrivo }) {
   if (!open) return null;
 
   function setLuogo(key) {
@@ -90,6 +91,8 @@ export function FilterSheet({ open, onClose, filters, onChange, onClear, results
               </Chip>
             ))}
           </div>
+
+          {inArrivo && <Switch label="Includi le mostre in arrivo" active={inArrivo.active} onClick={inArrivo.onToggle} />}
 
           <h3 className={styles.sectionLabel}>Accesso</h3>
           <Switch label="Abbonamento Musei Lombardia" active={filters.abbonamento} onClick={toggleAbbonamento} bordered />

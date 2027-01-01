@@ -2,6 +2,16 @@ import styles from './ListToolbar.module.css';
 import { Icon } from '../icons/Icon';
 import { SORT_OPTIONS, SORT_LABELS } from '../lib/exhibits';
 
+export function FiltersButton({ count, onClick }) {
+  return (
+    <button type="button" className={`press ${styles.filtriBtn} ${count ? styles.active : ''}`} onClick={onClick}>
+      <Icon name="filter" size={16} />
+      Filtri
+      {count > 0 && <span className={styles.filtriBadge}>{count}</span>}
+    </button>
+  );
+}
+
 export function ListToolbar({ countLabel, sort, onCycleSort, activeFilterCount, onToggleFilters }) {
   function cycleSort() {
     const i = SORT_OPTIONS.indexOf(sort);
@@ -16,15 +26,7 @@ export function ListToolbar({ countLabel, sort, onCycleSort, activeFilterCount, 
           Ordina: {SORT_LABELS[sort]}
           <Icon name="chevronDown" size={16} />
         </button>
-        <button
-          type="button"
-          className={`press ${styles.filtriBtn} ${activeFilterCount ? styles.active : ''}`}
-          onClick={onToggleFilters}
-        >
-          <Icon name="filter" size={16} />
-          Filtri
-          {activeFilterCount > 0 && <span className={styles.filtriBadge}>{activeFilterCount}</span>}
-        </button>
+        <FiltersButton count={activeFilterCount} onClick={onToggleFilters} />
       </div>
     </div>
   );

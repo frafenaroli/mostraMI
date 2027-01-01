@@ -1,0 +1,70 @@
+/* The map fills whatever the screen leaves under the two bars. */
+.page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 480px;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 24px var(--page-pad) 0;
+}
+
+.title {
+  font: 400 26px/1.15 var(--font-serif);
+  color: var(--color-text);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px var(--page-pad) 12px;
+}
+
+.count {
+  flex: 1;
+  min-width: 0;
+  font: 400 13px var(--font-sans);
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.empty {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 12px 16px;
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card-hover);
+  font: 400 14px var(--font-sans);
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+@media (min-width: 900px) {
+  .topRow {
+    padding-top: 32px;
+  }
+  .title {
+    font-size: 36px;
+  }
+  .frame {
+    margin: 0 var(--page-pad) 32px;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+  }
+}

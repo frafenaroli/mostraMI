@@ -2,6 +2,12 @@ import { useEffect, useState } from 'react';
 import { decorateExhibit } from './exhibits';
 
 const DATA_URL = `${import.meta.env.BASE_URL}mostre.json`;
+const SEDI_URL = `${import.meta.env.BASE_URL}sedi.json`;
+
+// Venue coordinates, used only by the map: without them the rest still works.
+function loadSedi() {
+  return fetch(SEDI_URL).then((res) => (res.ok ? res.json() : {})).catch(() => ({}));
+}
 
 // Loads mostre.json (published on GitHub Pages, refreshed weekly by the ingest
 // agent) and decorates every exhibit with derived display data.
@@ -10,15 +16,15 @@ export function useExhibits() {
 
   useEffect(() => {
     let cancelled = false;
-    fetch(DATA_URL)
-      .then((res) => {
-        if (!res.ok) throw new Error(`mostre.json: HTTP ${res.status}`);
-        return res.json();
-      })
-      .then((data) => {
+    const mostre = fetch(DATA_URL).then((res) => {
+      if (!res.ok) throw new Error(`mostre.json: HTTP ${res.status}`);
+      return res.json();
+    });
+    Promise.all([mostre, loadSedi()])
+      .then(([data, sedi]) => {
         if (cancelled) return;
         const today = new Date();
-        const exhibits = data.exhibits.map((e) => decorateExhibit(e, today));
+        const exhibits = data.exhibits.map((e) => ({ ...decorateExhibit(e, today), posizione: sedi[e.sede] }));
         setState({ status: 'ready', exhibits, generatedAt: data.generatedAt, error: null });
       })
       .catch((error) => {

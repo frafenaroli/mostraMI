@@ -2,6 +2,7 @@ import { Routes, Route, useLocation } from 'react-router-dom';
 import { ExhibitsProvider } from './lib/ExhibitsContext';
 import HomePage from './pages/HomePage';
 import ArchivioPage from './pages/ArchivioPage';
+import MappaPage from './pages/MappaPage';
 import SearchPage from './pages/SearchPage';
 import ExhibitModal from './pages/ExhibitModal';
 
@@ -19,6 +20,7 @@ function App() {
       <Routes location={backgroundLocation || location}>
         <Route path="/" element={<HomePage />} />
         <Route path="/mostre" element={<ArchivioPage />} />
+        <Route path="/mappa" element={<MappaPage />} />
         <Route path="/cerca" element={<SearchPage />} />
         <Route path="*" element={<HomePage />} />
       </Routes>

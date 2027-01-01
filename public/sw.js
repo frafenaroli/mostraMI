@@ -2,12 +2,12 @@
  * Strategy:
  *  - navigations: network-first, fall back to the cached app shell (index.html)
  *    so the SPA still boots offline (HashRouter resolves the route client-side).
- *  - mostre.json: network-first, fall back to the last cached dataset.
+ *  - mostre.json, sedi.json: network-first, fall back to the last cached dataset.
  *  - other same-origin static assets (hashed JS/CSS, icons, svg): stale-while-revalidate.
  *  - Google Fonts (CSS + font files): cache-first, best-effort.
  * URLs are relative to the SW scope, so the app works from any GitHub Pages subpath.
  */
-const VERSION = 'v3';
+const VERSION = 'v4';
 const SHELL_CACHE = `mostrami-shell-${VERSION}`;
 const ASSET_CACHE = `mostrami-assets-${VERSION}`;
 const DATA_CACHE = `mostrami-data-${VERSION}`;
@@ -101,7 +101,7 @@ self.addEventListener('fetch', (event) => {
   }
 
   // Live dataset: always try the network first, keep a copy for offline.
-  if (url.pathname.endsWith('/mostre.json')) {
+  if (url.pathname.endsWith('/mostre.json') || url.pathname.endsWith('/sedi.json')) {
     event.respondWith(networkFirst(request, DATA_CACHE));
     return;
   }

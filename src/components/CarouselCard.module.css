@@ -1,6 +1,6 @@
 .card {
   width: 264px;
-  height: 232px;
+  height: 260px;
   flex-shrink: 0;
   padding: 20px;
   background: var(--color-surface);
@@ -39,7 +39,7 @@
 @media (min-width: 900px) {
   .card {
     width: 288px;
-    height: 240px;
+    height: 268px;
     padding: 24px;
   }
 }

@@ -1,32 +1,23 @@
 import { useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useExhibitsData } from '../lib/ExhibitsContext';
+import { useFilters } from '../lib/useFilters';
 import { PageShell } from '../components/PageShell';
 import { IconButton } from '../components/IconButton';
+import { ViewSwitch } from '../components/ViewSwitch';
 import { ListToolbar } from '../components/ListToolbar';
 import { ResultsList } from '../components/ResultsList';
 import { FilterSheet } from '../components/FilterSheet';
 import { EmptyState } from '../components/EmptyState';
 import { Pill } from '../components/Pill';
-import { EMPTY_FILTERS, matchesFilters, sortExhibits, countActiveFilters, archiveTitle } from '../lib/exhibits';
+import { EMPTY_FILTERS, matchesFilters, sortExhibits, countActiveFilters, archiveTitle, filtersToParams } from '../lib/exhibits';
 import styles from './ArchivioPage.module.css';
 
 const PAGE_SIZE = 6;
 
-function filtersFromParams(params) {
-  const filters = { ...EMPTY_FILTERS };
-  if (params.get('luogo')) filters.luogo = params.get('luogo');
-  if (params.get('periodo')) filters.periodo = params.get('periodo');
-  if (params.get('abbonamento')) filters.abbonamento = true;
-  if (params.get('fai')) filters.fai = true;
-  if (params.get('tema')) filters.temi = params.get('tema').split(',');
-  return filters;
-}
-
 export default function ArchivioPage() {
   const { status, exhibits } = useExhibitsData();
-  const [searchParams] = useSearchParams();
-  const [filters, setFilters] = useState(() => filtersFromParams(searchParams));
+  const { filters, setFilters } = useFilters();
   const [sort, setSort] = useState('rilevanza');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -38,6 +29,7 @@ export default function ArchivioPage() {
   const visible = filtered.slice(0, visibleCount);
   const hasMore = filtered.length > visibleCount;
   const activeFilterCount = countActiveFilters(filters);
+  const mapQuery = filtersToParams(filters).toString();
 
   function handleFiltersChange(next) {
     setFilters(next);
@@ -55,6 +47,7 @@ export default function ArchivioPage() {
       <div className={styles.topRow}>
         <IconButton icon="back" to="/" label="Torna alla home" />
         <h1 className={styles.title}>{archiveTitle(filters)}</h1>
+        <ViewSwitch to={`/mappa${mapQuery ? `?${mapQuery}` : ''}`} icon="map" label="Mappa" />
       </div>
 
       <ListToolbar

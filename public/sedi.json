@@ -1,0 +1,367 @@
+{
+  "Acquario Civico di Milano": {
+    "lat": 45.473984,
+    "lng": 9.180766,
+    "indirizzo": "Viale Gadio 2, 20121 Milano"
+  },
+  "ADI Design Museum - Compasso d'Oro": {
+    "lat": 45.483171,
+    "lng": 9.179278,
+    "indirizzo": "Piazza Compasso d'Oro 1, 20154 Milano"
+  },
+  "Antiquarium Alda Levi": {
+    "lat": 45.457751,
+    "lng": 9.17965,
+    "indirizzo": "Via Edmondo De Amicis 17, 20123 Milano"
+  },
+  "Basilica di Sant'Ambrogio": {
+    "lat": 45.462322,
+    "lng": 9.17493,
+    "indirizzo": "Piazza Sant'Ambrogio 23, 20123 Milano"
+  },
+  "Biblioteca Nazionale Braidense": {
+    "lat": 45.472098,
+    "lng": 9.189109,
+    "indirizzo": "Via Brera 28, 20121 Milano"
+  },
+  "BUILDING": {
+    "lat": 45.470191,
+    "lng": 9.191603,
+    "indirizzo": "Via Monte di Pietà 23, 20121 Milano"
+  },
+  "Casa del Manzoni": {
+    "lat": 45.467807,
+    "lng": 9.192079,
+    "indirizzo": "Via Gerolamo Morone 1, 20121 Milano"
+  },
+  "Casa Museo Boschi Di Stefano": {
+    "lat": 45.479035,
+    "lng": 9.211752,
+    "indirizzo": "Via Giorgio Jan 15, 20129 Milano"
+  },
+  "Casa Museo Spazio Tadini": {
+    "lat": 45.486467,
+    "lng": 9.22551,
+    "indirizzo": "Via Niccolò Jommelli 24, 20131 Milano"
+  },
+  "Castello Sforzesco": {
+    "lat": 45.470301,
+    "lng": 9.178091,
+    "indirizzo": "Piazza Castello, 20121 Milano"
+  },
+  "Centro Culturale di Milano": {
+    "lat": 45.464615,
+    "lng": 9.19602,
+    "indirizzo": "Largo Corsia dei Servi 4, 20122 Milano"
+  },
+  "Chiesa di San Vittore e 40 Martiri": {
+    "lat": 45.443038,
+    "lng": 9.22394,
+    "indirizzo": "Viale Lucania, 20139 Milano"
+  },
+  "Cimitero Monumentale": {
+    "lat": 45.487723,
+    "lng": 9.177801,
+    "indirizzo": "Piazzale Cimitero Monumentale 1, 20154 Milano"
+  },
+  "CityOval Milano": {
+    "lat": 45.477424,
+    "lng": 9.159007,
+    "indirizzo": "Piazza Sei Febbraio, 20145 Milano"
+  },
+  "Fabbrica del Vapore": {
+    "lat": 45.483995,
+    "lng": 9.17538,
+    "indirizzo": "Via Giulio Cesare Procaccini 4, 20154 Milano"
+  },
+  "Factory NoLo": {
+    "lat": 45.487468,
+    "lng": 9.217301,
+    "indirizzo": "Viale Monza 4, 20127 Milano"
+  },
+  "Fondazione Arnaldo Pomodoro": {
+    "lat": 45.452785,
+    "lng": 9.174728,
+    "indirizzo": "Via Vigevano 9, 20144 Milano"
+  },
+  "Fondazione Luciana Matalon": {
+    "lat": 45.467843,
+    "lng": 9.180723,
+    "indirizzo": "Foro Buonaparte 67, 20121 Milano"
+  },
+  "Fondazione Luigi Rovati - Museo d'Arte": {
+    "lat": 45.473385,
+    "lng": 9.204214,
+    "indirizzo": "Corso Venezia 52, 20121 Milano"
+  },
+  "Fondazione Prada": {
+    "lat": 45.444374,
+    "lng": 9.205331,
+    "indirizzo": "Largo Isarco 2, 20139 Milano"
+  },
+  "Galleria Area\\B": {
+    "lat": 45.447698,
+    "lng": 9.208086,
+    "indirizzo": "Via Passo Buole 3, 20135 Milano"
+  },
+  "Galleria Lia Rumma": {
+    "lat": 45.490349,
+    "lng": 9.169122,
+    "indirizzo": "Via Stilicone 19, 20154 Milano"
+  },
+  "Galleria M77": {
+    "lat": 45.454188,
+    "lng": 9.247796,
+    "indirizzo": "Via Mecenate 77, 20138 Milano"
+  },
+  "Galleria San Fedele": {
+    "lat": 45.466196,
+    "lng": 9.192077,
+    "indirizzo": "Via Ulrico Hoepli 3, 20121 Milano"
+  },
+  "Gallerie d'Italia - Piazza Scala": {
+    "lat": 45.467265,
+    "lng": 9.190526,
+    "indirizzo": "Piazza della Scala 6, 20121 Milano"
+  },
+  "GAM - Galleria d'Arte Moderna": {
+    "lat": 45.472533,
+    "lng": 9.199676,
+    "indirizzo": "Via Palestro 16, 20121 Milano"
+  },
+  "Giò Marconi": {
+    "lat": 45.477695,
+    "lng": 9.20623,
+    "indirizzo": "Via Tadino 15, 20124 Milano"
+  },
+  "Grande Museo del Duomo": {
+    "lat": 45.463427,
+    "lng": 9.191987,
+    "indirizzo": "Piazza del Duomo 12, 20122 Milano"
+  },
+  "kaufmann repetto": {
+    "lat": 45.477573,
+    "lng": 9.181842,
+    "indirizzo": "Via di Porta Tenaglia 7, 20121 Milano"
+  },
+  "La Kasa dei Libri": {
+    "lat": 45.485831,
+    "lng": 9.194571,
+    "indirizzo": "Largo Aldo De Benedetti 4, 20124 Milano"
+  },
+  "Leica Galerie Milano": {
+    "lat": 45.465181,
+    "lng": 9.188437,
+    "indirizzo": "Via Giuseppe Mengoni 4, 20121 Milano"
+  },
+  "Leonardo3 Museum": {
+    "lat": 45.466534,
+    "lng": 9.189711,
+    "indirizzo": "Piazza della Scala, 20121 Milano"
+  },
+  "Massimo De Carlo": {
+    "lat": 45.482647,
+    "lng": 9.223434,
+    "indirizzo": "Viale Lombardia 17, 20131 Milano"
+  },
+  "Memoriale della Shoah di Milano": {
+    "lat": 45.488217,
+    "lng": 9.208201,
+    "indirizzo": "Piazza Edmond Jacob Safra 1, 20125 Milano"
+  },
+  "MIC - Museo Interattivo del Cinema": {
+    "lat": 45.513417,
+    "lng": 9.204044,
+    "indirizzo": "Viale Fulvio Testi 121, 20162 Milano"
+  },
+  "MUBA - Rotonda della Besana": {
+    "lat": 45.460332,
+    "lng": 9.20514,
+    "indirizzo": "Via Enrico Besana 12, 20122 Milano"
+  },
+  "MUDEC - Museo delle Culture": {
+    "lat": 45.452045,
+    "lng": 9.161319,
+    "indirizzo": "Via Tortona 56, 20144 Milano"
+  },
+  "Museo Bagatti Valsecchi": {
+    "lat": 45.469481,
+    "lng": 9.194979,
+    "indirizzo": "Via Gesù 5, 20121 Milano"
+  },
+  "Museo del Novecento": {
+    "lat": 45.463393,
+    "lng": 9.19023,
+    "indirizzo": "Via Guglielmo Marconi 1, 20123 Milano"
+  },
+  "Museo del Risorgimento": {
+    "lat": 45.472112,
+    "lng": 9.189637,
+    "indirizzo": "Via Borgonuovo 23, 20121 Milano"
+  },
+  "Museo della Permanente": {
+    "lat": 45.476594,
+    "lng": 9.195513,
+    "indirizzo": "Via Filippo Turati 34, 20121 Milano"
+  },
+  "Museo di Storia Naturale": {
+    "lat": 45.472734,
+    "lng": 9.202442,
+    "indirizzo": "Corso Venezia 55, 20121 Milano"
+  },
+  "Museo Diocesano Carlo Maria Martini": {
+    "lat": 45.455068,
+    "lng": 9.181347,
+    "indirizzo": "Corso di Porta Ticinese 95, 20123 Milano"
+  },
+  "Museo Nazionale Scienza e Tecnologia Leonardo da Vinci": {
+    "lat": 45.461781,
+    "lng": 9.170587,
+    "indirizzo": "Via San Vittore 21, 20123 Milano"
+  },
+  "Museo Poldi Pezzoli": {
+    "lat": 45.468475,
+    "lng": 9.19178,
+    "indirizzo": "Via Alessandro Manzoni 12, 20121 Milano"
+  },
+  "Museo Teatrale alla Scala": {
+    "lat": 45.467311,
+    "lng": 9.189258,
+    "indirizzo": "Largo Ghiringhelli 1, 20121 Milano"
+  },
+  "My Own Gallery": {
+    "lat": 45.450693,
+    "lng": 9.163471,
+    "indirizzo": "Via Tortona 27, 20144 Milano"
+  },
+  "Orto Botanico di Brera": {
+    "lat": 45.471035,
+    "lng": 9.189699,
+    "indirizzo": "Via Brera 28, 20121 Milano"
+  },
+  "Osservatorio Fondazione Prada": {
+    "lat": 45.465378,
+    "lng": 9.190131,
+    "indirizzo": "Galleria Vittorio Emanuele II, 20121 Milano"
+  },
+  "PAC - Padiglione d'Arte Contemporanea": {
+    "lat": 45.472915,
+    "lng": 9.199526,
+    "indirizzo": "Via Palestro 14, 20121 Milano"
+  },
+  "Palazzina Appiani": {
+    "lat": 45.475337,
+    "lng": 9.178341,
+    "indirizzo": "Viale Giorgio Byron 2, 20154 Milano"
+  },
+  "Palazzo Citterio - Grande Brera": {
+    "lat": 45.470386,
+    "lng": 9.187814,
+    "indirizzo": "Via Brera 12, 20121 Milano"
+  },
+  "Palazzo Marino": {
+    "lat": 45.466698,
+    "lng": 9.190456,
+    "indirizzo": "Piazza della Scala 2, 20121 Milano"
+  },
+  "Palazzo Morando - Costume Moda Immagine": {
+    "lat": 45.468591,
+    "lng": 9.196259,
+    "indirizzo": "Via Sant'Andrea 6, 20121 Milano"
+  },
+  "Palazzo Pirelli": {
+    "lat": 45.484927,
+    "lng": 9.200832,
+    "indirizzo": "Via Fabio Filzi 22, 20124 Milano"
+  },
+  "Palazzo Reale": {
+    "lat": 45.462903,
+    "lng": 9.19087,
+    "indirizzo": "Piazza del Duomo 12, 20122 Milano"
+  },
+  "Pinacoteca Ambrosiana": {
+    "lat": 45.463621,
+    "lng": 9.186048,
+    "indirizzo": "Piazza Pio XI 2, 20123 Milano"
+  },
+  "Pinacoteca di Brera": {
+    "lat": 45.472242,
+    "lng": 9.188407,
+    "indirizzo": "Via Brera 28, 20121 Milano"
+  },
+  "Pirelli HangarBicocca": {
+    "lat": 45.520986,
+    "lng": 9.21927,
+    "indirizzo": "Via Chiese 2, 20126 Milano"
+  },
+  "PoliArt Contemporary": {
+    "lat": 45.481211,
+    "lng": 9.22259,
+    "indirizzo": "Viale Gran Sasso 35, 20131 Milano"
+  },
+  "Sala degli Orologi - Galleria Vittorio Emanuele II": {
+    "lat": 45.465642,
+    "lng": 9.190006,
+    "indirizzo": "Galleria Vittorio Emanuele II, 20121 Milano"
+  },
+  "San Maurizio al Monastero Maggiore": {
+    "lat": 45.465621,
+    "lng": 9.178719,
+    "indirizzo": "Corso Magenta 15, 20123 Milano"
+  },
+  "Santa Maria delle Grazie": {
+    "lat": 45.466715,
+    "lng": 9.16962,
+    "indirizzo": "Piazza di Santa Maria delle Grazie 2, 20123 Milano"
+  },
+  "Spazio Leonardo": {
+    "lat": 45.482423,
+    "lng": 9.195195,
+    "indirizzo": "Via della Liberazione 16/a, 20124 Milano"
+  },
+  "Spazio Varesina 204": {
+    "lat": 45.505412,
+    "lng": 9.136633,
+    "indirizzo": "Via Varesina 204, 20156 Milano"
+  },
+  "Spazio Ventura": {
+    "lat": 45.484228,
+    "lng": 9.244702,
+    "indirizzo": "Via Privata Giovanni Ventura 15, 20134 Milano"
+  },
+  "Studio Museo Achille Castiglioni": {
+    "lat": 45.46956,
+    "lng": 9.177308,
+    "indirizzo": "Piazza Castello 27, 20121 Milano"
+  },
+  "Studio Museo Francesco Messina": {
+    "lat": 45.460957,
+    "lng": 9.181637,
+    "indirizzo": "Via San Sisto 4/A, 20123 Milano"
+  },
+  "Tornabuoni Arte Milano": {
+    "lat": 45.47246,
+    "lng": 9.194366,
+    "indirizzo": "Via Fatebenefratelli 36, 20121 Milano"
+  },
+  "Triennale Milano": {
+    "lat": 45.472161,
+    "lng": 9.1735,
+    "indirizzo": "Viale Emilio Alemagna 6, 20121 Milano"
+  },
+  "Triennale Milano - Museo del Design Italiano": {
+    "lat": 45.472161,
+    "lng": 9.1735,
+    "indirizzo": "Viale Emilio Alemagna 6, 20121 Milano"
+  },
+  "Università IULM - Contemporary Exhibition Hall": {
+    "lat": 45.442708,
+    "lng": 9.163746,
+    "indirizzo": "Via Carlo Bo 1, 20143 Milano"
+  },
+  "Villa Necchi Campiglio": {
+    "lat": 45.468222,
+    "lng": 9.201828,
+    "indirizzo": "Via Mozart 14, 20122 Milano"
+  }
+}

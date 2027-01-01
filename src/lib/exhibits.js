@@ -104,7 +104,7 @@ export function formatDateRange(dataInizio, dataFine) {
   return `${fmt(dataInizio)} – ${fmt(dataFine)}`;
 }
 
-const MS_PER_DAY = 1000 * 60 * 60 * 24;
+export const MS_PER_DAY = 1000 * 60 * 60 * 24;
 
 // "17 feb", plus the year when the date is far enough away to be ambiguous.
 function shortDate(d, today) {
@@ -185,6 +185,28 @@ export function matchesFilters(exhibit, filters) {
 }
 
 export const EMPTY_FILTERS = { luogo: 'tutti', temi: [], abbonamento: false, fai: false, periodo: 'tutti' };
+
+export function filtersFromParams(params) {
+  const filters = { ...EMPTY_FILTERS };
+  if (params.get('luogo')) filters.luogo = params.get('luogo');
+  if (params.get('periodo')) filters.periodo = params.get('periodo');
+  if (params.get('abbonamento')) filters.abbonamento = true;
+  if (params.get('fai')) filters.fai = true;
+  if (params.get('tema')) filters.temi = params.get('tema').split(',');
+  return filters;
+}
+
+// The reverse of filtersFromParams. Parameters in `base` that are not filters are kept.
+export function filtersToParams(filters, base) {
+  const params = new URLSearchParams(base);
+  const set = (key, value) => (value ? params.set(key, value) : params.delete(key));
+  set('luogo', filters.luogo !== 'tutti' && filters.luogo);
+  set('periodo', filters.periodo !== 'tutti' && filters.periodo);
+  set('abbonamento', filters.abbonamento && '1');
+  set('fai', filters.fai && '1');
+  set('tema', filters.temi.join(','));
+  return params;
+}
 
 export function countActiveFilters(filters) {
   return (

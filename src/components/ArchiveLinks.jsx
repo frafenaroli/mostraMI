@@ -12,10 +12,11 @@ function Row({ to, icon, label, count }) {
   );
 }
 
-export function ArchiveLinks({ total, abbonamento, className = '', style }) {
+export function ArchiveLinks({ total, luoghi, abbonamento, className = '', style }) {
   return (
     <nav className={`${styles.list} ${className}`} style={style} aria-label="Elenchi">
       <Row to="/mostre" icon="grid" label="Tutte le mostre" count={total} />
+      <Row to="/mappa" icon="map" label="Mappa dei luoghi" count={luoghi} />
       <Row to="/mostre?abbonamento=1" icon="mostra" label="Con l'Abbonamento Musei" count={abbonamento} />
     </nav>
   );
