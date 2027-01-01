@@ -74,9 +74,12 @@ research is done with the built-in web tools in this session.
    shows each keep different hours (Fabbrica del Vapore) stays out of the file
    and the app shows "Orari da verificare". Give priority to venues added now.
 7. **Add featured images** (`public/immagini.json`, shown only in the open
-   scheda). `npm run validate` lists the temporary shows without one. Look for
-   the show's own picture on its official page (`og:image` first, then the page's
-   images), **open it and look at it**, then:
+   scheda). `npm run validate` lists the temporary shows without one. Order of
+   preference: (1) the cover on the museum's own site (`og:image` first, then the
+   page's images); (2) the press-kit picture as published by the press (arte.it,
+   mentelocale.it, finestresullarte.info), never an agency or staff photographer's
+   own photo; (3) the venue photo; (4) the stock photo of the `tema`. **Open the
+   picture and look at it**, then:
 
    ```sh
    NODE_USE_ENV_PROXY=1 npm run immagine -- <id> <image url or file> --pagina <source page>
@@ -89,8 +92,8 @@ research is done with the built-in web tools in this session.
      Hayez's "Il bacio" when it has no image: that is its default, not the show's.
    - If nothing fits, add nothing: the scheda falls back to the photo of its venue
      (`sedi`), then to the stock photo of its `tema`. For a venue without a photo
-     look on Wikimedia Commons and pass `"sede:<exact sede>"` as the id. For an artist dead for over 70 years, a free photo of a work from
-     Wikimedia Commons is a good alternative (pass `--autore` and `--licenza`).
+     look on Wikimedia Commons and pass `"sede:<exact sede>"` as the id. For an artist dead
+     for over 70 years, a free photo of a work from Wikimedia Commons is a good alternative (pass `--autore` and `--licenza`).
    - When you prune a show, delete its entry and its file in `public/immagini/`.
 8. **Validate**: run `npm run validate`. It must print `✓ ... is valid`. Fix any
    `✗` errors before continuing. (Warnings about ended shows mean you missed a

@@ -23,9 +23,9 @@
     },
     "marina-abramovic-element-citterio": {
       "file": "immagini/marina-abramovic-element-citterio.webp",
-      "pagina": "https://www.finestresullarte.info/mostre/marina-abramovic-porta-sue-performance-digitali-sul-ledwall-di-palazzo-citterio",
+      "pagina": "https://palazzocitterio.org/news/mostra/mae-marina-abramovic-element/",
       "colore": [
-        43,
+        44,
         0.065
       ]
     },
@@ -41,7 +41,7 @@
     },
     "alberto-giacometti-e-l-italia-palazzo-reale": {
       "file": "immagini/alberto-giacometti-e-l-italia-palazzo-reale.webp",
-      "pagina": "https://www.finestresullarte.info/mostre/alberto-giacometti-italia-palazzo-reale-oltre-cento-opere-raccontano-legame-con-penisola",
+      "pagina": "https://www.palazzorealemilano.it/w/alberto-giacometti-e-l-italia",
       "colore": null
     },
     "enrico-cattaneo-castello-sforzesco": {
@@ -160,7 +160,7 @@
     },
     "nino-ferrari-castello": {
       "file": "immagini/nino-ferrari-castello.webp",
-      "pagina": "https://www.mentelocale.it/milano/141781-nino-ferrari-la-forma-moderna-del-metallo-mostra-al-castello-sforzesco.htm",
+      "pagina": "https://www.milanocastello.it/w/nino-ferrari.-la-forma-moderna-del-metallo",
       "colore": null
     },
     "the-plot-arte-neuroscienze": {
@@ -307,9 +307,733 @@
         21,
         0.13
       ]
+    },
+    "carlo-maria-mariani-eternita-pittura-citterio": {
+      "file": "immagini/carlo-maria-mariani-eternita-pittura-citterio.webp",
+      "pagina": "https://palazzocitterio.org/news/mostra/carlo-maria-mariani-leternita-della-pittura/",
+      "colore": [
+        59,
+        0.082
+      ]
+    },
+    "nel-segno-di-leonardo-gallerie-italia": {
+      "file": "immagini/nel-segno-di-leonardo-gallerie-italia.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-nel-segno-di-leonardo-allievi-e-seguaci-a-milano-104926",
+      "colore": [
+        55,
+        0.077
+      ]
+    },
+    "luca-locatelli-future-studies-leica": {
+      "file": "immagini/luca-locatelli-future-studies-leica.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-luca-locatelli-future-studies-104487",
+      "colore": [
+        128,
+        0.076
+      ]
+    },
+    "tommaso-trini-terra-vista-dalla-luna-novecento": {
+      "file": "immagini/tommaso-trini-terra-vista-dalla-luna-novecento.webp",
+      "pagina": "https://www.mentelocale.it/milano/141935-tommaso-trini-la-terra-vista-dalla-luna-la-mostra-dedicata-a-tommaso-trini-al-museo-del-novecento.htm",
+      "colore": null
+    },
+    "correspondences-soundwalk-patti-smith-triennale": {
+      "file": "immagini/correspondences-soundwalk-patti-smith-triennale.webp",
+      "pagina": "https://triennale.org/eventi/correspondences-soundwalk-patti-smith",
+      "colore": [
+        256,
+        0.052
+      ]
+    },
+    "francis-picabia-palazzo-reale": {
+      "file": "immagini/francis-picabia-palazzo-reale.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-picabia-aprire-le-porte-della-notte-104323",
+      "colore": [
+        260,
+        0.101
+      ]
+    },
+    "libere-1946-2026-gallerie-italia": {
+      "file": "immagini/libere-1946-2026-gallerie-italia.webp",
+      "pagina": "https://gallerieditalia.com/it/milano/mostre-e-iniziative/mostre/2026/09/24/mostra-libere-1946-2026-le-conquiste-delle-donne-milano/",
+      "colore": null,
+      "fuoco": "50% 50%"
+    },
+    "frida-kahlo-attraverso-i-miei-occhi": {
+      "file": "immagini/frida-kahlo-attraverso-i-miei-occhi.webp",
+      "pagina": "https://www.mentelocale.it/milano/133937-attraverso-i-miei-occhi-frida-kahlo-e-la-costruzione-del-mito-la-mostra-al-superstudio-pi.htm",
+      "colore": [
+        52,
+        0.065
+      ]
+    },
+    "global-antiquity-fondazione-prada": {
+      "file": "immagini/global-antiquity-fondazione-prada.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-global-antiquity-104570",
+      "colore": [
+        67,
+        0.052
+      ]
+    },
+    "aki-sasamoto-hangar-bicocca": {
+      "file": "immagini/aki-sasamoto-hangar-bicocca.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-aki-sasamoto-xyz-104420",
+      "colore": null
+    },
+    "luciano-fabro-hangar-bicocca": {
+      "file": "immagini/luciano-fabro-hangar-bicocca.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-luciano-fabro-abitare-lo-spazio-104419",
+      "colore": [
+        58,
+        0.093
+      ]
+    },
+    "mimmo-dabbrescia-tempo-incontro-areab": {
+      "file": "immagini/mimmo-dabbrescia-tempo-incontro-areab.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-mimmo-dabbrescia-il-tempo-dell-incontro-104551",
+      "colore": null
+    },
+    "cyprien-gaillard-tutti-zitti-osservatorio-prada": {
+      "file": "immagini/cyprien-gaillard-tutti-zitti-osservatorio-prada.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-cyprien-gaillard-tutti-zitti-104781",
+      "colore": [
+        37,
+        0.086
+      ]
+    },
+    "eumies-awards-2026-adi": {
+      "file": "immagini/eumies-awards-2026-adi.webp",
+      "pagina": "https://www.mentelocale.it/milano/146480-premio-per-l-architettura-contemporanea-dell-unione-europea-mies-van-der-rohe-2026-la-mostra-all-adi-design-museum.htm",
+      "colore": [
+        52,
+        0.051
+      ]
+    },
+    "ultima-goccia-sandro-gorra-acquario": {
+      "file": "immagini/ultima-goccia-sandro-gorra-acquario.webp",
+      "pagina": "https://www.mentelocale.it/milano/147773-l-ultima-goccia-la-mostra-di-sandro-gorra-tra-l-acquario-civico-e-il-museo-di-storia-naturale-di-milano.htm",
+      "colore": [
+        96,
+        0.095
+      ]
+    },
+    "psichedelia-fabbrica-vapore": {
+      "file": "immagini/psichedelia-fabbrica-vapore.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-psichedelia-un-viaggio-nella-cultura-visiva-degli-anni-60-104871",
+      "colore": [
+        27,
+        0.13
+      ]
+    },
+    "flussi-finiti-premio-acea": {
+      "file": "immagini/flussi-finiti-premio-acea.webp",
+      "pagina": "https://www.fabbricadelvapore.org/w/flussi-finiti-premio-acea-contemporanea",
+      "colore": [
+        85,
+        0.05
+      ]
+    },
+    "mimmo-rotella-on-the-road": {
+      "file": "immagini/mimmo-rotella-on-the-road.webp",
+      "pagina": "https://www.fabbricadelvapore.org/w/on-the-road-mimmo-rotella",
+      "colore": [
+        139,
+        0.13
+      ]
+    },
+    "nidhal-chamekh-mudec": {
+      "file": "immagini/nidhal-chamekh-mudec.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-nidhal-chamekh-d-altronde-siamo-di-qui-104889",
+      "colore": null
+    },
+    "soil-mudec": {
+      "file": "immagini/soil-mudec.webp",
+      "pagina": "https://www.mudec.it/soil-il-mondo-sotto-i-nostri-piedi/",
+      "colore": null
+    },
+    "trama-e-ordito-bagatti-valsecchi": {
+      "file": "immagini/trama-e-ordito-bagatti-valsecchi.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-trama-e-ordito-tra-pistoletto-buren-e-boetti-dalla-collezione-canclini-104853",
+      "colore": [
+        20,
+        0.13
+      ]
+    },
+    "mario-schifano-citterio": {
+      "file": "immagini/mario-schifano-citterio.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-mario-schifano-the-ultimate-104808",
+      "colore": null,
+      "fuoco": "50% 40%"
+    },
+    "boldini-signora-in-rosa-gallerie-italia": {
+      "file": "immagini/boldini-signora-in-rosa-gallerie-italia.webp",
+      "pagina": "https://gallerieditalia.com/it/milano/mostre-e-iniziative/in-evidenza/2026/09/19/la-signora-in-rosa-boldini-gallerie-d-italia-milano/",
+      "colore": [
+        29,
+        0.069
+      ],
+      "fuoco": "60% 50%"
+    },
+    "carlos-bunga-hangarbicocca": {
+      "file": "immagini/carlos-bunga-hangarbicocca.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-shelter-alive-105149",
+      "colore": null
+    },
+    "ciacciofera-pathosformel-braidense": {
+      "file": "immagini/ciacciofera-pathosformel-braidense.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-michele-ciacciofera-pathosformel-104807",
+      "colore": [
+        14,
+        0.064
+      ],
+      "fuoco": "50% 12%"
+    },
+    "isola-del-giorno-prima-braidense": {
+      "file": "immagini/isola-del-giorno-prima-braidense.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-l-isola-del-giorno-prima-libri-mari-e-macchine-del-sapere-104430",
+      "colore": [
+        84,
+        0.043
+      ]
+    },
+    "mattia-preti-palazzo-marino": {
+      "file": "immagini/mattia-preti-palazzo-marino.webp",
+      "pagina": "https://www.mentelocale.it/milano/149191-la-predica-di-san-giovanni-battista-con-autoritratto-di-mattia-preti-a-palazzo-marino-la-mostra-di-natale-2026.htm",
+      "colore": [
+        34,
+        0.103
+      ]
+    },
+    "lee-jeffries-iulm": {
+      "file": "immagini/lee-jeffries-iulm.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-lee-jeffries-alla-iulm-portraits-l-anima-oltre-l-immagine-104982",
+      "colore": null,
+      "fuoco": "50% 35%"
+    },
+    "titina-maselli-m77": {
+      "file": "immagini/titina-maselli-m77.webp",
+      "pagina": "https://www.m77gallery.com/exhibitions/titina-maselli-frammenti-di-realta/",
+      "colore": [
+        18,
+        0.13
+      ]
+    },
+    "mario-carrieri-centro-culturale": {
+      "file": "immagini/mario-carrieri-centro-culturale.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-mario-carrieri-il-teatro-della-fotografia-milano-italia-104901",
+      "colore": null
+    },
+    "franklin-evans-san-fedele": {
+      "file": "immagini/franklin-evans-san-fedele.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-franklin-evans-placeasprocessofdoubtandfaith-104615",
+      "colore": [
+        142,
+        0.113
+      ]
+    },
+    "toccafondo-prime-stelle-mic": {
+      "file": "immagini/toccafondo-prime-stelle-mic.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-gianluigi-toccafondo-le-prime-stelle-le-dive-italiane-che-sedussero-il-cinema-104638",
+      "colore": [
+        360,
+        0.13
+      ]
+    },
+    "open-studio-5-pomodoro": {
+      "file": "immagini/open-studio-5-pomodoro.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-open-studio-5-la-collezione-di-arnaldo-pomodoro-vol-i-104418",
+      "colore": null
+    },
+    "chanting-mothers-studio-azzurro-fabbrica-vapore": {
+      "file": "immagini/chanting-mothers-studio-azzurro-fabbrica-vapore.webp",
+      "pagina": "https://www.fabbricadelvapore.org/w/the-chanting-mothers-prima-delle-parole",
+      "colore": [
+        43,
+        0.061
+      ]
+    },
+    "andre-butzer-giomarconi": {
+      "file": "immagini/andre-butzer-giomarconi.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-andré-butzer-105086",
+      "colore": [
+        240,
+        0.112
+      ]
+    },
+    "wade-guyton-fondazione-prada": {
+      "file": "immagini/wade-guyton-fondazione-prada.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-wade-guyton-3-exhibitions-105088",
+      "colore": null
+    },
+    "per-filo-per-segno-berlinguer-building": {
+      "file": "immagini/per-filo-per-segno-berlinguer-building.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-per-filo-e-per-segno-percorsi-di-arte-tessile-in-italia-103034",
+      "colore": [
+        266,
+        0.076
+      ]
+    },
+    "verso-sol-levante-matalon": {
+      "file": "immagini/verso-sol-levante-matalon.webp",
+      "pagina": "https://www.arte.it/calendario-arte/milano/mostra-verso-il-sol-levante-da-venezia-al-giappone-la-campagna-oceanica-della-vettor-pisani-nei-diari-di-luchino-dal-verme-104767",
+      "colore": null
+    },
+    "sheila-hicks-in-the-thread-of-love-pac": {
+      "file": "immagini/sheila-hicks-in-the-thread-of-love-pac.webp",
+      "pagina": "https://www.finestresullarte.info/en/exhibitions/sheila-hicks-at-the-pac-in-milan-the-first-major-italian-retrospective-featuring-textiles-colors-and-monumental-installations",
+      "colore": [
+        23,
+        0.13
+      ]
+    },
+    "segno-di-san-francesco-ambrosiana": {
+      "file": "immagini/segno-di-san-francesco-ambrosiana.webp",
+      "pagina": "https://www.ambrosiana.it/events/pinacoteca-ambrosiana-il-segno-di-san-francesco-immagini-di-una-vita/",
+      "colore": [
+        175,
+        0.056
+      ]
+    },
+    "equilibrio-precario-fabbrica-vapore": {
+      "file": "immagini/equilibrio-precario-fabbrica-vapore.webp",
+      "pagina": "https://www.fabbricadelvapore.org/w/equilibrio-precario",
+      "colore": [
+        65,
+        0.104
+      ]
+    },
+    "etruschi-veneti-rovati": {
+      "file": "immagini/etruschi-veneti-rovati.webp",
+      "pagina": "https://www.fondazioneluigirovati.org/it/appuntamenti-e-mostre/mostre/etruschi-e-veneti-acque-culti-e-santuari/",
+      "colore": null
+    },
+    "una-mirada-hacia-el-sur-rovati": {
+      "file": "immagini/una-mirada-hacia-el-sur-rovati.webp",
+      "pagina": "https://www.fondazioneluigirovati.org/it/appuntamenti-e-mostre/mostre/una-mirada-hacia-el-sur/",
+      "colore": null
+    },
+    "la-repubblica-storia-di-futuro-permanente": {
+      "file": "immagini/la-repubblica-storia-di-futuro-permanente.webp",
+      "pagina": "https://www.lapermanente.it/la-repubblica-una-storia-di-futuro-dal-24-novembre-2026-al-14-gennaio-2027/",
+      "colore": [
+        24,
+        0.13
+      ],
+      "fuoco": "50% 20%"
+    },
+    "fernando-de-filippi-permanente": {
+      "file": "immagini/fernando-de-filippi-permanente.webp",
+      "pagina": "https://www.lapermanente.it/fernando-de-filippi-dal-1-dicembre-2026-al-14-gennaio-2027/",
+      "colore": [
+        248,
+        0.106
+      ],
+      "fuoco": "50% 50%"
+    },
+    "memnone-achille-fondazione-rovati": {
+      "file": "immagini/memnone-achille-fondazione-rovati.webp",
+      "pagina": "https://www.fondazioneluigirovati.org/it/appuntamenti-e-mostre/mostre/memnone-e-achille-le-immagini-di-un-mito/",
+      "colore": [
+        340,
+        0.13
+      ]
+    },
+    "francesco-simeti-civetta-rovati": {
+      "file": "immagini/francesco-simeti-civetta-rovati.webp",
+      "pagina": "https://www.fondazioneluigirovati.org/it/appuntamenti-e-mostre/mostre/francesco-simeti-la-civetta-in-corteo/",
+      "colore": [
+        68,
+        0.051
+      ]
+    },
+    "acque-sarde-rovati": {
+      "file": "immagini/acque-sarde-rovati.webp",
+      "pagina": "https://www.fondazioneluigirovati.org/it/appuntamenti-e-mostre/mostre/acque-sarde/",
+      "colore": [
+        206,
+        0.081
+      ]
+    },
+    "museo-novecento-permanente": {
+      "file": "immagini/museo-novecento-permanente.webp",
+      "pagina": "https://www.museodelnovecento.org",
+      "colore": [
+        68,
+        0.093
+      ]
+    },
+    "pinacoteca-brera-permanente": {
+      "file": "immagini/pinacoteca-brera-permanente.webp",
+      "pagina": "https://pinacotecabrera.org",
+      "colore": [
+        75,
+        0.056
+      ]
+    },
+    "museo-poldi-pezzoli-permanente": {
+      "file": "immagini/museo-poldi-pezzoli-permanente.webp",
+      "pagina": "https://museopoldipezzoli.it",
+      "colore": [
+        65,
+        0.072
+      ]
+    },
+    "cenacolo-vinciano": {
+      "file": "immagini/cenacolo-vinciano.webp",
+      "pagina": "https://cenacolovinciano.org",
+      "colore": [
+        67,
+        0.049
+      ]
+    },
+    "grande-museo-duomo": {
+      "file": "immagini/grande-museo-duomo.webp",
+      "pagina": "https://www.duomomilano.it",
+      "colore": [
+        82,
+        0.057
+      ]
+    },
+    "galleria-massimo-de-carlo": {
+      "file": "immagini/galleria-massimo-de-carlo.webp",
+      "pagina": "https://www.massimodecarlo.com",
+      "colore": [
+        42,
+        0.103
+      ]
+    },
+    "palazzo-citterio-grande-brera": {
+      "file": "immagini/palazzo-citterio-grande-brera.webp",
+      "pagina": "https://palazzocitterio.org",
+      "colore": [
+        45,
+        0.082
+      ]
+    },
+    "hayez-e-brera-riallestimento": {
+      "file": "immagini/hayez-e-brera-riallestimento.webp",
+      "pagina": "https://pinacotecabrera.org",
+      "colore": [
+        52,
+        0.069
+      ],
+      "fuoco": "85% 40%"
+    },
+    "shilpa-gupta-furla-series-gam": {
+      "file": "immagini/shilpa-gupta-furla-series-gam.webp",
+      "pagina": "https://www.finestresullarte.info/mostre/shilpa-gupta-alla-gam-milano-nuove-opere-per-furla-series",
+      "colore": [
+        78,
+        0.07
+      ]
+    },
+    "kiefer-sette-palazzi-hangar-bicocca": {
+      "file": "immagini/kiefer-sette-palazzi-hangar-bicocca.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:The_Seven_Heavenly_Palaces_%283641%29.jpg",
+      "colore": [
+        261,
+        0.048
+      ],
+      "autore": "Gampe",
+      "licenza": "CC BY-SA 4.0"
     }
   },
-  "sedi": {},
+  "sedi": {
+    "Fondazione Luigi Rovati - Museo d'Arte": {
+      "file": "immagini/sede-fondazione-luigi-rovati-museo-d-arte.webp",
+      "pagina": "https://www.fondazioneluigirovati.org",
+      "colore": null
+    },
+    "ADI Design Museum - Compasso d'Oro": {
+      "file": "immagini/sede-adi-design-museum-compasso-d-oro.webp",
+      "pagina": "https://www.adidesignmuseum.org",
+      "colore": [
+        83,
+        0.052
+      ]
+    },
+    "Museo del Novecento": {
+      "file": "immagini/sede-museo-del-novecento.webp",
+      "pagina": "https://www.museodelnovecento.org",
+      "colore": [
+        68,
+        0.093
+      ]
+    },
+    "Pinacoteca di Brera": {
+      "file": "immagini/sede-pinacoteca-di-brera.webp",
+      "pagina": "https://pinacotecabrera.org",
+      "colore": [
+        75,
+        0.056
+      ]
+    },
+    "Museo Poldi Pezzoli": {
+      "file": "immagini/sede-museo-poldi-pezzoli.webp",
+      "pagina": "https://museopoldipezzoli.it",
+      "colore": [
+        65,
+        0.072
+      ]
+    },
+    "Pirelli HangarBicocca": {
+      "file": "immagini/sede-pirelli-hangarbicocca.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Lucio_Fontana-_Struttura_al_neon_per_la_IX_Triennale_die_Milan%2C_1951_%2824383401978%29.jpg",
+      "colore": null,
+      "autore": "Heinz Bunse",
+      "licenza": "CC BY-SA 2.0"
+    },
+    "Triennale Milano": {
+      "file": "immagini/sede-triennale-milano.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Parco_Sempione_%28Milan%29%2C_Wikimania_2016%2C_MP_003.jpg",
+      "colore": [
+        115,
+        0.087
+      ],
+      "autore": "Mike Peel",
+      "licenza": "CC BY-SA 4.0"
+    },
+    "Triennale Milano - Museo del Design Italiano": {
+      "file": "immagini/sede-triennale-milano-museo-del-design-italiano.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Parco_Sempione_%28Milan%29%2C_Wikimania_2016%2C_MP_003.jpg",
+      "colore": [
+        115,
+        0.087
+      ],
+      "autore": "Mike Peel",
+      "licenza": "CC BY-SA 4.0"
+    },
+    "Pinacoteca Ambrosiana": {
+      "file": "immagini/sede-pinacoteca-ambrosiana.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Milano_-_Pinacoteca_Ambrosiana_-_2024-09-20_18-43-18_001.jpg",
+      "colore": [
+        66,
+        0.067
+      ],
+      "autore": "Pietroarco",
+      "licenza": "CC BY-SA 4.0"
+    },
+    "Fabbrica del Vapore": {
+      "file": "immagini/sede-fabbrica-del-vapore.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:FabbricaD%27Ombre.jpg",
+      "colore": null,
+      "autore": "Asacconi",
+      "licenza": "CC BY-SA 4.0"
+    },
+    "Fondazione Prada": {
+      "file": "immagini/sede-fondazione-prada.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Fondazione_Prada%2C_Milan.jpg",
+      "colore": [
+        71,
+        0.096
+      ],
+      "autore": "Jay Dixit",
+      "licenza": "CC BY 4.0"
+    },
+    "MUDEC - Museo delle Culture": {
+      "file": "immagini/sede-mudec-museo-delle-culture.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Mudec_-_Museo_delle_culture%2C_primo_piano.jpg",
+      "colore": [
+        148,
+        0.058
+      ],
+      "autore": "FrussiWMI",
+      "licenza": "CC BY-SA 4.0"
+    },
+    "Palazzo Morando - Costume Moda Immagine": {
+      "file": "immagini/sede-palazzo-morando-costume-moda-immagine.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Palazzo_Morando_%28Milan%29_15.jpg",
+      "colore": [
+        77,
+        0.069
+      ],
+      "autore": "Carlo Dell'Orto",
+      "licenza": "CC BY-SA 4.0"
+    },
+    "Museo Teatrale alla Scala": {
+      "file": "immagini/sede-museo-teatrale-alla-scala.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Museo_Teatrale_alla_Scala_-_48187963316.jpg",
+      "colore": [
+        57,
+        0.078
+      ],
+      "autore": "George M. Groutas",
+      "licenza": "CC BY 2.0"
+    },
+    "Palazzo Reale": {
+      "file": "immagini/sede-palazzo-reale.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Palazzo_Reale_di_Milano.jpg",
+      "colore": [
+        74,
+        0.048
+      ],
+      "autore": "Vincenzo Paolella",
+      "licenza": "CC BY-SA 4.0"
+    },
+    "Museo Nazionale Scienza e Tecnologia Leonardo da Vinci": {
+      "file": "immagini/sede-museo-nazionale-scienza-e-tecnologia-leonardo-da-vinci.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Chiostri_del_Museo_Nazionale_Scienza_e_Tecnologia_Leonardo_da_Vinci.jpg",
+      "colore": [
+        257,
+        0.071
+      ],
+      "autore": "Paolo Soave",
+      "licenza": "CC BY 4.0"
+    },
+    "Museo Diocesano Carlo Maria Martini": {
+      "file": "immagini/sede-museo-diocesano-carlo-maria-martini.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Museo_della_Basilica_di_Sant%27Eustorgio.jpg",
+      "colore": [
+        246,
+        0.061
+      ],
+      "autore": "Jwslubbock",
+      "licenza": "CC BY-SA 3.0"
+    },
+    "Casa del Manzoni": {
+      "file": "immagini/sede-casa-del-manzoni.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:10_CASA_MANZONI.jpg",
+      "colore": [
+        65,
+        0.06
+      ],
+      "autore": "Alberto albertini",
+      "licenza": "CC BY-SA 4.0"
+    },
+    "San Maurizio al Monastero Maggiore": {
+      "file": "immagini/sede-san-maurizio-al-monastero-maggiore.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:At_Milan_2026_212.jpg",
+      "colore": null,
+      "autore": "Mike Peel",
+      "licenza": "CC BY-SA 4.0"
+    },
+    "Leonardo3 Museum": {
+      "file": "immagini/sede-leonardo3-museum.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Milano_-_Leonardo3_Museum_-_Il_mondo_di_Leonardo_-_2025-09-28_21-11-14_001.jpg",
+      "colore": [
+        48,
+        0.058
+      ],
+      "autore": "Antonina Dattola",
+      "licenza": "CC BY-SA 4.0"
+    },
+    "Osservatorio Fondazione Prada": {
+      "file": "immagini/sede-osservatorio-fondazione-prada.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Milano_-_Galleria_Vittorio_Emanuele_-_Vista_dall_alto_dell_Ottagono_e_lunette.jpg",
+      "colore": [
+        57,
+        0.048
+      ],
+      "autore": "Angels1964",
+      "licenza": "CC BY-SA 4.0"
+    },
+    "Memoriale della Shoah di Milano": {
+      "file": "immagini/sede-memoriale-della-shoah-di-milano.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Binario21treno.jpg",
+      "colore": [
+        94,
+        0.041
+      ],
+      "autore": "MSacerdoti",
+      "licenza": "pubblico dominio"
+    },
+    "Acquario Civico di Milano": {
+      "file": "immagini/sede-acquario-civico-di-milano.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:0116_Acq_Brunetti.jpg",
+      "colore": [
+        78,
+        0.049
+      ],
+      "autore": "Mauro Mariani",
+      "licenza": "pubblico dominio"
+    },
+    "Biblioteca Nazionale Braidense": {
+      "file": "immagini/sede-biblioteca-nazionale-braidense.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:0-2016-05-14_bibioteca_braidense-sala-maria-teresa.jpg",
+      "colore": [
+        48,
+        0.069
+      ],
+      "autore": "Tiziana Porro",
+      "licenza": "CC BY-SA 4.0"
+    },
+    "Museo di Storia Naturale": {
+      "file": "immagini/sede-museo-di-storia-naturale.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Veduta_del_Museo_civico_di_storia_naturale_di_Milano.jpg",
+      "colore": [
+        245,
+        0.074
+      ],
+      "autore": "Paolobon140",
+      "licenza": "CC BY-SA 4.0"
+    },
+    "Villa Necchi Campiglio": {
+      "file": "immagini/sede-villa-necchi-campiglio.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Gli_interni_di_Villa_Necchi_Campiglio%2C_Bene_FAI_a_Milano.jpg",
+      "colore": [
+        82,
+        0.065
+      ],
+      "autore": "Massimo Ripani",
+      "licenza": "CC BY-SA 4.0"
+    },
+    "Casa Museo Boschi Di Stefano": {
+      "file": "immagini/sede-casa-museo-boschi-di-stefano.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Accesso_alla_sala.jpg",
+      "colore": [
+        73,
+        0.06
+      ],
+      "autore": "Inesanna",
+      "licenza": "CC BY-SA 4.0"
+    },
+    "Studio Museo Francesco Messina": {
+      "file": "immagini/sede-studio-museo-francesco-messina.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:1600_-_Milano_-_San_Sisto_%28Museo_Messina%29_-_Foto_Giovanni_Dall%27Orto_-_18-May-2007.jpg",
+      "colore": [
+        75,
+        0.05
+      ],
+      "autore": "G.dallorto",
+      "licenza": "uso libero con attribuzione"
+    },
+    "GAM - Galleria d'Arte Moderna": {
+      "file": "immagini/sede-gam-galleria-d-arte-moderna.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Milano_-_Villa_Reale_Belgiojoso_Bonaparte_-_Facciata_sul_giardino_posteriore.jpg",
+      "colore": [
+        116,
+        0.098
+      ],
+      "autore": "Angels1964",
+      "licenza": "CC BY-SA 4.0"
+    },
+    "Cimitero Monumentale": {
+      "file": "immagini/sede-cimitero-monumentale.webp",
+      "pagina": "https://commons.wikimedia.org/wiki/File:Milano_-_Cimitero_Monumentale_-_vista_notturna.jpg",
+      "colore": [
+        66,
+        0.046
+      ],
+      "autore": "Lucalari84",
+      "licenza": "CC BY-SA 4.0"
+    },
+    "Castello Sforzesco": {
+      "file": "immagini/sede-castello-sforzesco.webp",
+      "pagina": "https://www.milanocastello.it",
+      "colore": [
+        37,
+        0.095
+      ]
+    },
+    "Giò Marconi": {
+      "file": "immagini/sede-gio-marconi.webp",
+      "pagina": "https://www.giomarconi.com/en/exhibition/gianni-colombo-a-space-odyssey",
+      "colore": [
+        80,
+        0.117
+      ]
+    }
+  },
   "categorie": {
     "arte": {
       "file": "immagini/categoria-arte.webp",
@@ -333,13 +1057,13 @@
     },
     "design": {
       "file": "immagini/categoria-design.webp",
-      "pagina": "https://commons.wikimedia.org/wiki/File:Thonet_chairs_Wien_museum_Karlplatz.jpg",
+      "pagina": "https://commons.wikimedia.org/wiki/File:MNACTEC_keyboards_%2831009370311%29.jpg",
       "colore": [
-        55,
-        0.092
+        34,
+        0.13
       ],
-      "autore": "Yelkrokoyade",
-      "licenza": "CC BY-SA 3.0"
+      "autore": "Marcin Wichary",
+      "licenza": "CC BY 2.0"
     },
     "scienza": {
       "file": "immagini/categoria-scienza.webp",

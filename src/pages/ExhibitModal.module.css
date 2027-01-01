@@ -114,6 +114,7 @@
 .name {
   position: relative;
   font: 500 28px/1.12 var(--font-serif);
+  overflow-wrap: anywhere;
   color: var(--color-text);
 }
 
