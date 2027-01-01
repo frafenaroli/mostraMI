@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useExhibitsData } from '../lib/ExhibitsContext';
 import { useFilters } from '../lib/useFilters';
+import { useNow } from '../lib/useNow';
 import { PageShell } from '../components/PageShell';
 import { IconButton } from '../components/IconButton';
 import { ViewSwitch } from '../components/ViewSwitch';
@@ -18,13 +19,14 @@ const PAGE_SIZE = 6;
 export default function ArchivioPage() {
   const { status, exhibits } = useExhibitsData();
   const { filters, setFilters } = useFilters();
+  const now = useNow(filters.aperti);
   const [sort, setSort] = useState('rilevanza');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [sheetOpen, setSheetOpen] = useState(false);
 
   const filtered = useMemo(
-    () => sortExhibits(exhibits.filter((e) => matchesFilters(e, filters)), sort),
-    [exhibits, filters, sort],
+    () => sortExhibits(exhibits.filter((e) => matchesFilters(e, filters, now)), sort),
+    [exhibits, filters, sort, now],
   );
   const visible = filtered.slice(0, visibleCount);
   const hasMore = filtered.length > visibleCount;

@@ -1,3 +1,5 @@
+import { statoOrario } from './orari.js';
+
 // Data contract: public/mostre.json, published on GitHub Pages and refreshed on
 // demand via the /update-mostre skill. Shape: { generatedAt, exhibits: [...] }.
 // Valid `luogo`/`tema` values are the keys of LUOGO_LABELS / TEMA_LABELS below
@@ -120,7 +122,7 @@ function plural(n, one, many) {
 // Everything the timeline needs: how far the show has run, the short dates
 // either side, and a countdown line ("Chiude tra 61 giorni").
 function timelineFor(exhibit, permanent, today) {
-  if (permanent) return { state: 'perm', pct: 0, when: 'Sempre aperto', countdown: null };
+  if (permanent) return { state: 'perm', pct: 0, when: 'Permanente', countdown: null };
   const start = new Date(exhibit.dataInizio);
   const end = new Date(exhibit.dataFine);
   const startShort = shortDate(start, today);
@@ -159,7 +161,7 @@ export function decorateExhibit(exhibit, today = new Date()) {
     badge: exhibit.abbonamentoLombardia ? 'Abbonamento' : exhibit.beneFai ? 'Bene FAI' : '',
     timeline: timelineFor(exhibit, permanent, today),
     mapsUrl: buildMapsUrl(exhibit.sede, exhibit.indirizzo),
-    dateRangeLabel: permanent ? 'Sempre aperto' : formatDateRange(exhibit.dataInizio, exhibit.dataFine),
+    dateRangeLabel: permanent ? 'Permanente' : formatDateRange(exhibit.dataInizio, exhibit.dataFine),
   };
 }
 
@@ -174,17 +176,26 @@ export function sortExhibits(list, sortKey) {
   return list;
 }
 
-export function matchesFilters(exhibit, filters) {
-  const { luogo, temi, abbonamento, fai, periodo } = filters;
+// Running today (or permanent) and at a venue whose known hours include `now`.
+export function isOpenNow(exhibit, now = new Date()) {
+  if (!exhibit.isPermanent) {
+    if (exhibit.isInArrivo || now >= new Date(exhibit.dataFine).getTime() + MS_PER_DAY) return false;
+  }
+  return statoOrario(exhibit.orari, now).aperto === true;
+}
+
+export function matchesFilters(exhibit, filters, now) {
+  const { luogo, temi, abbonamento, fai, periodo, aperti } = filters;
   if (luogo !== 'tutti' && exhibit.luogo !== luogo) return false;
   if (temi.length && !temi.includes(exhibit.tema)) return false;
   if (abbonamento && !exhibit.abbonamentoLombardia) return false;
   if (fai && !exhibit.beneFai) return false;
   if (periodo !== 'tutti' && exhibit.periodo !== periodo) return false;
+  if (aperti && !isOpenNow(exhibit, now)) return false;
   return true;
 }
 
-export const EMPTY_FILTERS = { luogo: 'tutti', temi: [], abbonamento: false, fai: false, periodo: 'tutti' };
+export const EMPTY_FILTERS = { luogo: 'tutti', temi: [], abbonamento: false, fai: false, periodo: 'tutti', aperti: false };
 
 export function filtersFromParams(params) {
   const filters = { ...EMPTY_FILTERS };
@@ -192,6 +203,7 @@ export function filtersFromParams(params) {
   if (params.get('periodo')) filters.periodo = params.get('periodo');
   if (params.get('abbonamento')) filters.abbonamento = true;
   if (params.get('fai')) filters.fai = true;
+  if (params.get('aperti')) filters.aperti = true;
   if (params.get('tema')) filters.temi = params.get('tema').split(',');
   return filters;
 }
@@ -204,6 +216,7 @@ export function filtersToParams(filters, base) {
   set('periodo', filters.periodo !== 'tutti' && filters.periodo);
   set('abbonamento', filters.abbonamento && '1');
   set('fai', filters.fai && '1');
+  set('aperti', filters.aperti && '1');
   set('tema', filters.temi.join(','));
   return params;
 }
@@ -213,6 +226,7 @@ export function countActiveFilters(filters) {
     filters.temi.length +
     (filters.abbonamento ? 1 : 0) +
     (filters.fai ? 1 : 0) +
+    (filters.aperti ? 1 : 0) +
     (filters.periodo !== 'tutti' ? 1 : 0) +
     (filters.luogo !== 'tutti' ? 1 : 0)
   );
@@ -242,6 +256,7 @@ export function archiveTitle(filters) {
   if (countActiveFilters(filters) !== 1) return ARCHIVE_DEFAULT_TITLE;
   if (filters.abbonamento) return 'Abbonamento Musei Lombardia';
   if (filters.fai) return 'Bene FAI';
+  if (filters.aperti) return 'Aperti ora';
   if (filters.periodo !== 'tutti') return PERIODO_TITLES[filters.periodo] || ARCHIVE_DEFAULT_TITLE;
   if (filters.luogo !== 'tutti') return LUOGO_PLURAL_LABELS[filters.luogo] || LUOGO_LABELS[filters.luogo] || ARCHIVE_DEFAULT_TITLE;
   if (filters.temi.length === 1) return TEMA_LABELS[filters.temi[0]] || ARCHIVE_DEFAULT_TITLE;

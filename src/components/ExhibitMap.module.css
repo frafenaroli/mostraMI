@@ -5,7 +5,8 @@
   isolation: isolate;
 }
 
-.map {
+/* Two classes, to win over Leaflet's stylesheet, which loads later. */
+.wrap .map {
   position: absolute;
   inset: 0;
   background: var(--viola-100);

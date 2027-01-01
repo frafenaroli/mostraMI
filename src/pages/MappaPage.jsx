@@ -1,6 +1,7 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useExhibitsData } from '../lib/ExhibitsContext';
 import { useFilters } from '../lib/useFilters';
+import { useNow } from '../lib/useNow';
 import { PageShell } from '../components/PageShell';
 import { IconButton } from '../components/IconButton';
 import { ViewSwitch } from '../components/ViewSwitch';
@@ -17,19 +18,20 @@ const NO_INSET = { left: 0, bottom: 0 };
 export default function MappaPage() {
   const { status, exhibits } = useExhibitsData();
   const { filters, setFilters, searchParams, setSearchParams } = useFilters();
+  const now = useNow(filters.aperti);
   const [sheetOpen, setSheetOpen] = useState(false);
   const [selectedKey, setSelectedKey] = useState(null);
   const [inset, setInset] = useState(NO_INSET);
   const panelRef = useRef(null);
 
-  // Choosing a periodo already says whether upcoming shows are wanted.
-  const canInclude = filters.periodo === 'tutti';
+  // Choosing a periodo, or what is open now, already says whether upcoming shows are wanted.
+  const canInclude = filters.periodo === 'tutti' && !filters.aperti;
   const conInArrivo = canInclude && searchParams.get('arrivo') === '1';
   const activeFilterCount = countActiveFilters(filters);
 
   const shown = useMemo(
-    () => exhibits.filter((e) => matchesFilters(e, filters) && isOnMap(e, filters, conInArrivo)),
-    [exhibits, filters, conInArrivo],
+    () => exhibits.filter((e) => matchesFilters(e, filters, now) && isOnMap(e, filters, conInArrivo)),
+    [exhibits, filters, conInArrivo, now],
   );
   const places = useMemo(() => groupByPlace(shown), [shown]);
   const missing = shown.filter((e) => !e.posizione).length;
@@ -78,7 +80,7 @@ export default function MappaPage() {
         <div className={styles.frame}>
           <ExhibitMap
             places={places}
-            fit={activeFilterCount > 0}
+            fitKey={listQuery}
             selectedKey={selected?.key}
             onSelect={setSelectedKey}
             inset={inset}

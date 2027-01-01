@@ -38,9 +38,9 @@ function Pin({ places, selected, onPress }) {
   );
 }
 
-// `fit` frames the places whenever the filters change; without it the map opens
+// The map frames the places whenever `fitKey` changes; when it is empty it stays
 // on the city centre. `inset` is how much of the map the panel covers, in pixels.
-export function ExhibitMap({ places, fit, selectedKey, onSelect, inset }) {
+export function ExhibitMap({ places, fitKey, selectedKey, onSelect, inset }) {
   const boxRef = useRef(null);
   const [leaflet, setLeaflet] = useState(null);
   const [failed, setFailed] = useState(false);
@@ -85,11 +85,16 @@ export function ExhibitMap({ places, fit, selectedKey, onSelect, inset }) {
     };
   }, []);
 
+  const placesRef = useRef(places);
   useEffect(() => {
-    if (!leaflet || !places.length) return;
+    placesRef.current = places;
+  });
+  const hasPlaces = places.length > 0;
+  useEffect(() => {
+    if (!leaflet || !hasPlaces || !fitKey) return;
     const { L, map } = leaflet;
-    if (fit) map.fitBounds(L.latLngBounds(places.map((p) => [p.lat, p.lng])), { padding: [48, 48], maxZoom: 15 });
-  }, [leaflet, places, fit]);
+    map.fitBounds(L.latLngBounds(placesRef.current.map((p) => [p.lat, p.lng])), { padding: [48, 48], maxZoom: 15 });
+  }, [leaflet, hasPlaces, fitKey]);
 
   useEffect(() => {
     if (!leaflet) return undefined;

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useExhibitsData } from '../lib/ExhibitsContext';
+import { useNow } from '../lib/useNow';
 import { PageShell } from '../components/PageShell';
 import { IconButton } from '../components/IconButton';
 import { ListToolbar } from '../components/ListToolbar';
@@ -17,6 +18,7 @@ export default function SearchPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState(searchParams.get('q') || '');
   const [filters, setFilters] = useState(EMPTY_FILTERS);
+  const now = useNow(filters.aperti);
   const [sort, setSort] = useState('rilevanza');
   const [sheetOpen, setSheetOpen] = useState(false);
 
@@ -31,8 +33,8 @@ export default function SearchPage() {
   }, [query]);
 
   const results = useMemo(
-    () => sortExhibits(exhibits.filter((e) => matchesQuery(e, query) && matchesFilters(e, filters)), sort),
-    [exhibits, query, filters, sort],
+    () => sortExhibits(exhibits.filter((e) => matchesQuery(e, query) && matchesFilters(e, filters, now)), sort),
+    [exhibits, query, filters, sort, now],
   );
   const activeFilterCount = countActiveFilters(filters);
 

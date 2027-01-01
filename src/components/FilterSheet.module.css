@@ -194,3 +194,10 @@
 @keyframes up {
   from { transform: translateY(40px); opacity: 0; }
 }
+
+.switchHint {
+  display: block;
+  margin-top: 2px;
+  font: 400 12px/1.5 var(--font-sans);
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,690 @@
+{
+  "Acquario Civico di Milano": {
+    "settimana": [
+      "",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30"
+    ],
+    "chiusure": [
+      "01-01",
+      "05-01",
+      "12-25"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "ADI Design Museum - Compasso d'Oro": {
+    "settimana": [
+      "10:30-20:00",
+      "10:30-20:00",
+      "10:30-20:00",
+      "10:30-20:00",
+      "",
+      "10:30-20:00",
+      "10:30-20:00"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "Antiquarium Alda Levi": {
+    "settimana": [
+      "",
+      "10:00-15:00",
+      "10:00-15:00",
+      "10:00-15:00",
+      "10:00-15:00",
+      "10:00-15:00",
+      ""
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "Basilica di Sant'Ambrogio": {
+    "settimana": [
+      "10:00-12:00, 14:30-18:00",
+      "10:00-12:00, 14:30-18:00",
+      "10:00-12:00, 14:30-18:00",
+      "10:00-12:00, 14:30-18:00",
+      "10:00-12:00, 14:30-18:00",
+      "10:00-12:00, 14:30-18:00",
+      "15:00-17:00"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "Biblioteca Nazionale Braidense": {
+    "settimana": [
+      "09:30-17:00",
+      "09:30-17:00",
+      "09:30-17:00",
+      "09:30-17:00",
+      "09:30-17:00",
+      "",
+      ""
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "Casa del Manzoni": {
+    "settimana": [
+      "",
+      "10:00-18:00",
+      "10:00-18:00",
+      "10:00-18:00",
+      "10:00-18:00",
+      "14:00-18:00",
+      ""
+    ],
+    "fonte": "https://www.casadelmanzoni.it/info-and-contacts",
+    "verificato": "2027-01-01"
+  },
+  "Casa Museo Boschi Di Stefano": {
+    "settimana": [
+      "",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30"
+    ],
+    "chiusure": [
+      "01-01",
+      "05-01",
+      "12-25"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "Castello Sforzesco": {
+    "settimana": [
+      "",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30"
+    ],
+    "chiusure": [
+      "01-01",
+      "05-01",
+      "12-25"
+    ],
+    "fonte": "https://www.milanofree.it/turismo/monumenti/castello-sforzesco-di-milano-storia-musei-orari-e-biglietti.html",
+    "verificato": null
+  },
+  "Cimitero Monumentale": {
+    "settimana": [
+      "",
+      "08:00-18:00",
+      "08:00-18:00",
+      "08:00-18:00",
+      "08:00-18:00",
+      "08:00-18:00",
+      "08:00-18:00"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "Fondazione Arnaldo Pomodoro": {
+    "settimana": [
+      "09:00-13:00, 14:00-18:00",
+      "09:00-13:00, 14:00-18:00",
+      "09:00-13:00, 14:00-18:00",
+      "09:00-13:00, 14:00-18:00",
+      "09:00-13:00, 14:00-18:00",
+      "11:00-19:00",
+      "11:00-19:00"
+    ],
+    "chiusureTemporanee": [
+      "2026-12-28/2027-01-01",
+      "2027-01-04/2027-01-06"
+    ],
+    "fonte": "https://www.fondazionearnaldopomodoro.it",
+    "verificato": "2027-01-01"
+  },
+  "Fondazione Luigi Rovati - Museo d'Arte": {
+    "settimana": [
+      "",
+      "",
+      "10:00-20:00",
+      "10:00-20:00",
+      "10:00-20:00",
+      "10:00-20:00",
+      "10:00-20:00"
+    ],
+    "chiusure": [
+      "12-25"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "Fondazione Prada": {
+    "settimana": [
+      "10:00-19:00",
+      "",
+      "10:00-19:00",
+      "10:00-19:00",
+      "10:00-19:00",
+      "10:00-19:00",
+      "10:00-19:00"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "Galleria M77": {
+    "settimana": [
+      "",
+      "11:00-19:00",
+      "11:00-19:00",
+      "11:00-19:00",
+      "11:00-19:00",
+      "11:00-19:00",
+      ""
+    ],
+    "chiusureTemporanee": [
+      "2026-12-24/2027-01-06"
+    ],
+    "fonte": "https://www.m77gallery.com/info/",
+    "verificato": "2027-01-01"
+  },
+  "Gallerie d'Italia - Piazza Scala": {
+    "settimana": [
+      "",
+      "09:30-19:30",
+      "09:30-19:30",
+      "09:30-22:30",
+      "09:30-19:30",
+      "09:30-19:30",
+      "09:30-19:30"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "GAM - Galleria d'Arte Moderna": {
+    "settimana": [
+      "",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30"
+    ],
+    "chiusure": [
+      "01-01",
+      "05-01",
+      "12-25"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "Giò Marconi": {
+    "settimana": [
+      "",
+      "11:00-18:00",
+      "11:00-18:00",
+      "11:00-18:00",
+      "11:00-18:00",
+      "11:00-18:00",
+      ""
+    ],
+    "fonte": "https://www.giomarconi.com/en/contact",
+    "verificato": "2027-01-01"
+  },
+  "Grande Museo del Duomo": {
+    "settimana": [
+      "10:00-18:00",
+      "10:00-18:00",
+      "",
+      "10:00-18:00",
+      "10:00-18:00",
+      "10:00-18:00",
+      "10:00-18:00"
+    ],
+    "fonte": "https://abbonamentomusei.it/en/spazio_espositivo/duomo-di-milano-museo-del-duomo-e-chiesa-di-san-gottardo-in-corte/",
+    "verificato": null
+  },
+  "Leonardo3 Museum": {
+    "settimana": [
+      "10:00-18:00",
+      "10:00-18:00",
+      "10:00-18:00",
+      "10:00-18:00",
+      "10:00-18:00",
+      "09:30-20:00",
+      "09:30-20:00"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "Massimo De Carlo": {
+    "settimana": [
+      "",
+      "11:00-18:30",
+      "11:00-18:30",
+      "11:00-18:30",
+      "11:00-18:30",
+      "11:00-18:30",
+      ""
+    ],
+    "fonte": "https://massimodecarlo.com/galleries/milano",
+    "verificato": "2027-01-01"
+  },
+  "Memoriale della Shoah di Milano": {
+    "settimana": [
+      "10:00-16:00",
+      "10:00-16:00",
+      "10:00-16:00",
+      "10:00-16:00",
+      "",
+      "10:00-16:00",
+      "10:00-16:00"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "MIC - Museo Interattivo del Cinema": {
+    "settimana": [
+      "",
+      "15:00-19:00",
+      "15:00-19:00",
+      "15:00-19:00",
+      "15:00-19:00",
+      "15:00-19:00",
+      "15:00-19:00"
+    ],
+    "fonte": "https://cultura.gov.it/luogo/mic-museo-interattivo-del-cinema",
+    "verificato": null
+  },
+  "MUDEC - Museo delle Culture": {
+    "settimana": [
+      "14:30-19:30",
+      "09:30-19:30",
+      "09:30-19:30",
+      "09:30-22:30",
+      "09:30-19:30",
+      "09:30-22:30",
+      "09:30-19:30"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "Museo Bagatti Valsecchi": {
+    "settimana": [
+      "",
+      "",
+      "13:00-20:00",
+      "13:00-17:45",
+      "13:00-17:45",
+      "10:00-17:45",
+      "10:00-17:45"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "Museo del Novecento": {
+    "settimana": [
+      "",
+      "09:30-19:30",
+      "09:30-19:30",
+      "09:30-22:30",
+      "09:30-19:30",
+      "09:30-19:30",
+      "09:30-19:30"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "Museo del Risorgimento": {
+    "settimana": [
+      "",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30"
+    ],
+    "chiusure": [
+      "01-01",
+      "05-01",
+      "08-15",
+      "12-25",
+      "12-26"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "Museo della Permanente": {
+    "settimana": [
+      "10:00-13:00, 14:30-18:30",
+      "10:00-13:00, 14:30-18:30",
+      "10:00-13:00, 14:30-18:30",
+      "10:00-13:00, 14:30-18:30",
+      "10:00-13:00, 14:30-18:30",
+      "10:00-13:00, 14:30-18:30",
+      "10:00-13:00, 14:30-18:30"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "Museo di Storia Naturale": {
+    "settimana": [
+      "",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30"
+    ],
+    "chiusure": [
+      "01-01",
+      "05-01",
+      "12-25"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "Museo Diocesano Carlo Maria Martini": {
+    "settimana": [
+      "",
+      "10:00-18:00",
+      "10:00-18:00",
+      "10:00-18:00",
+      "10:00-18:00",
+      "10:00-18:00",
+      "10:00-18:00"
+    ],
+    "fonte": "https://cultura.gov.it/luogo/museo-diocesano-di-milano",
+    "verificato": null
+  },
+  "Museo Nazionale Scienza e Tecnologia Leonardo da Vinci": {
+    "settimana": [
+      "",
+      "09:30-17:30",
+      "09:30-17:30",
+      "09:30-17:30",
+      "09:30-17:30",
+      "09:30-18:30",
+      "09:30-18:30"
+    ],
+    "chiusure": [
+      "01-01",
+      "12-24",
+      "12-25"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "Museo Poldi Pezzoli": {
+    "settimana": [
+      "10:00-18:00",
+      "",
+      "10:00-18:00",
+      "10:00-18:00",
+      "10:00-18:00",
+      "10:00-18:00",
+      "10:00-18:00"
+    ],
+    "chiusure": [
+      "01-01",
+      "04-25",
+      "05-01",
+      "08-15",
+      "11-01",
+      "12-25"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "Museo Teatrale alla Scala": {
+    "settimana": [
+      "09:30-17:30",
+      "09:30-17:30",
+      "09:30-17:30",
+      "09:30-17:30",
+      "09:30-17:30",
+      "09:30-17:30",
+      "09:30-17:30"
+    ],
+    "chiusure": [
+      "01-01",
+      "05-01",
+      "08-15",
+      "12-07",
+      "12-25",
+      "12-26"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "Orto Botanico di Brera": {
+    "settimana": [
+      "09:30-16:30",
+      "09:30-16:30",
+      "09:30-16:30",
+      "09:30-16:30",
+      "09:30-16:30",
+      "09:30-16:30",
+      ""
+    ],
+    "finoAl": "2027-03-31",
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "PAC - Padiglione d'Arte Contemporanea": {
+    "settimana": [
+      "",
+      "10:00-19:30",
+      "10:00-19:30",
+      "10:00-22:30",
+      "10:00-19:30",
+      "10:00-19:30",
+      "10:00-19:30"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "Palazzo Citterio - Grande Brera": {
+    "settimana": [
+      "",
+      "",
+      "",
+      "14:00-19:00",
+      "14:00-19:00",
+      "14:00-19:00",
+      "14:00-19:00"
+    ],
+    "chiusure": [
+      "05-01",
+      "12-25"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "Palazzo Morando - Costume Moda Immagine": {
+    "settimana": [
+      "",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30"
+    ],
+    "chiusure": [
+      "01-01",
+      "05-01",
+      "12-25"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "Palazzo Reale": {
+    "settimana": [
+      "",
+      "10:00-19:30",
+      "10:00-19:30",
+      "10:00-22:30",
+      "10:00-19:30",
+      "10:00-19:30",
+      "10:00-19:30"
+    ],
+    "fonte": "https://www.palazzorealemilano.it",
+    "verificato": "2027-01-01"
+  },
+  "Pinacoteca Ambrosiana": {
+    "settimana": [
+      "",
+      "10:00-18:00",
+      "10:00-18:00",
+      "10:00-18:00",
+      "10:00-18:00",
+      "10:00-18:00",
+      "10:00-18:00"
+    ],
+    "chiusure": [
+      "01-01",
+      "05-01",
+      "12-25"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "Pinacoteca di Brera": {
+    "settimana": [
+      "",
+      "09:30-18:30",
+      "09:30-18:30",
+      "09:30-18:30",
+      "09:30-18:30",
+      "09:30-18:30",
+      "09:30-18:30"
+    ],
+    "chiusure": [
+      "01-01",
+      "05-01",
+      "12-25"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "Pirelli HangarBicocca": {
+    "settimana": [
+      "",
+      "",
+      "",
+      "10:30-20:30",
+      "10:30-20:30",
+      "10:30-20:30",
+      "10:30-20:30"
+    ],
+    "fonte": "https://www.italia.it/it/lombardia/milano/pirelli-hangarbicocca",
+    "verificato": null
+  },
+  "Sala degli Orologi - Galleria Vittorio Emanuele II": {
+    "settimana": [
+      "",
+      "10:00-18:00",
+      "10:00-18:00",
+      "10:00-18:00",
+      "10:00-18:00",
+      "10:00-18:00",
+      "10:00-18:00"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "San Maurizio al Monastero Maggiore": {
+    "settimana": [
+      "",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30"
+    ],
+    "chiusure": [
+      "01-01",
+      "05-01",
+      "12-25"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "Studio Museo Francesco Messina": {
+    "settimana": [
+      "",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30",
+      "10:00-17:30"
+    ],
+    "chiusure": [
+      "01-01",
+      "05-01",
+      "12-25"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  },
+  "Triennale Milano": {
+    "settimana": [
+      "",
+      "10:30-20:00",
+      "10:30-20:00",
+      "10:30-20:00",
+      "10:30-20:00",
+      "10:30-20:00",
+      "10:30-20:00"
+    ],
+    "chiusure": [
+      "12-24",
+      "12-25",
+      "12-31"
+    ],
+    "fonte": "https://triennale.org/visita/organizza-la-tua-visita",
+    "verificato": "2027-01-01"
+  },
+  "Triennale Milano - Museo del Design Italiano": {
+    "settimana": [
+      "",
+      "10:30-20:00",
+      "10:30-20:00",
+      "10:30-20:00",
+      "10:30-20:00",
+      "10:30-20:00",
+      "10:30-20:00"
+    ],
+    "chiusure": [
+      "12-24",
+      "12-25",
+      "12-31"
+    ],
+    "fonte": "https://triennale.org/visita/organizza-la-tua-visita",
+    "verificato": "2027-01-01"
+  },
+  "Villa Necchi Campiglio": {
+    "settimana": [
+      "",
+      "",
+      "10:00-18:00",
+      "10:00-18:00",
+      "10:00-18:00",
+      "10:00-18:00",
+      "10:00-18:00"
+    ],
+    "fonte": "https://www.openstreetmap.org/copyright",
+    "verificato": null
+  }
+}

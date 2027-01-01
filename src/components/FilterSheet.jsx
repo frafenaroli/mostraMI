@@ -20,10 +20,13 @@ function Chip({ active, onClick, dot, children }) {
   );
 }
 
-function Switch({ label, active, onClick, bordered }) {
+function Switch({ label, hint, active, onClick, bordered }) {
   return (
     <button type="button" role="switch" aria-checked={active} className={`${styles.switchRow} ${bordered ? styles.bordered : ''}`} onClick={onClick}>
-      <span className={styles.switchLabel}>{label}</span>
+      <span className={styles.switchLabel}>
+        {label}
+        {hint && <span className={styles.switchHint}>{hint}</span>}
+      </span>
       <span className={`${styles.switchTrack} ${active ? styles.switchOn : ''}`}>
         <span className={styles.switchDot} />
       </span>
@@ -92,6 +95,13 @@ export function FilterSheet({ open, onClose, filters, onChange, onClear, results
             ))}
           </div>
 
+          <Switch
+            label="Aperti ora"
+            hint="Solo sedi con orari noti. Controlla il sito per festività e chiusure straordinarie."
+            active={filters.aperti}
+            onClick={() => onChange({ ...filters, aperti: !filters.aperti })}
+            bordered={Boolean(inArrivo)}
+          />
           {inArrivo && <Switch label="Includi le mostre in arrivo" active={inArrivo.active} onClick={inArrivo.onToggle} />}
 
           <h3 className={styles.sectionLabel}>Accesso</h3>

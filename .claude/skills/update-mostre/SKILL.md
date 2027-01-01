@@ -60,14 +60,27 @@ research is done with the built-in web tools in this session.
    data. If Nominatim stops answering, wait a minute and re-run: it resumes. If it
    still fails, publish anyway (those venues are just missing from the map) and
    say so in the summary.
-6. **Validate**: run `npm run validate`. It must print `✓ ... is valid`. Fix any
+6. **Check opening hours** in `public/orari.json`, used by the "Aperti ora"
+   filter. `npm run validate` lists the venues without hours and those never
+   checked (`verificato: null`) or checked over 180 days ago. For each, read the
+   official visit page and write, under the exact `sede`:
+   - `settimana`: seven strings, Monday to Sunday, e.g. `"10:00-13:00, 14:30-18:30"`, `""` when closed
+   - `chiusure`: yearly closing days as `MM-DD`; `chiusureTemporanee`: one-off
+     periods as `YYYY-MM-DD/YYYY-MM-DD` (drop the past ones)
+   - `finoAl`: last day of seasonal hours, only if they change with the season
+   - `fonte`: page used; `verificato`: today if it is the official site, else `null`
+
+   Never guess: a venue without reliable hours, open by appointment, or whose
+   shows each keep different hours (Fabbrica del Vapore) stays out of the file
+   and the app shows "Orari da verificare". Give priority to venues added now.
+7. **Validate**: run `npm run validate`. It must print `✓ ... is valid`. Fix any
    `✗` errors before continuing. (Warnings about ended shows mean you missed a
    prune — go back and remove them.)
-7. **Publish** — commit `public/mostre.json` and `public/sedi.json` and push them to `main`; the Deploy
+8. **Publish** — commit `public/mostre.json`, `public/sedi.json` and `public/orari.json` and push them to `main`; the Deploy
    workflow then rebuilds the site (and re-runs validation as a safety gate):
 
    ```sh
-   git add public/mostre.json public/sedi.json
+   git add public/mostre.json public/sedi.json public/orari.json
    git commit -m "Refresh mostre.json (<date>): <one-line summary>"
    git push origin HEAD:main
    ```
@@ -79,7 +92,7 @@ research is done with the built-in web tools in this session.
    in the Claude-on-the-web environment (it fails with `gh: not found`) — prefer
    `git push` here and keep the script only for a local checkout where `gh` is
    authenticated.
-8. **Confirm the deploy** finished: watch the latest `deploy.yml` run on `main`
+9. **Confirm the deploy** finished: watch the latest `deploy.yml` run on `main`
    until it reports `success` (via the GitHub MCP `actions_list` / `actions_get`
    tools, or by polling `/actions/runs?branch=main` with `$GITHUB_TOKEN`). Then
    give the user a short summary: what was added, what was pruned, and the new

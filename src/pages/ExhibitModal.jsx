@@ -6,6 +6,7 @@ import { MetaLine } from '../components/MetaLine';
 import { Timeline } from '../components/Timeline';
 import { Icon } from '../icons/Icon';
 import { tintVars } from '../lib/exhibits';
+import { statoOrario } from '../lib/orari';
 import styles from './ExhibitModal.module.css';
 
 export default function ExhibitModal() {
@@ -94,6 +95,12 @@ export default function ExhibitModal() {
               <dt><Icon name={exhibit.isPermanent ? 'mostra-permanente' : 'calendar'} size={18} color="var(--color-text-muted)" /><span className="visually-hidden">Quando</span></dt>
               <dd>{exhibit.dateRangeLabel}</dd>
             </div>
+            {!exhibit.isInArrivo && (
+              <div className={styles.fact}>
+                <dt><Icon name="clock" size={18} color="var(--color-text-muted)" /><span className="visually-hidden">Orari</span></dt>
+                <dd>{statoOrario(exhibit.orari).testo}</dd>
+              </div>
+            )}
             {exhibit.abbonamentoLombardia && (
               <div className={styles.fact}>
                 <dt><span className={styles.factDot} style={{ background: 'var(--color-abbonamento)' }} /><span className="visually-hidden">Ingresso</span></dt>
