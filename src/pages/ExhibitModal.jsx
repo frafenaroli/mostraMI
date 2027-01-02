@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams, useLocation } from 'react-router-dom';
 import { useExhibitsData } from '../lib/ExhibitsContext';
 import { Pill } from '../components/Pill';
+import { FotoScheda } from '../components/FotoScheda';
 import { LogoAbbonamento } from '../components/LogoAbbonamento';
 import { Timeline } from '../components/Timeline';
 import { Icon } from '../icons/Icon';
@@ -79,16 +80,7 @@ export default function ExhibitModal() {
         onClick={(e) => e.stopPropagation()}
       >
         {closeButton}
-        {foto && (
-          <img
-            className={styles.foto}
-            src={foto.src}
-            alt=""
-            /* The thumbnail is already there: it holds the place until the photo arrives. */
-            style={{ objectPosition: foto.fuoco, backgroundImage: `url("${foto.mini}")`, backgroundPosition: foto.fuoco }}
-            onError={() => setFotoRotta(id)}
-          />
-        )}
+        {foto && <FotoScheda key={foto.src} foto={foto} onError={() => setFotoRotta(id)} />}
         <div className={`${styles.band} ${foto ? styles.sottoFoto : ''}`}>
           {!foto && <Icon name={exhibit.luogo} size={136} strokeWidth={1} color="#FFFFFF" className={styles.watermark} />}
           <p className={styles.meta}>{exhibit.meta}</p>
