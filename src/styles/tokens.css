@@ -45,6 +45,14 @@
   /* Layout */
   --page-max-width: 1280px;
   --page-pad: 20px;
+  --page-top: 0px; /* extra room above each page's first row */
+}
+
+/* iOS blurs the top of the page under the status bar, about 35px into it. */
+@supports (-webkit-touch-callout: none) {
+  :root {
+    --page-top: 24px;
+  }
 }
 
 @media (min-width: 900px) {

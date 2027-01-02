@@ -66,7 +66,7 @@ export default function ArchivioPage() {
       </div>
 
       <ListToolbar
-        countLabel={resultsLabel(filtered, sort)}
+        countLabel={resultsLabel(filtered)}
         activeFilterCount={activeFilterCount}
         onToggleFilters={() => setSheetOpen(true)}
       />

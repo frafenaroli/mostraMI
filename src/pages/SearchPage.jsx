@@ -72,7 +72,7 @@ export default function SearchPage() {
       </div>
 
       <ListToolbar
-        countLabel={resultsLabel(results, sort)}
+        countLabel={resultsLabel(results)}
         activeFilterCount={activeFilterCount}
         onToggleFilters={() => setSheetOpen(true)}
       />

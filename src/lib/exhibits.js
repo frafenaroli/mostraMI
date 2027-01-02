@@ -141,16 +141,13 @@ export function decorateExhibit(exhibit, today = new Date()) {
 }
 
 export const SORT_OPTIONS = [
-  { key: 'scadenza', label: 'Scadenza', summary: 'per scadenza' },
-  { key: 'alfabetico', label: 'Alfabetico', summary: 'in ordine alfabetico' },
+  { key: 'scadenza', label: 'Scadenza' },
+  { key: 'alfabetico', label: 'Alfabetico' },
 ];
 export const DEFAULT_SORT = 'scadenza';
 
-// "159 risultati, per scadenza". Permanent places alone have no closing date to sort by.
-export function resultsLabel(list, sortKey) {
-  const count = list.length === 1 ? '1 risultato' : `${list.length} risultati`;
-  if (list.length < 2 || (sortKey === 'scadenza' && list.every((e) => e.isPermanent))) return count;
-  return `${count}, ${SORT_OPTIONS.find((o) => o.key === sortKey).summary}`;
+export function resultsLabel(list) {
+  return list.length === 1 ? '1 risultato' : `${list.length} risultati`;
 }
 
 const PERIODO_RANK = { 'ultimi-giorni': 0, 'in-corso': 1, 'in-arrivo': 2 };

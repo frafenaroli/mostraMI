@@ -1,15 +1,14 @@
 .switch {
   display: flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
+  width: 36px;
   height: 36px;
   margin: 4px 0 4px auto;
-  padding: 0 12px;
   flex-shrink: 0;
   border-radius: var(--radius-control);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
-  font: 500 13px var(--font-sans);
   color: var(--color-text);
   text-decoration: none;
 }
