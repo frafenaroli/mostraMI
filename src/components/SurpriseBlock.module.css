@@ -156,12 +156,83 @@
   from { opacity: 0; transform: translateY(6px); }
 }
 
+/* On a large screen it follows the columns of the top of the page: the text
+   under the headline, a larger and wider deck under the links. */
 @media (min-width: 900px) {
   .block {
-    gap: 24px;
-    margin-top: 40px;
+    --lato: 168px;
+    height: 224px;
+    margin-top: 56px;
+    margin-bottom: 56px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 48px;
   }
   .testo {
-    flex: 0 1 260px;
+    height: auto;
+    padding: 0;
+    gap: 20px;
+  }
+  /* Two lines of question, or two of title and one of venue: always 88px. */
+  .cima {
+    height: 88px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .domanda {
+    font-size: 40px;
+    line-height: 44px;
+  }
+  .nome {
+    -webkit-line-clamp: 2;
+    font-size: 24px;
+    line-height: 30px;
+  }
+  .sede {
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .button {
+    height: 44px;
+    padding: 0 18px 0 16px;
+    font-size: 15px;
+  }
+  .mazzo {
+    container-type: inline-size;
+    width: 100%;
+    height: 100%;
+  }
+  .carta {
+    --apri: min(50cqw - 96px, 132px);
+    left: calc(50% - var(--lato) / 2);
+    top: 28px;
+    border-radius: 12px;
+    box-shadow: 0 0 0 4px var(--color-bg);
+  }
+  .foto {
+    border-radius: 12px;
+  }
+  .davanti {
+    transform: translate(0, 6px) rotate(2deg);
+  }
+  .sinistra {
+    transform: translate(calc(-1 * var(--apri)), 0) rotate(-7deg);
+  }
+  .destra {
+    transform: translate(var(--apri), -4px) rotate(8deg);
+  }
+  .scelta .davanti {
+    transform: translate(0, 0) scale(1.14);
+  }
+  .scelta .sinistra {
+    transform: translate(calc(-1 * var(--apri)), 4px) rotate(-10deg);
+  }
+  .scelta .destra {
+    transform: translate(var(--apri), 4px) rotate(10deg);
+  }
+  .carta.esce {
+    transform: translate(calc(var(--apri) + 24px), 8px) rotate(14deg);
   }
 }

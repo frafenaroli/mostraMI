@@ -5,7 +5,7 @@
 
 @media (min-width: 900px) {
   .headline {
-    font-size: 48px;
-    line-height: 54px;
+    font-size: min(48px, 4.5vw);
+    line-height: 1.125;
   }
 }
