@@ -22,12 +22,6 @@
   animation: up 0.4s var(--ease-out) backwards;
 }
 
-@media (min-width: 900px) {
-  .sheet {
-    max-width: 480px;
-  }
-}
-
 .grabberRow {
   display: flex;
   justify-content: center;
@@ -204,4 +198,21 @@
   margin-top: 2px;
   font: 400 12px/1.5 var(--font-sans);
   color: var(--color-text-muted);
+}
+
+/* On a large screen a centred window, like the scheda. */
+@media (min-width: 900px) {
+  .sheet {
+    top: 0;
+    height: fit-content;
+    max-width: 480px;
+    margin: auto;
+    border-radius: var(--radius-modal);
+  }
+  .grabberRow {
+    display: none;
+  }
+  .head {
+    padding-top: 12px;
+  }
 }

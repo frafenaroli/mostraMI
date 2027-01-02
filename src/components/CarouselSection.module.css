@@ -50,3 +50,17 @@
     gap: 12px;
   }
 }
+
+/* Wider than the page: the row would stop in mid-air and cut a card, so it
+   shows three whole ones within the margins. */
+@media (min-width: 1281px) {
+  .track {
+    margin: 0 calc(var(--page-pad) - 1px);
+    padding: 0 1px;
+    scroll-padding: 0 1px;
+    scroll-snap-type: x mandatory;
+  }
+  .section .track > * {
+    width: calc((100% - 24px) / 3);
+  }
+}
