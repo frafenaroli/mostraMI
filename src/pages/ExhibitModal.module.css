@@ -114,6 +114,10 @@
   gap: 20px;
 }
 
+.sede {
+  font: 400 16px/22px var(--font-sans);
+}
+
 .facts {
   display: flex;
   flex-direction: column;
@@ -121,9 +125,14 @@
   font: 400 14px/20px var(--font-sans);
 }
 
+/* A show still to open may have none of them. */
+.facts:empty {
+  display: none;
+}
+
 .fact {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   align-items: flex-start;
 }
 

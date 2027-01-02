@@ -85,16 +85,11 @@ export default function ExhibitModal() {
           {!foto && <Icon name={exhibit.luogo} size={136} strokeWidth={1} color="#FFFFFF" className={styles.watermark} />}
           <p className={styles.meta}>{exhibit.meta}</p>
           <h1 id="exhibit-title" className={styles.name}>{exhibit.titolo}</h1>
+          {exhibit.sede !== exhibit.name && <p className={styles.sede}>{exhibit.sede}</p>}
         </div>
 
         <div className={styles.body}>
           <dl className={styles.facts}>
-            {exhibit.sede !== exhibit.name && (
-              <div className={styles.fact}>
-                <dt><Icon name="mapPin" size={15} color="var(--color-text-muted)" /><span className="visually-hidden">Dove</span></dt>
-                <dd>{exhibit.sede}</dd>
-              </div>
-            )}
             {exhibit.isPermanent && <div className={styles.fact}>
               <dt><Icon name="mostra-permanente" size={15} color="var(--color-text-muted)" /><span className="visually-hidden">Quando</span></dt>
               <dd>Permanente</dd>
