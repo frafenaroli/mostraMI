@@ -117,13 +117,13 @@
 .facts {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
   font: 400 14px/20px var(--font-sans);
 }
 
 .fact {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   align-items: flex-start;
 }
 
