@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import { useExhibitsData } from '../lib/ExhibitsContext';
-import { EMPTY_FILTERS } from '../lib/exhibits';
+import { EMPTY_FILTERS, isInPeriodo } from '../lib/exhibits';
 import { groupByPlace, isOnMap } from '../lib/mappa';
 import { PageShell } from '../components/PageShell';
 import { Header } from '../components/Header';
@@ -37,9 +37,9 @@ export default function HomePage() {
   const sections = useMemo(() => {
     if (!exhibits.length) return [];
     return [
-      { title: 'In evidenza', link: 'Vedi tutte', linkTo: '/mostre?periodo=in-corso', items: pick6(exhibits.filter((e) => e.periodo === 'in-corso' && !e.isPermanent)) },
+      { title: 'In evidenza', link: 'Vedi tutte', linkTo: '/mostre?periodo=in-corso', items: pick6(exhibits.filter((e) => isInPeriodo(e, 'in-corso'))) },
       { title: 'Musei', link: 'Vedi tutti', linkTo: '/mostre?luogo=museo', items: pick6(exhibits.filter((e) => e.luogo === 'museo')) },
-      { title: 'In arrivo', link: 'Vedi tutte', linkTo: '/mostre?periodo=in-arrivo', items: pick6(exhibits.filter((e) => e.periodo === 'in-arrivo')) },
+      { title: 'In arrivo', link: 'Vedi tutte', linkTo: '/mostre?periodo=in-arrivo', items: pick6(exhibits.filter((e) => isInPeriodo(e, 'in-arrivo'))) },
     ].filter((s) => s.items.length > 0);
   }, [exhibits]);
 

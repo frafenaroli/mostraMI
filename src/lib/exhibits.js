@@ -171,13 +171,21 @@ export function isOpenNow(exhibit, now = new Date()) {
   return statoOrario(exhibit.orari, now).aperto === true;
 }
 
+// Periods are about shows with an end: permanent places belong to none. A show
+// in its last days is still running, so it is "in corso" as well.
+export function isInPeriodo(exhibit, periodo) {
+  if (exhibit.isPermanent) return false;
+  if (periodo === 'in-corso') return !exhibit.isInArrivo;
+  return exhibit.periodo === periodo;
+}
+
 export function matchesFilters(exhibit, filters, now) {
   const { luogo, temi, abbonamento, fai, periodo, aperti } = filters;
   if (luogo !== 'tutti' && exhibit.luogo !== luogo) return false;
   if (temi.length && !temi.includes(exhibit.tema)) return false;
   if (abbonamento && !exhibit.abbonamentoLombardia) return false;
   if (fai && !exhibit.beneFai) return false;
-  if (periodo !== 'tutti' && exhibit.periodo !== periodo) return false;
+  if (periodo !== 'tutti' && !isInPeriodo(exhibit, periodo)) return false;
   if (aperti && !isOpenNow(exhibit, now)) return false;
   return true;
 }
